@@ -30,7 +30,7 @@ DUPLICATE_WINDOW_SECONDS = 7200  # 2 hours — only re-send same setup if it sta
 TG_MIN_IMPACT_SCORE = 3          # Score 3+ passes; score 2 needs very fresh news (see below)
 TG_FRESH_AGE_MINUTES = 60        # Score 2 alerts are allowed only if news is this fresh (live market)
 TG_MAX_NEWS_AGE_MINUTES = 1440   # 24 hours for live-market alerts
-TG_MAX_RELAXED_NEWS_AmINUTES = 4320  # 72 hours for pre/after-hours (relaxed) alerts; covers weekend news
+TG_MAX_RELAXED_NEWS_AGE_MINUTES = 4320  # 72 hours for pre/after-hours (relaxed) alerts; covers weekend news
 
 def _load_hermes_env(path: Optional[Path] = None) -> Dict[str, str]:
     """Read Hermes .env so token/chat_id rotations there take effect automatically.
