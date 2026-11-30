@@ -8,6 +8,7 @@ import logging
 import json
 import time
 import hashlib
+import os
 from pathlib import Path
 from typing import Dict, Any, List, Optional
 import requests
@@ -29,15 +30,49 @@ DUPLICATE_WINDOW_SECONDS = 7200  # 2 hours — only re-send same setup if it sta
 TG_MIN_IMPACT_SCORE = 3          # Score 3+ passes; score 2 needs very fresh news (see below)
 TG_FRESH_AGE_MINUTES = 60        # Score 2 alerts are allowed only if news is this fresh (live market)
 TG_MAX_NEWS_AGE_MINUTES = 1440   # 24 hours for live-market alerts
-TG_MAX_RELAXED_NEWS_AGE_MINUTES = 4320  # 72 hours for pre/after-hours (relaxed) alerts; covers weekend news
+TG_MAX_RELAXED_NEWS_AmINUTES = 4320  # 72 hours for pre/after-hours (relaxed) alerts; covers weekend news
+
+def _load_hermes_env(path: Optional[Path] = None) -> Dict[str, str]:
+    """Read Hermes .env so token/chat_id rotations there take effect automatically.
+
+    The live token is the single source of truth in Hermes .env. Config.yaml is
+    kept as a fallback so the scanner still works if .env is missing or the keys
+    are not present.
+    """
+    env = {}
+    p = path or (Path.home() / "AppData/Local/hermes/.env")
+    if not p.exists():
+        p = Path.home() / ".hermes/.env"
+    if not p.exists():
+        return env
+    try:
+        with open(p, "r", encoding="utf-8", errors="ignore") as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                k, _, v = line.partition("=")
+                env[k.strip()] = v.strip().strip('"').strip("'")
+    except Exception as e:
+        logger.warning("Could not read Hermes .env from %s: %s", p, e)
+    return env
+
 
 class Notifier:
     """Alert dispatcher for Telegram and Email."""
 
     def __init__(self, config: Dict[str, Any]):
         self.cfg = config
-        self.tg_token = config.get('telegram', {}).get('bot_token', '')
-        self.tg_chat = config.get('telegram', {}).get('chat_id', '')
+        hermes_env = _load_hermes_env()
+        # Prefer Hermes .env values so token rotations only require updating one place.
+        self.tg_token = (
+            hermes_env.get("TELEGRAM_BOT_TOKEN")
+            or config.get('telegram', {}).get('bot_token', '')
+        )
+        self.tg_chat = (
+            hermes_env.get("TELEGRAM_CHANNEL_OZMOEG_MONEY_MAKER")
+            or config.get('telegram', {}).get('chat_id', '')
+        )
         self.email_cfg = config.get('email', {})
         # User preference: Telegram channel only. Email is disabled by default.
         self.email_enabled = self.email_cfg.get('enabled', False)
