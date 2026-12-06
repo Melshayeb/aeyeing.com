@@ -218,7 +218,11 @@
             margin: 0 auto;
         }
                 /* ===== ALL NON-DESKTOP: tablets, phones, narrow screens ===== */
-                @media (max-width: 1200px) {
+                @media (max-width: 640px) {
+            .market-timeline-labels { display: none; }
+        }
+
+        @media (max-width: 1200px) {
                     html { font-size: 15px; }
                     .main-grid { grid-template-columns: 1fr; padding: 0.75rem; gap: 0.75rem; }
                     .alert-selector {
@@ -563,8 +567,9 @@
         }
         .market-timeline-segment.pre  { background: #7c4dff; }
         .market-timeline-segment.open { background: var(--accent-green); }
+        .market-timeline-segment.overnight { background: #3d5afe; }
         .market-timeline-segment.post { background: #ffab00; }
-        .market-timeline-segment.closed { background: #546e7a; }
+        .market-timeline-segment.pause { background: #546e7a; }
         .market-timeline-notch {
             position: absolute;
             top: -5px;
@@ -5018,17 +5023,19 @@
 <div class="countdown-next" id="countdown-next">--</div>
 <div class="market-timeline" id="market-timeline">
 <div class="market-timeline-track">
+<div class="market-timeline-segment overnight" data-phase="overnight"></div>
 <div class="market-timeline-segment pre" data-phase="pre"></div>
 <div class="market-timeline-segment open" data-phase="open"></div>
 <div class="market-timeline-segment post" data-phase="post"></div>
-<div class="market-timeline-segment closed" data-phase="closed"></div>
+<div class="market-timeline-segment pause" data-phase="pause"></div>
 <div class="market-timeline-notch" id="market-timeline-notch"></div>
 </div>
 <div class="market-timeline-labels">
+<span data-phase="overnight">Overnight</span>
 <span data-phase="pre">Pre</span>
 <span data-phase="open">Open</span>
 <span data-phase="post">After</span>
-<span data-phase="closed">Closed</span>
+<span data-phase="pause">Pause</span>
 </div>
 </div>
 </div>
@@ -5562,17 +5569,20 @@
 
         function getCurrentUSMarketStatus(now = new Date()) {
             const et = getETParts(now);
-            // Sunday (0) and Saturday (6) are weekend all day.
-            if (et.weekdayNum === 0 || et.weekdayNum >= 6) return 'WEEKEND';
-            // Friday after 20:00 ET is closed for the weekend (aligns with backend AFTER-HOURS end).
-            if (et.weekdayNum === 5 && et.hour >= 20) return 'WEEKEND';
             const minutes = et.hour * 60 + et.minute;
-            if (minutes < 570) { // 09:30
-                if (minutes >= 240) return 'PRE-MARKET'; // 04:00
-                return 'CLOSED';
-            }
-            if (minutes < 960) return 'OPEN'; // 16:00
-            if (minutes < 1200) return 'AFTER-HOURS'; // 20:00
+
+            // 23/5 weekend boundaries
+            if (et.weekdayNum === 6 && minutes < 1260) return 'WEEKEND'; // Sunday before 21:00
+            if (et.weekdayNum === 5) return 'WEEKEND'; // Saturday all day
+            if (et.weekdayNum === 4 && minutes >= 1200) return 'WEEKEND'; // Friday 20:00+
+
+            // Daily pause Mon-Thu 20:00-21:00 ET
+            if (1200 <= minutes && minutes < 1260) return 'CLOSED';
+
+            if (minutes >= 1260 || minutes < 240) return 'OVERNIGHT'; // 21:00-23:59 or 00:00-03:59
+            if (minutes < 570) return 'PRE-MARKET'; // 04:00-09:29
+            if (minutes < 960) return 'OPEN'; // 09:30-15:59
+            if (minutes < 1200) return 'AFTER-HOURS'; // 16:00-19:59
             return 'CLOSED';
         }
 
@@ -5594,29 +5604,54 @@
             const et = getETParts(now);
             const weekdayNum = et.weekdayNum;
             const minutes = et.hour * 60 + et.minute;
-            const isWeekday = weekdayNum >= 1 && weekdayNum <= 5;
-            const tomorrowNum = (weekdayNum + 1) % 7;
 
-            // Phase boundaries in ET minutes from midnight
             const PRE_START = 4 * 60;      // 04:00
             const OPEN_START = 9 * 60 + 30; // 09:30
-            const POST_START = 16 * 60;   // 16:00
-            const DAY_END = 20 * 60;      // 20:00
+            const POST_START = 16 * 60;    // 16:00
+            const DAY_END = 20 * 60;       // 20:00
+            const OVERNIGHT_START = 21 * 60; // 21:00
 
             let phase, targetMinutes, statusText, phaseStart, phaseEnd;
             let targetWeekday = weekdayNum;
 
-            if (!isWeekday) {
-                // Weekend: treat as closed; target next Monday 04:00 pre-market.
+            // 23/5 weekend boundaries
+            if (weekdayNum === 6 && minutes < OVERNIGHT_START) {
+                // Sunday before 21:00 - weekend, target Sunday 21:00
                 phase = 'closed';
-                statusText = '🔴 Weekend — Pre-market in';
-                targetWeekday = 1; // Monday
-                targetMinutes = PRE_START;
+                statusText = '🔴 Weekend — Overnight opens in';
+                targetWeekday = 0;
+                targetMinutes = OVERNIGHT_START;
                 phaseStart = null;
                 phaseEnd = null;
+            } else if (weekdayNum === 5) {
+                // Saturday all day - weekend, target Sunday 21:00
+                phase = 'closed';
+                statusText = '🔴 Weekend — Overnight opens in';
+                targetWeekday = 0;
+                targetMinutes = OVERNIGHT_START;
+                phaseStart = null;
+                phaseEnd = null;
+            } else if (weekdayNum === 4 && minutes >= DAY_END) {
+                // Friday 20:00+ - weekend, target Sunday 21:00
+                phase = 'closed';
+                statusText = '🔴 Weekend — Overnight opens in';
+                targetWeekday = 0;
+                targetMinutes = OVERNIGHT_START;
+                phaseStart = null;
+                phaseEnd = null;
+            } else if (minutes >= OVERNIGHT_START || minutes < PRE_START) {
+                // Overnight: 21:00-23:59 or 00:00-03:59
+                phase = 'overnight';
+                statusText = '🔵 Overnight Session — Pre-market in';
+                targetMinutes = PRE_START;
+                if (minutes >= OVERNIGHT_START) {
+                    targetWeekday = (weekdayNum + 1) % 7;
+                }
+                phaseStart = minutes >= OVERNIGHT_START ? OVERNIGHT_START : 0;
+                phaseEnd = minutes >= OVERNIGHT_START ? 24 * 60 : PRE_START;
             } else if (minutes >= POST_START && minutes < DAY_END) {
                 phase = 'post';
-                statusText = '🟡 After Hours — Closes in';
+                statusText = '🟡 After Hours — Daily pause in';
                 targetMinutes = DAY_END;
                 phaseStart = POST_START;
                 phaseEnd = DAY_END;
@@ -5633,22 +5668,28 @@
                 phaseStart = PRE_START;
                 phaseEnd = OPEN_START;
             } else {
-                // Closed overnight (00:00-04:00 or 20:00-24:00 ET)
-                phase = 'closed';
-                statusText = '🔴 Closed — Pre-market in';
-                targetMinutes = PRE_START;
-                if (minutes >= DAY_END) {
-                    targetWeekday = tomorrowNum;
-                }
-                if (targetWeekday === 0 || targetWeekday === 6) targetWeekday = 1;
-                phaseStart = null;
-                phaseEnd = null;
+                // Daily pause 20:00-21:00 Mon-Thu
+                phase = 'pause';
+                statusText = '⏸ Daily Pause — Overnight opens in';
+                targetMinutes = OVERNIGHT_START;
+                phaseStart = DAY_END;
+                phaseEnd = OVERNIGHT_START;
+            }
+
+            // Adjust weekend targets to Sunday 21:00
+            if (targetWeekday === 0 && phase === 'closed') {
+                // already Sunday 21:00 target
+            } else if (targetWeekday === 0 || targetWeekday === 6) {
+                targetWeekday = 0;
+                targetMinutes = OVERNIGHT_START;
             }
 
             // Calculate target Date in local (Sydney) time
             let probe = new Date(now);
-            while (getETParts(probe).weekdayNum !== targetWeekday) {
+            let safety = 0;
+            while (getETParts(probe).weekdayNum !== targetWeekday && safety < 7) {
                 probe.setDate(probe.getDate() + 1);
+                safety++;
             }
             const targetProbe = getETParts(probe);
             const target = getETDateFor(targetProbe.year, targetProbe.month, targetProbe.day,
@@ -5666,7 +5707,7 @@
                     timeline.style.display = 'none';
                 } else {
                     timeline.style.display = 'block';
-                    const segments = ['pre', 'open', 'post', 'closed'];
+                    const segments = ['overnight', 'pre', 'open', 'post', 'pause'];
                     const segIndex = segments.indexOf(phase);
                     const segCount = segments.length;
                     const segWidth = 100 / segCount;
@@ -5676,7 +5717,7 @@
                         const minutes = et.hour * 60 + et.minute;
                         progress = Math.max(0, Math.min(1, (minutes - phaseStart) / (phaseEnd - phaseStart)));
                     }
-                    const left = segWidth * segIndex + segWidth * progress;
+                    const left = segWidth * Math.max(0, segIndex) + segWidth * progress;
                     notch.style.left = `${left}%`;
                     timeline.querySelectorAll('.market-timeline-labels span').forEach(span => {
                         span.classList.toggle('active', span.dataset.phase === phase);
@@ -5696,7 +5737,7 @@
                     return;
                 }
                 bubbleTimeline.style.display = 'block';
-                const segments = ['pre', 'open', 'post', 'closed'];
+                const segments = ['overnight', 'pre', 'open', 'post', 'pause'];
                 const segIndex = segments.indexOf(phase);
                 const segCount = segments.length;
                 const segWidth = 100 / segCount;
@@ -5706,7 +5747,7 @@
                     const minutes = et.hour * 60 + et.minute;
                     progress = Math.max(0, Math.min(1, (minutes - phaseStart) / (phaseEnd - phaseStart)));
                 }
-                const left = segWidth * segIndex + segWidth * progress;
+                const left = segWidth * Math.max(0, segIndex) + segWidth * progress;
                 bubbleNotch.style.left = `${left}%`;
                 bubbleTimeline.querySelectorAll('.market-timeline-labels span').forEach(span => {
                     span.classList.toggle('active', span.dataset.phase === phase);
@@ -5892,10 +5933,15 @@
                 }
                 const mins = h * 60 + m;
                 const weekday = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(wd);
-                // Active window covers ET 03:00 (1h before US pre-market) through 20:00 (after-hours close).
-                return weekday >= 1 && weekday <= 5 && mins >= 180 && mins < 1200;
+                // 23/5 active window: Sunday 21:00 ET through Friday 20:00 ET,
+                // excluding the daily clearing pause Mon-Thu 20:00-21:00 ET.
+                if (weekday === 5 && mins >= 1200) return false; // Friday 20:00+
+                if (weekday === 6) return false; // Saturday all day
+                if (weekday === 0 && mins < 1260) return false; // Sunday before 21:00
+                if (1200 <= mins && mins < 1260) return false; // daily pause
+                return true;
             } catch (e) {
-                return currentMarketStatus === 'PRE-MARKET';
+                return currentMarketStatus === 'PRE-MARKET' || currentMarketStatus === 'OVERNIGHT';
             }
         }
 
@@ -8806,17 +8852,19 @@
   </div>
   <div class="bubble-market-timeline" id="bubble-market-timeline">
     <div class="market-timeline-track">
+      <div class="market-timeline-segment overnight" data-phase="overnight"></div>
       <div class="market-timeline-segment pre" data-phase="pre"></div>
       <div class="market-timeline-segment open" data-phase="open"></div>
       <div class="market-timeline-segment post" data-phase="post"></div>
-      <div class="market-timeline-segment closed" data-phase="closed"></div>
+      <div class="market-timeline-segment pause" data-phase="pause"></div>
       <div class="market-timeline-notch" id="bubble-market-timeline-notch"></div>
     </div>
     <div class="market-timeline-labels">
+      <span data-phase="overnight">Overnight</span>
       <span data-phase="pre">Pre</span>
       <span data-phase="open">Open</span>
       <span data-phase="post">After</span>
-      <span data-phase="closed">Closed</span>
+      <span data-phase="pause">Pause</span>
     </div>
   </div>
 </div>
@@ -8868,17 +8916,19 @@
   </div>
   <div class="bubble-market-timeline" id="bubble-market-timeline">
     <div class="market-timeline-track">
+      <div class="market-timeline-segment overnight" data-phase="overnight"></div>
       <div class="market-timeline-segment pre" data-phase="pre"></div>
       <div class="market-timeline-segment open" data-phase="open"></div>
       <div class="market-timeline-segment post" data-phase="post"></div>
-      <div class="market-timeline-segment closed" data-phase="closed"></div>
+      <div class="market-timeline-segment pause" data-phase="pause"></div>
       <div class="market-timeline-notch" id="bubble-market-timeline-notch"></div>
     </div>
     <div class="market-timeline-labels">
+      <span data-phase="overnight">Overnight</span>
       <span data-phase="pre">Pre</span>
       <span data-phase="open">Open</span>
       <span data-phase="post">After</span>
-      <span data-phase="closed">Closed</span>
+      <span data-phase="pause">Pause</span>
     </div>
   </div>
 </div>

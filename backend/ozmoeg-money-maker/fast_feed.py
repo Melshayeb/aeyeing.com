@@ -76,21 +76,38 @@ def _quote_fields(quote: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def _is_active_market_window(market: str) -> bool:
-    """Return True during the US active window (ET 03:00 through 20:00 on weekdays).
+    """Return True during the US 23/5 active window (ET local time).
 
-    This is derived from America/New_York market hours so both US and Australian
-    DST changes are handled automatically.
+    Active window: Sunday 21:00 ET through Friday 20:00 ET, excluding the
+    daily clearing pause Mon-Thu 20:00-21:00 ET. Derived from America/New_York
+    so both US and Australian DST changes are handled automatically.
     """
-    sydney = pytz.timezone('Australia/Sydney')
-    now = datetime.now(sydney)
-    if now.weekday() >= 5:
-        return False
-    # Convert current Sydney time to ET and check if it falls within the active window.
-    et_now = now.astimezone(pytz.timezone('America/New_York'))
-    if et_now.weekday() >= 5:
-        return False
+    if market != 'us':
+        sydney = pytz.timezone('Australia/Sydney')
+        now = datetime.now(sydney)
+        if now.weekday() >= 5:
+            return False
+        return 600 <= (now.hour * 60 + now.minute) < 960
+
+    et = pytz.timezone('America/New_York')
+    et_now = datetime.now(et)
+    et_weekday = et_now.weekday()  # Python: Mon=0, Fri=4, Sat=5, Sun=6
     et_minutes = et_now.hour * 60 + et_now.minute
-    return 180 <= et_minutes < 1200  # 03:00 - 20:00 ET
+
+    # 23/5 weekend boundaries
+    if et_weekday == 4 and et_minutes >= 1200:  # Friday 20:00+
+        return False
+    if et_weekday == 5:  # Saturday
+        return False
+    if et_weekday == 6 and et_minutes < 1260:  # Sunday before 21:00
+        return False
+
+    # Daily pause Mon-Thu 20:00-21:00 ET
+    if 1200 <= et_minutes < 1260:
+        return False
+
+    # Active: 21:00-23:59 or 00:00-19:59
+    return et_minutes >= 1260 or et_minutes < 1200
 
 
 def run_fast_feed(market: str = 'us') -> bool:

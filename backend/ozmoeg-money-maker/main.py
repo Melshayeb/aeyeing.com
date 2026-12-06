@@ -85,16 +85,28 @@ def _market_status_now(market: str = 'us', _now_override=None) -> str:
         now = et.localize(now)
     weekday = now.weekday()
     minutes = now.hour * 60 + now.minute
-    if weekday >= 5:
+
+    # 23/5 trading: active Sunday 21:00 ET through Friday 20:00 ET.
+    # Python weekday: Mon=0, Fri=4, Sat=5, Sun=6
+    if weekday == 4 and minutes >= 1200:  # Friday 20:00+ closes the week
         return 'WEEKEND'
-    if minutes < 570:  # 09:30
-        if minutes >= 240:  # 04:00
-            return 'PRE-MARKET'
-        return 'CLOSED'
-    if minutes < 960:  # 16:00
+    if weekday == 5:  # Saturday all day
+        return 'WEEKEND'
+    if weekday == 6 and minutes < 1260:  # Sunday before 21:00
+        return 'WEEKEND'
+
+    # Active phases
+    if minutes >= 1260:  # 21:00-23:59 starts overnight session
+        return 'OVERNIGHT'
+    if minutes < 240:  # 00:00-03:59 continuation of overnight
+        return 'OVERNIGHT'
+    if minutes < 570:  # 04:00-09:29
+        return 'PRE-MARKET'
+    if minutes < 960:  # 09:30-15:59
         return 'OPEN'
-    if minutes < 1200:  # 20:00
+    if minutes < 1200:  # 16:00-19:59
         return 'AFTER-HOURS'
+    # 20:00-21:00 Mon-Thu = daily pause / CLOSED
     return 'CLOSED'
 
 def _is_first_scan_after_us_market_close() -> bool:
@@ -161,37 +173,54 @@ def _market_status_label_for_telegram(market: str, status: str) -> str:
     return f"US Market {status}"
 def _is_us_active_trading_window() -> bool:
     """
-    Return True during the US active trading window, derived from ET market
-    hours so both US and Australian DST changes are handled automatically.
+    Return True during the US 23/5 active window.
 
-    Active window: 03:00 ET through 20:00 ET on US weekdays. This covers:
-      - 03:00-03:59 ET: catalyst watchlist (1h before US pre-market opens)
-      - 04:00-09:29 ET: US pre-market
-      - 09:30-15:59 ET: US regular hours
-      - 16:00-20:00 ET: US after-hours
-    """
-    import pytz
-    from datetime import datetime as _dt
-    et = pytz.timezone('America/New_York')
-    et_now = _dt.now(et)
-    if et_now.weekday() >= 5:
-        return False
-    minutes = et_now.hour * 60 + et_now.minute
-    return 180 <= minutes < 1200  # 03:00 - 20:00 ET
-
-def _is_catalyst_watchlist_window() -> bool:
-    """Return True during the ET catalyst watchlist window (03:00-03:59 ET).
-
-    This is the hour before US pre-market opens (04:00 ET). Derived from ET
+    Active window: Sunday 21:00 ET through Friday 20:00 ET, excluding the
+    daily clearing pause Mon-Thu 20:00-21:00 ET. Derived from ET local time
     so both US and Australian DST changes are handled automatically.
     """
     import pytz
     from datetime import datetime as _dt
     et = pytz.timezone('America/New_York')
     et_now = _dt.now(et)
-    if et_now.weekday() >= 5:
+    weekday = et_now.weekday()
+    minutes = et_now.hour * 60 + et_now.minute
+
+    # Weekend boundaries
+    if weekday == 4 and minutes >= 1200:  # Friday 20:00+
         return False
-    return et_now.hour == 3
+    if weekday == 5:  # Saturday
+        return False
+    if weekday == 6 and minutes < 1260:  # Sunday before 21:00
+        return False
+
+    # Daily pause Mon-Thu 20:00-21:00 ET
+    if 1200 <= minutes < 1260:
+        return False
+
+    # Active: 21:00-23:59 or 00:00-19:59
+    return minutes >= 1260 or minutes < 1200
+
+def _is_catalyst_watchlist_window() -> bool:
+    """Return True during the ET catalyst watchlist window (20:00-20:59 ET).
+
+    This is the hour before the US overnight session opens (21:00 ET).
+    Derived from ET so both US and Australian DST changes are handled
+    automatically. Only active Sunday-Thursday (Friday/Saturday are weekend).
+    """
+    import pytz
+    from datetime import datetime as _dt
+    et = pytz.timezone('America/New_York')
+    et_now = _dt.now(et)
+    et_weekday = et_now.weekday()
+    # Friday 20:00+ and all day Saturday/Sunday before 21:00 are weekend.
+    if et_weekday == 4:  # Friday
+        return False
+    if et_weekday == 5:  # Saturday
+        return False
+    if et_weekday == 6 and et_now.hour < 21:  # Sunday before overnight open
+        return False
+    return et_now.hour == 20
 
 def _scan_allowed_minute(market: str, market_status: str) -> bool:
     """
@@ -227,13 +256,13 @@ def _scan_allowed_minute(market: str, market_status: str) -> bool:
         return True
 
     if market == 'us':
-        # Catalyst watchlist window: 1h before US pre-market, ET-derived.
+        # Catalyst watchlist window: 1h before US overnight session opens (20:00-20:59 ET).
         if _is_catalyst_watchlist_window():
             return True
         if status in ('CLOSED', 'WEEKEND'):
             return False
-        # 1-minute refresh across every active US phase (pre-market, open, after-hours).
-        if status in ('PRE-MARKET', 'OPEN', 'AFTER-HOURS'):
+        # 1-minute refresh across every active US phase (overnight, pre-market, open, after-hours).
+        if status in ('OVERNIGHT', 'PRE-MARKET', 'OPEN', 'AFTER-HOURS'):
             return True
     return False
 
