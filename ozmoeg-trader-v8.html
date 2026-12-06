@@ -5571,10 +5571,10 @@
             const et = getETParts(now);
             const minutes = et.hour * 60 + et.minute;
 
-            // 23/5 weekend boundaries
-            if (et.weekdayNum === 6 && minutes < 1260) return 'WEEKEND'; // Sunday before 21:00
-            if (et.weekdayNum === 5) return 'WEEKEND'; // Saturday all day
-            if (et.weekdayNum === 4 && minutes >= 1200) return 'WEEKEND'; // Friday 20:00+
+            // 23/5 weekend boundaries (JS getDay: Sun=0, Mon=1, ..., Sat=6)
+            if (et.weekdayNum === 0 && minutes < 1260) return 'WEEKEND'; // Sunday before 21:00
+            if (et.weekdayNum === 6) return 'WEEKEND'; // Saturday all day
+            if (et.weekdayNum === 5 && minutes >= 1200) return 'WEEKEND'; // Friday 20:00+
 
             // Daily pause Mon-Thu 20:00-21:00 ET
             if (1200 <= minutes && minutes < 1260) return 'CLOSED';
@@ -5614,8 +5614,8 @@
             let phase, targetMinutes, statusText, phaseStart, phaseEnd;
             let targetWeekday = weekdayNum;
 
-            // 23/5 weekend boundaries
-            if (weekdayNum === 6 && minutes < OVERNIGHT_START) {
+            // 23/5 weekend boundaries (JS getDay: Sun=0, Mon=1, ..., Sat=6)
+            if (weekdayNum === 0 && minutes < OVERNIGHT_START) {
                 // Sunday before 21:00 - weekend, target Sunday 21:00
                 phase = 'closed';
                 statusText = '🔴 Weekend — Overnight opens in';
@@ -5623,7 +5623,7 @@
                 targetMinutes = OVERNIGHT_START;
                 phaseStart = null;
                 phaseEnd = null;
-            } else if (weekdayNum === 5) {
+            } else if (weekdayNum === 6) {
                 // Saturday all day - weekend, target Sunday 21:00
                 phase = 'closed';
                 statusText = '🔴 Weekend — Overnight opens in';
@@ -5631,7 +5631,7 @@
                 targetMinutes = OVERNIGHT_START;
                 phaseStart = null;
                 phaseEnd = null;
-            } else if (weekdayNum === 4 && minutes >= DAY_END) {
+            } else if (weekdayNum === 5 && minutes >= DAY_END) {
                 // Friday 20:00+ - weekend, target Sunday 21:00
                 phase = 'closed';
                 statusText = '🔴 Weekend — Overnight opens in';
