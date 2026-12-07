@@ -52,7 +52,11 @@ class WebsiteUpdater:
             # so users can compare the live scan against the pre-market/after-hours setup list.
             pre_market_results = []
             pre_market_watchlist = []
-            if market_status in ('PRE-MARKET', 'AFTER-HOURS', 'OVERNIGHT'):
+            if market_status == 'OVERNIGHT':
+                # Overnight-only setups belong in the Pre/After/Overnight tab, not the Live tab.
+                pre_market_results = list(scan_results)
+                scan_results = []
+            elif market_status in ('PRE-MARKET', 'AFTER-HOURS'):
                 # Copy so scan_results and pre_market_results are independent JSON arrays.
                 pre_market_results = list(scan_results)
             elif self.scan_results_file.exists():
