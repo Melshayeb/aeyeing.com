@@ -646,6 +646,9 @@ def run_scan(config: Dict[str, Any], args) -> Dict[str, Any]:
             rank_type = 'afterMarket'
         elif market_status_lower == 'open':
             rank_type = 'openMarket'
+        elif market_status_lower == 'overnight':
+            # US overnight session: no official Webull rank type, use daily movers.
+            rank_type = '1d'
         elif market_status_lower == 'closed':
             rank_type = 'preMarket'  # try to get something during the watchlist gap; normal scan won't run here
         else:
