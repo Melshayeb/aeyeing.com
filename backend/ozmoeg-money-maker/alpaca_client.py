@@ -84,7 +84,7 @@ class AlpacaClient:
             logger.warning("Alpaca request error %s: %s", endpoint, e)
             return None
 
-    def get_quote(self, ticker: str) -> Optional[Dict]:
+    def get_quote(self, ticker: str, **kwargs) -> Optional[Dict]:
         """Return latest overnight quote for a single ticker."""
         data = self._request(f"/v2/stocks/{ticker.upper()}/snapshot", {"feed": self.feed})
         if not data:
@@ -104,14 +104,17 @@ class AlpacaClient:
             "ticker": ticker.upper(),
             "symbol": ticker.upper(),
             "price": price,
+            "pprice": price,
             "close": prev_close,
+            "preClose": prev_close,
             "change_pct": change_pct,
+            "changeRatio": change_pct / 100.0,
             "volume": volume,
             "name": ticker.upper(),  # Alpaca snapshot does not include name
             "source": "alpaca_overnight",
         }
 
-    def get_quotes(self, tickers: List[str], max_workers: int = 5, total_budget: float = 12.0) -> Dict[str, Dict]:
+    def get_quotes(self, tickers: List[str], max_workers: int = 5, total_budget: float = 12.0, ticker_ids: Dict[str, int] = None, **kwargs) -> Dict[str, Dict]:
         """Fetch snapshots for many tickers in batches.
 
         Alpaca snapshots endpoint accepts comma-separated symbols. We batch to
@@ -143,8 +146,11 @@ class AlpacaClient:
                         "ticker": sym,
                         "symbol": sym,
                         "price": price,
+                        "pprice": price,
                         "close": prev_close,
+                        "preClose": prev_close,
                         "change_pct": change_pct,
+                        "changeRatio": change_pct / 100.0,
                         "volume": volume,
                         "name": sym,
                         "source": "alpaca_overnight",
@@ -158,11 +164,14 @@ class AlpacaClient:
         return quotes
 
     def active_gainer_loser(self, direction: str = "gainer", rank_type: str = "overnight",
-                            limit: int = 50, ticker_pool: Optional[List[str]] = None) -> Optional[Dict[str, List]]:
+                            limit: int = 50, ticker_pool: Optional[List[str]] = None,
+                            num: int = None, **kwargs) -> Optional[Dict[str, List]]:
         """Return a Webull-format gainer/loser dict from Alpaca overnight snapshots.
 
         ticker_pool: list of tickers to scan. If None, a small default universe is used.
         """
+        if num is not None:
+            limit = num
         if not ticker_pool:
             ticker_pool = self.cfg.get("default_universe", [])
         if not ticker_pool:
@@ -184,7 +193,9 @@ class AlpacaClient:
                 "symbol": sym,
                 "name": sym,
                 "close": str(q["close"]),
+                "preClose": q["close"],
                 "price": price,
+                "pprice": price,
                 "changeRatio": change_pct / 100.0,
                 "change_pct": change_pct,
                 "volume": q["volume"],

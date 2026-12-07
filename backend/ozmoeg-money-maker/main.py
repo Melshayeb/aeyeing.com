@@ -646,12 +646,93 @@ def _load_last_snapshot_tickers(client, repo_path: Path, limit: int = 80) -> Dic
         # Convert result rows back to the Webull rank dict shape.
         out = {}
         if gainers:
-            out['gainer_list'] = [{'ticker': (g.get('ticker') or g.get('symbol')), 'name': g.get('name', ''), 'close': str(g.get('price', g.get('close', '')))} for g in gainers[:limit]]
+            formatted = []
+            for g in gainers[:limit]:
+                sym = g.get('ticker') or g.get('symbol') or ''
+                name = g.get('name', '')
+                price = g.get('price', g.get('close', 0))
+                formatted.append({
+                    'ticker': {'symbol': sym, 'name': name, 'close': str(price)},
+                    'symbol': sym,
+                    'name': name,
+                    'values': {'price': price, 'changeRatio': g.get('change_pct', 0) / 100.0 if g.get('change_pct') else 0},
+                    'close': str(price),
+                })
+            out['gainer_list'] = formatted
         logger.info("Last-snapshot fallback returned %d gainers from %s", len(out.get('gainer_list', [])), latest.name)
         return out
     except Exception as e:
         logger.warning("Failed to load last snapshot tickers: %s", e)
         return {"gainer_list": [], "loser_list": []}
+
+
+def _load_snapshot_ticker_index(repo_path: Path) -> Dict[str, Dict[str, Any]]:
+    """Load the most recent scan snapshot and index tickers by symbol.
+
+    Used to backfill name, market cap, float, country for Alpaca overnight quotes.
+    """
+    try:
+        snapshots = sorted(repo_path.glob('ozmoeg-latest_2*.json'))
+        if not snapshots:
+            return {}
+        latest = snapshots[-1]
+        data = json.loads(latest.read_text(encoding='utf-8'))
+        idx: Dict[str, Dict[str, Any]] = {}
+        for key in ('all_gainers', 'all_losers', 'scan_results', 'pre_market_results',
+                    'overnight_watchlist', 'open_watchlist', 'after_hours_watchlist'):
+            for row in data.get(key, []) or []:
+                if not isinstance(row, dict):
+                    continue
+                t = str(row.get('ticker') or row.get('symbol') or '').upper()
+                if t and t not in idx:
+                    idx[t] = row
+        for rows in (data.get('phase_watchlists') or {}).values():
+            for row in rows or []:
+                if not isinstance(row, dict):
+                    continue
+                t = str(row.get('ticker') or row.get('symbol') or '').upper()
+                if t and t not in idx:
+                    idx[t] = row
+        return idx
+    except Exception as e:
+        logger.warning("Failed to load snapshot ticker index: %s", e)
+        return {}
+
+
+def _enrich_overnight_from_snapshot(items: List[Dict], repo_path: Path) -> List[Dict]:
+    """Backfill name, market cap, float, country for Alpaca overnight items.
+
+    Alpaca market data does not include fundamentals, so we merge the last
+    OzMoEg snapshot fields so the scanner filters and website display work.
+    """
+    if not items:
+        return items
+    idx = _load_snapshot_ticker_index(repo_path)
+    for item in items:
+        sym = str(item.get('ticker') or item.get('symbol') or '').upper()
+        snap = idx.get(sym)
+        if not snap:
+            continue
+        # Name
+        item['name'] = snap.get('name') or item.get('name') or sym
+        # Price reference: Alpaca 'close' is prev close, 'price' is current.
+        item['pprice'] = item.get('price') or item.get('pprice') or snap.get('price')
+        item['preClose'] = item.get('close') or snap.get('preClose') or snap.get('close')
+        # Market cap
+        mcap = snap.get('market_cap') or snap.get('marketValue') or 0
+        if mcap:
+            item['marketValue'] = mcap
+            item['market_cap'] = mcap
+        # Float / outstanding shares
+        fl = snap.get('float_shares') or snap.get('outstandingShares') or snap.get('totalShares') or 0
+        if fl:
+            item['outstandingShares'] = int(fl)
+            item['float_shares'] = int(fl)
+        # Country
+        country = snap.get('country') or snap.get('_country')
+        if country:
+            item['country'] = country
+    return items
 
 
 def _build_overnight_universe(config: Dict[str, Any], repo_path: Path,
@@ -792,8 +873,36 @@ def run_scan(config: Dict[str, Any], args) -> Dict[str, Any]:
             logger.info("Phase preview watchlist update completed: %s", preview_phase)
             return {"scan_results": [], "active_plan": None, "scan_stats": scan_stats, "sent_alerts_summary": []}
 
-        # Determine the appropriate Webull ranking endpoint for the current market phase.
+        # Determine the appropriate market-data client for the current market phase.
         market_status_lower = market_status.lower()
+
+        # Overnight session (20:00-04:00 ET): Webull currently has no data, so use Alpaca.
+        use_alpaca = market_status_lower == 'overnight' and alpaca_client.api_key
+        if use_alpaca:
+            logger.info("Overnight session detected — switching market-data client to Alpaca (feed=%s)", alpaca_client.feed)
+            rank_client = alpaca_client
+            # Build the overnight ticker universe from the last snapshot + phase watchlists.
+            repo_path = Path(config.get('website_updater', {}).get('repo_path', 'C:/Users/elsha/Desktop/aeyeing.com'))
+            overnight_universe = _build_overnight_universe(config, repo_path, phase_watchlists, default_limit=500)
+            # Wrap Alpaca ranking so it uses our universe while keeping the same call signature.
+            def _alpaca_rank(direction, rank_type, attempts=2, **kwargs):
+                try:
+                    # The scanner sometimes passes `num`; normalise to `limit`.
+                    limit = kwargs.pop('num', kwargs.pop('limit', 50))
+                    resp = alpaca_client.active_gainer_loser(direction=direction, rank_type=rank_type, limit=limit, ticker_pool=overnight_universe) or {"gainer_list": [], "loser_list": []}
+                    # Backfill name/market-cap/float/country from last snapshot because Alpaca
+                    # market data does not include fundamentals.
+                    repo_path = Path(config.get('website_updater', {}).get('repo_path', 'C:/Users/elsha/Desktop/aeyeing.com'))
+                    resp['gainer_list'] = _enrich_overnight_from_snapshot(resp.get('gainer_list', []), repo_path)
+                    resp['loser_list'] = _enrich_overnight_from_snapshot(resp.get('loser_list', []), repo_path)
+                    return resp
+                except Exception as e:
+                    logger.warning("Alpaca rank failed: %s (kwargs=%s)", e, kwargs)
+                    return {"gainer_list": [], "loser_list": []}
+            rank_client.active_gainer_loser = _alpaca_rank
+        else:
+            rank_client = client
+
         if market_status_lower == 'pre-market':
             rank_type = 'preMarket'
         elif market_status_lower == 'after-hours':
@@ -801,8 +910,8 @@ def run_scan(config: Dict[str, Any], args) -> Dict[str, Any]:
         elif market_status_lower == 'open':
             rank_type = 'openMarket'
         elif market_status_lower == 'overnight':
-            # US overnight session: no official Webull rank type, use daily movers.
-            rank_type = '1d'
+            # Alpaca overnight feed is used; rank_type is cosmetic here.
+            rank_type = 'overnight'
         elif market_status_lower == 'closed':
             rank_type = 'preMarket'  # try to get something during the watchlist gap; normal scan won't run here
         else:
@@ -814,7 +923,7 @@ def run_scan(config: Dict[str, Any], args) -> Dict[str, Any]:
         def _fetch_rank(direction, rt, attempts=2):
             for attempt in range(attempts):
                 try:
-                    resp = client.active_gainer_loser(direction=direction, rank_type=rt) or {"gainer_list": [], "loser_list": []}
+                    resp = rank_client.active_gainer_loser(direction=direction, rank_type=rt) or {"gainer_list": [], "loser_list": []}
                     if resp.get('gainer_list') or resp.get('loser_list'):
                         return resp
                 except Exception as e:
@@ -822,11 +931,14 @@ def run_scan(config: Dict[str, Any], args) -> Dict[str, Any]:
             return {"gainer_list": [], "loser_list": []}
 
         gainer_loser = _fetch_rank('gainer', rank_type)
-        if not gainer_loser.get('gainer_list') and not gainer_loser.get('loser_list'):
+        if not gainer_loser.get('gainer_list') and not gainer_loser.get('loser_list') and not use_alpaca:
             logger.info("Empty response from rank_type=%s — trying 1d fallback", rank_type)
             gainer_loser = _fetch_rank('gainer', '1d')
         if not gainer_loser.get('gainer_list') and not gainer_loser.get('loser_list'):
-            logger.warning("Webull ranking endpoints returned no data — falling back to last successful snapshot tickers")
+            if use_alpaca:
+                logger.warning("Alpaca returned no overnight movers — falling back to last successful snapshot tickers")
+            else:
+                logger.warning("Webull ranking endpoints returned no data — falling back to last successful snapshot tickers")
             repo_path = Path(config.get('website_updater', {}).get('repo_path', 'C:/Users/elsha/Desktop/aeyeing.com'))
             gainer_loser = _load_last_snapshot_tickers(client, repo_path, limit=80)
 
@@ -843,7 +955,7 @@ def run_scan(config: Dict[str, Any], args) -> Dict[str, Any]:
         if all_gainers and not all_losers:
             for loser_rank_type in (rank_type, '1d'):
                 try:
-                    loser_resp = client.active_gainer_loser(direction='loser', rank_type=loser_rank_type) or {"gainer_list": [], "loser_list": []}
+                    loser_resp = rank_client.active_gainer_loser(direction='loser', rank_type=loser_rank_type) or {"gainer_list": [], "loser_list": []}
                     all_losers = loser_resp.get('loser_list', [])
                     logger.info("Explicit loser fetch (rank_type=%s) returned %d losers", loser_rank_type, len(all_losers))
                     if all_losers:
@@ -856,7 +968,7 @@ def run_scan(config: Dict[str, Any], args) -> Dict[str, Any]:
         # setting overrides the scanner's own ET clock detection.
         scanner_cfg = config.get('scanner', {})
         scanner_cfg['market_status'] = market_status
-        scanner = SmallCapScanner(client, scanner_cfg, config.get('webull', {}).get('region_code', 6), market)
+        scanner = SmallCapScanner(rank_client, scanner_cfg, config.get('webull', {}).get('region_code', 6), market)
 
         # Separate regular candidates from bounce candidates (bouncers)
         regular_candidates = []
