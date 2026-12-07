@@ -715,7 +715,21 @@ def _enrich_overnight_from_snapshot(items: List[Dict], repo_path: Path) -> List[
         # existing _extract_ticker_dict / _price helpers work unchanged.
         if isinstance(item.get('ticker'), str):
             item['symbol'] = sym
-            item['ticker'] = {'symbol': sym, 'name': item.get('name', sym)}
+            item['ticker'] = {
+                'symbol': sym,
+                'name': item.get('name', sym),
+                'volume': item.get('volume', 0),
+                'price': item.get('price', 0),
+                'pprice': item.get('price', 0),
+                'close': item.get('close', 0),
+                'preClose': item.get('close', 0),
+                'changeRatio': item.get('change_pct', 0) / 100.0 if item.get('change_pct') else 0,
+            }
+        # Keep core Alpaca fields accessible at the top level.
+        item['volume'] = item.get('volume', 0) or (snap.get('volume') if snap else 0)
+        if item.get('change_pct'):
+            item['changeRatio'] = item['change_pct'] / 100.0
+        # Backfill from snapshot when available.
         if not snap:
             continue
         t = item['ticker']
@@ -727,6 +741,18 @@ def _enrich_overnight_from_snapshot(items: List[Dict], repo_path: Path) -> List[
         item['preClose'] = item.get('close') or snap.get('preClose') or snap.get('close')
         t['pprice'] = item['pprice']
         t['preClose'] = item['preClose']
+        t['price'] = item['pprice']
+        # Volume
+        if item['volume'] <= 0 and snap.get('volume'):
+            item['volume'] = snap['volume']
+            t['volume'] = snap['volume']
+        elif item['volume']:
+            t['volume'] = item['volume']
+        # Change ratio
+        if item.get('changeRatio') is None and snap.get('change_pct'):
+            item['changeRatio'] = snap['change_pct'] / 100.0
+        if item.get('changeRatio'):
+            t['changeRatio'] = item['changeRatio']
         # Market cap
         mcap = snap.get('market_cap') or snap.get('marketValue') or 0
         if mcap:
