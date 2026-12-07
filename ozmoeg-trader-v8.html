@@ -7607,7 +7607,7 @@
                     marketStatus = realTimeStatus;
                 }
                 currentMarketStatus = marketStatus;
-                const statusEmoji = { 'OPEN': '🟢', 'PRE-MARKET': '🟡', 'AFTER-HOURS': '🟡', 'WEEKEND': '🔴', 'CLOSED': '🔴' }[marketStatus] || '⚪';
+                const statusEmoji = { 'OPEN': '🟢', 'PRE-MARKET': '🟡', 'AFTER-HOURS': '🟡', 'OVERNIGHT': '🔵', 'WEEKEND': '🔴', 'CLOSED': '🔴' }[marketStatus] || '⚪';
                 const marketLabel = currentMarket === 'AUS' ? 'AUS' : 'US';
                 const marketTime = stats.market_time || '';
                 const alerts = results.filter(r => r.status === 'ALERT').length;
@@ -7628,7 +7628,7 @@
                 if (!scannerFirstLoadDone || statusChanged) {
                     if (currentMarket === 'AUS') {
                         setScannerToggleActive('live');
-                    } else if (currentMarketStatus === 'PRE-MARKET' || currentMarketStatus === 'AFTER-HOURS') {
+                    } else if (['PRE-MARKET','AFTER-HOURS','OVERNIGHT'].includes(currentMarketStatus)) {
                         setScannerToggleActive('premarket');
                     } else if (currentMarketStatus === 'OPEN') {
                         setScannerToggleActive('live');

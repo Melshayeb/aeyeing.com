@@ -52,7 +52,7 @@ class WebsiteUpdater:
             # so users can compare the live scan against the pre-market/after-hours setup list.
             pre_market_results = []
             pre_market_watchlist = []
-            if market_status in ('PRE-MARKET', 'AFTER-HOURS'):
+            if market_status in ('PRE-MARKET', 'AFTER-HOURS', 'OVERNIGHT'):
                 pre_market_results = scan_results
             elif self.scan_results_file.exists():
                 try:
