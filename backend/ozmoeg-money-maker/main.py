@@ -711,27 +711,39 @@ def _enrich_overnight_from_snapshot(items: List[Dict], repo_path: Path) -> List[
     for item in items:
         sym = str(item.get('ticker') or item.get('symbol') or '').upper()
         snap = idx.get(sym)
+        # Normalise the ticker field to the Webull nested-dict shape so the
+        # existing _extract_ticker_dict / _price helpers work unchanged.
+        if isinstance(item.get('ticker'), str):
+            item['symbol'] = sym
+            item['ticker'] = {'symbol': sym, 'name': item.get('name', sym)}
         if not snap:
             continue
+        t = item['ticker']
         # Name
         item['name'] = snap.get('name') or item.get('name') or sym
+        t['name'] = item['name']
         # Price reference: Alpaca 'close' is prev close, 'price' is current.
         item['pprice'] = item.get('price') or item.get('pprice') or snap.get('price')
         item['preClose'] = item.get('close') or snap.get('preClose') or snap.get('close')
+        t['pprice'] = item['pprice']
+        t['preClose'] = item['preClose']
         # Market cap
         mcap = snap.get('market_cap') or snap.get('marketValue') or 0
         if mcap:
             item['marketValue'] = mcap
             item['market_cap'] = mcap
+            t['marketValue'] = mcap
         # Float / outstanding shares
         fl = snap.get('float_shares') or snap.get('outstandingShares') or snap.get('totalShares') or 0
         if fl:
             item['outstandingShares'] = int(fl)
             item['float_shares'] = int(fl)
+            t['outstandingShares'] = int(fl)
         # Country
         country = snap.get('country') or snap.get('_country')
         if country:
             item['country'] = country
+            t['_country'] = country
     return items
 
 
@@ -885,11 +897,13 @@ def run_scan(config: Dict[str, Any], args) -> Dict[str, Any]:
             repo_path = Path(config.get('website_updater', {}).get('repo_path', 'C:/Users/elsha/Desktop/aeyeing.com'))
             overnight_universe = _build_overnight_universe(config, repo_path, phase_watchlists, default_limit=500)
             # Wrap Alpaca ranking so it uses our universe while keeping the same call signature.
+            # Keep the real implementation to avoid recursion when we overwrite the instance method.
+            _alpaca_impl = alpaca_client.active_gainer_loser
             def _alpaca_rank(direction, rank_type, attempts=2, **kwargs):
                 try:
                     # The scanner sometimes passes `num`; normalise to `limit`.
                     limit = kwargs.pop('num', kwargs.pop('limit', 50))
-                    resp = alpaca_client.active_gainer_loser(direction=direction, rank_type=rank_type, limit=limit, ticker_pool=overnight_universe) or {"gainer_list": [], "loser_list": []}
+                    resp = _alpaca_impl(direction=direction, rank_type=rank_type, limit=limit, ticker_pool=overnight_universe) or {"gainer_list": [], "loser_list": []}
                     # Backfill name/market-cap/float/country from last snapshot because Alpaca
                     # market data does not include fundamentals.
                     repo_path = Path(config.get('website_updater', {}).get('repo_path', 'C:/Users/elsha/Desktop/aeyeing.com'))
