@@ -767,10 +767,15 @@ def run_scan(config: Dict[str, Any], args) -> Dict[str, Any]:
         if not gainer_loser.get('gainer_list') and not gainer_loser.get('loser_list'):
             logger.warning("Webull ranking endpoints returned no data — falling back to last successful snapshot tickers")
             repo_path = Path(config.get('website_updater', {}).get('repo_path', 'C:/Users/elsha/Desktop/aeyeing.com'))
-            gainer_loser = _load_last_snapshot_tickers(client, repo_path, limit=limit)
+            gainer_loser = _load_last_snapshot_tickers(client, repo_path, limit=80)
 
-        all_gainers = gainer_loser.get('gainer_list', [])
-        all_losers = gainer_loser.get('loser_list', [])
+        # Reduce depth during extended/overnight sessions to keep the 1-minute cadence.
+        if market_status_lower in ('overnight', 'pre-market', 'after-hours'):
+            all_gainers = gainer_loser.get('gainer_list', [])[:20]
+            all_losers = []
+        else:
+            all_gainers = gainer_loser.get('gainer_list', [])[:40]
+            all_losers = gainer_loser.get('loser_list', [])[:40]
         logger.info("Fetched %d gainers and %d losers", len(all_gainers), len(all_losers))
 
         # If we still have no losers but have gainers, ask for losers explicitly.
