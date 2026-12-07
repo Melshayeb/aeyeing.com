@@ -1470,18 +1470,436 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <script id="ozmoeg-embedded-data" type="application/json" data-us='{
-  &quot;last_updated&quot;: &quot;2026-12-07T23:55:20.413178Z&quot;,
+  &quot;last_updated&quot;: &quot;2026-12-07T23:57:22.210833Z&quot;,
   &quot;market_status&quot;: &quot;AFTER-HOURS&quot;,
   &quot;status&quot;: &quot;AFTER-HOURS&quot;,
   &quot;scan_results&quot;: [
     {
+      &quot;ticker&quot;: &quot;YMAT&quot;,
+      &quot;name&quot;: &quot;J-Star Holding&quot;,
+      &quot;status&quot;: &quot;ALERT&quot;,
+      &quot;source&quot;: &quot;regular&quot;,
+      &quot;price&quot;: 5.57,
+      &quot;change_pct&quot;: 33.53,
+      &quot;volume&quot;: 3314579,
+      &quot;market_cap&quot;: 1880702.72,
+      &quot;float_shares&quot;: 293054,
+      &quot;country&quot;: &quot;Taiwan&quot;,
+      &quot;cap_size&quot;: &quot;nano-cap&quot;,
+      &quot;is_penny_stock&quot;: false,
+      &quot;scan_reason&quot;: &quot;Passed filters&quot;,
+      &quot;scan_passed&quot;: true,
+      &quot;sec_filings&quot;: &quot;424B5 (Nov 23)&quot;,
+      &quot;result&quot;: &quot;+33.5% · Entry $5.57 · T1 $5.79 · T2 $5.90 · T3 $6.13&quot;,
+      &quot;plan&quot;: {
+        &quot;valid&quot;: true,
+        &quot;ticker&quot;: &quot;YMAT&quot;,
+        &quot;entry&quot;: 5.57,
+        &quot;stop&quot;: 5.4586,
+        &quot;targets&quot;: {
+          &quot;t1&quot;: 5.7928,
+          &quot;t2&quot;: 5.9042,
+          &quot;t3&quot;: 6.127
+        },
+        &quot;risk_per_share&quot;: 0.1114,
+        &quot;risk_amount&quot;: 20.0,
+        &quot;daily_risk_budget&quot;: 60.0,
+        &quot;risk_unit_label&quot;: &quot;R = $20.0 (3% daily ÷ 3 trades)&quot;,
+        &quot;shares&quot;: 53,
+        &quot;position_value&quot;: 295.21,
+        &quot;risk_reward&quot;: 2.0,
+        &quot;confidence&quot;: &quot;MED&quot;,
+        &quot;strategy&quot;: &quot;Demand zone + candlestick confirmation scalp&quot;,
+        &quot;exit_rules&quot;: {
+          &quot;momentum_based&quot;: true,
+          &quot;time_based&quot;: false,
+          &quot;trail_breakeven_at&quot;: &quot;+1%&quot;,
+          &quot;hard_stop&quot;: &quot;$5.4586&quot;
+        }
+      },
+      &quot;ta&quot;: {
+        &quot;valid&quot;: false,
+        &quot;error&quot;: &quot;No bar data&quot;
+      },
+      &quot;news&quot;: {
+        &quot;ticker&quot;: &quot;YMAT&quot;,
+        &quot;total_items&quot;: 20,
+        &quot;scored_items&quot;: [
+          {
+            &quot;title&quot;: &quot;Weekly Report: what happened at YMAT last week (1130-1204)?&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;14h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T09:56:46.425+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Why SentinelOne Shares Are Trading Higher By Around 14%; Here Are 20 Stocks Moving Premarket&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;3d ago · 04 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-04T09:21:21.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;J-Star announces effective date of 1-for-10 share consolidation&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-03T14:33:59.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;J-Star announces 1-for-10 share consolidation&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-03T14:15:37.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          }
+        ],
+        &quot;headlines&quot;: [
+          {
+            &quot;title&quot;: &quot;Weekly Report: what happened at YMAT last week (1130-1204)?&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;14h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T09:56:46.425+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Why SentinelOne Shares Are Trading Higher By Around 14%; Here Are 20 Stocks Moving Premarket&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;3d ago · 04 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-04T09:21:21.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;J-Star announces effective date of 1-for-10 share consolidation&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-03T14:33:59.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;J-Star announces 1-for-10 share consolidation&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-03T14:15:37.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          }
+        ],
+        &quot;red_flags&quot;: [],
+        &quot;max_score&quot;: 0,
+        &quot;avg_score&quot;: 0.0,
+        &quot;catalyst_confirmed&quot;: false,
+        &quot;high_impact_count&quot;: 0,
+        &quot;top_headline&quot;: &quot;Weekly Report: what happened at YMAT last week (1130-1204)?&quot;,
+        &quot;news_filter_reason&quot;: &quot;low catalyst score (max 0/5)&quot;
+      },
+      &quot;tape&quot;: {
+        &quot;ticker&quot;: &quot;YMAT&quot;,
+        &quot;valid&quot;: true,
+        &quot;stale&quot;: false,
+        &quot;no_move&quot;: false,
+        &quot;tape_score&quot;: 8.0,
+        &quot;rvol&quot;: 4.69,
+        &quot;volume_indicator&quot;: &quot;high&quot;,
+        &quot;volume&quot;: 3314579,
+        &quot;adv&quot;: 706697,
+        &quot;recent_pct_of_adv&quot;: 469.02,
+        &quot;volume_acceleration&quot;: -0.963,
+        &quot;price_velocity_pct&quot;: 0.0,
+        &quot;buy_pressure_pct&quot;: 52.96,
+        &quot;large_bar_count&quot;: 129,
+        &quot;vwap_distance_pct&quot;: 12.952,
+        &quot;recent_volume&quot;: 3314579,
+        &quot;prior_volume&quot;: 0,
+        &quot;median_range&quot;: 0.0589,
+        &quot;last_price&quot;: 4.16,
+        &quot;vwap&quot;: 4.778976511315672,
+        &quot;last_trade_time&quot;: &quot;2026-12-07T23:56:53.354000+00:00&quot;,
+        &quot;stale_age_seconds&quot;: 74
+      },
+      &quot;date&quot;: &quot;2026-12-08&quot;,
+      &quot;time&quot;: &quot;10:57:19&quot;,
+      &quot;skip_news_check&quot;: true,
+      &quot;red_flag&quot;: false,
+      &quot;previous_price&quot;: 5.51
+    },
+    {
+      &quot;ticker&quot;: &quot;POAS&quot;,
+      &quot;name&quot;: &quot;PHAOS TECHNOLOGY HLDGS (CAYMAN&quot;,
+      &quot;status&quot;: &quot;ALERT&quot;,
+      &quot;source&quot;: &quot;regular&quot;,
+      &quot;price&quot;: 2.37,
+      &quot;change_pct&quot;: 13.4,
+      &quot;volume&quot;: 50703286,
+      &quot;market_cap&quot;: 4399057.08,
+      &quot;float_shares&quot;: 767705,
+      &quot;country&quot;: &quot;Singapore&quot;,
+      &quot;cap_size&quot;: &quot;nano-cap&quot;,
+      &quot;is_penny_stock&quot;: false,
+      &quot;scan_reason&quot;: &quot;Passed filters&quot;,
+      &quot;scan_passed&quot;: true,
+      &quot;sec_filings&quot;: &quot;&quot;,
+      &quot;result&quot;: &quot;+13.4% · Entry $2.37 · T1 $2.46 · T2 $2.51 · T3 $2.61&quot;,
+      &quot;plan&quot;: {
+        &quot;valid&quot;: true,
+        &quot;ticker&quot;: &quot;POAS&quot;,
+        &quot;entry&quot;: 2.37,
+        &quot;stop&quot;: 2.3226,
+        &quot;targets&quot;: {
+          &quot;t1&quot;: 2.4648,
+          &quot;t2&quot;: 2.5122,
+          &quot;t3&quot;: 2.607
+        },
+        &quot;risk_per_share&quot;: 0.0474,
+        &quot;risk_amount&quot;: 20.0,
+        &quot;daily_risk_budget&quot;: 60.0,
+        &quot;risk_unit_label&quot;: &quot;R = $20.0 (3% daily ÷ 3 trades)&quot;,
+        &quot;shares&quot;: 126,
+        &quot;position_value&quot;: 298.62,
+        &quot;risk_reward&quot;: 2.0,
+        &quot;confidence&quot;: &quot;MED&quot;,
+        &quot;strategy&quot;: &quot;Demand zone + candlestick confirmation scalp&quot;,
+        &quot;exit_rules&quot;: {
+          &quot;momentum_based&quot;: true,
+          &quot;time_based&quot;: false,
+          &quot;trail_breakeven_at&quot;: &quot;+1%&quot;,
+          &quot;hard_stop&quot;: &quot;$2.3226&quot;
+        }
+      },
+      &quot;ta&quot;: {
+        &quot;valid&quot;: false,
+        &quot;error&quot;: &quot;No bar data&quot;
+      },
+      &quot;news&quot;: {
+        &quot;ticker&quot;: &quot;POAS&quot;,
+        &quot;total_items&quot;: 20,
+        &quot;scored_items&quot;: [
+          {
+            &quot;title&quot;: &quot;Phaos Technology Stock Jumps on SONAX Distributor Stake Deal&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;8h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T15:45:10.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Nasdaq Down Over 300 Points; Tesla Shares Plummet&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;9h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T14:43:57.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;12 Information Technology Stocks Moving In Monday&#39;s Pre-Market Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;11h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T12:05:31.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Phaos Technology to acquire 20% interest in Universal Consultants&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;12h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T11:35:34.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Phaos Technology Signs Nonbinding MoU To Acquire 20% Of Universal Consultants, The Sole Singapore Distributor Of German Car Care Brand SONAX, For Shares&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;12h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T11:33:28.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Weekly Report: what happened at POAS last week (1130-1204)?&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;13h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T10:35:03.560+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;12 Information Technology Stocks Moving In Thursday&#39;s Intraday Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-03T17:05:41.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Phaos names Gan Hong Loon CEO and Ng Huijun interim CFO&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-03T12:57:27.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Phaos Technology (POAS) Expands Into Silicon Photonics With New Singapore Laboratory; Stock Up&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;5d ago · 02 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-02T11:43:58.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          }
+        ],
+        &quot;headlines&quot;: [
+          {
+            &quot;title&quot;: &quot;Phaos Technology Stock Jumps on SONAX Distributor Stake Deal&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;8h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T15:45:10.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Nasdaq Down Over 300 Points; Tesla Shares Plummet&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;9h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T14:43:57.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;12 Information Technology Stocks Moving In Monday&#39;s Pre-Market Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;11h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T12:05:31.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Phaos Technology to acquire 20% interest in Universal Consultants&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;12h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T11:35:34.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Phaos Technology Signs Nonbinding MoU To Acquire 20% Of Universal Consultants, The Sole Singapore Distributor Of German Car Care Brand SONAX, For Shares&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;12h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T11:33:28.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Weekly Report: what happened at POAS last week (1130-1204)?&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;13h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T10:35:03.560+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;12 Information Technology Stocks Moving In Thursday&#39;s Intraday Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-03T17:05:41.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Phaos names Gan Hong Loon CEO and Ng Huijun interim CFO&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-03T12:57:27.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Phaos Technology (POAS) Expands Into Silicon Photonics With New Singapore Laboratory; Stock Up&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;5d ago · 02 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-02T11:43:58.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          }
+        ],
+        &quot;red_flags&quot;: [],
+        &quot;max_score&quot;: 0,
+        &quot;avg_score&quot;: 0.0,
+        &quot;catalyst_confirmed&quot;: false,
+        &quot;high_impact_count&quot;: 0,
+        &quot;top_headline&quot;: &quot;Phaos Technology Stock Jumps on SONAX Distributor Stake Deal&quot;,
+        &quot;news_filter_reason&quot;: &quot;low catalyst score (max 0/5)&quot;
+      },
+      &quot;tape&quot;: {
+        &quot;ticker&quot;: &quot;POAS&quot;,
+        &quot;valid&quot;: true,
+        &quot;stale&quot;: false,
+        &quot;no_move&quot;: false,
+        &quot;tape_score&quot;: 8.0,
+        &quot;rvol&quot;: 16.34,
+        &quot;volume_indicator&quot;: &quot;high&quot;,
+        &quot;volume&quot;: 50703286,
+        &quot;adv&quot;: 3102834,
+        &quot;recent_pct_of_adv&quot;: 1634.1,
+        &quot;volume_acceleration&quot;: -0.94,
+        &quot;price_velocity_pct&quot;: 0.029,
+        &quot;buy_pressure_pct&quot;: 47.59,
+        &quot;large_bar_count&quot;: 187,
+        &quot;vwap_distance_pct&quot;: 20.925,
+        &quot;recent_volume&quot;: 50703286,
+        &quot;prior_volume&quot;: 0,
+        &quot;median_range&quot;: 0.04,
+        &quot;last_price&quot;: 2.09,
+        &quot;vwap&quot;: 2.6430744458970215,
+        &quot;last_trade_time&quot;: &quot;2026-12-07T23:56:56.494000+00:00&quot;,
+        &quot;stale_age_seconds&quot;: 52
+      },
+      &quot;date&quot;: &quot;2026-12-08&quot;,
+      &quot;time&quot;: &quot;10:57:19&quot;,
+      &quot;skip_news_check&quot;: true,
+      &quot;red_flag&quot;: false,
+      &quot;previous_price&quot;: null
+    },
+    {
       &quot;ticker&quot;: &quot;CHGA&quot;,
       &quot;name&quot;: &quot;Change Agents Corp&quot;,
       &quot;status&quot;: &quot;ALERT&quot;,
       &quot;source&quot;: &quot;regular&quot;,
-      &quot;price&quot;: 1.43,
-      &quot;change_pct&quot;: 23.28,
-      &quot;volume&quot;: 71036977,
+      &quot;price&quot;: 1.47,
+      &quot;change_pct&quot;: 27.450000000000003,
+      &quot;volume&quot;: 71093606,
       &quot;market_cap&quot;: 1910966.6,
       &quot;float_shares&quot;: 1326182,
       &quot;country&quot;: &quot;United States&quot;,
@@ -1490,23 +1908,23 @@
       &quot;scan_reason&quot;: &quot;Passed filters&quot;,
       &quot;scan_passed&quot;: true,
       &quot;sec_filings&quot;: &quot;S-1 (Dec 07), 8-K (Nov 27), 8-K (Nov 25)&quot;,
-      &quot;result&quot;: &quot;+23.3% · Entry $1.43 · T1 $1.49 · T2 $1.52 · T3 $1.57&quot;,
+      &quot;result&quot;: &quot;+27.5% · Entry $1.47 · T1 $1.53 · T2 $1.56 · T3 $1.62&quot;,
       &quot;plan&quot;: {
         &quot;valid&quot;: true,
         &quot;ticker&quot;: &quot;CHGA&quot;,
-        &quot;entry&quot;: 1.43,
-        &quot;stop&quot;: 1.4014,
+        &quot;entry&quot;: 1.47,
+        &quot;stop&quot;: 1.4406,
         &quot;targets&quot;: {
-          &quot;t1&quot;: 1.4872,
-          &quot;t2&quot;: 1.5158,
-          &quot;t3&quot;: 1.573
+          &quot;t1&quot;: 1.5288,
+          &quot;t2&quot;: 1.5582,
+          &quot;t3&quot;: 1.617
         },
-        &quot;risk_per_share&quot;: 0.0286,
+        &quot;risk_per_share&quot;: 0.0294,
         &quot;risk_amount&quot;: 20.0,
         &quot;daily_risk_budget&quot;: 60.0,
         &quot;risk_unit_label&quot;: &quot;R = $20.0 (3% daily ÷ 3 trades)&quot;,
-        &quot;shares&quot;: 209,
-        &quot;position_value&quot;: 298.87,
+        &quot;shares&quot;: 204,
+        &quot;position_value&quot;: 299.88,
         &quot;risk_reward&quot;: 2.0,
         &quot;confidence&quot;: &quot;MED&quot;,
         &quot;strategy&quot;: &quot;Demand zone + candlestick confirmation scalp&quot;,
@@ -1514,7 +1932,7 @@
           &quot;momentum_based&quot;: true,
           &quot;time_based&quot;: false,
           &quot;trail_breakeven_at&quot;: &quot;+1%&quot;,
-          &quot;hard_stop&quot;: &quot;$1.4014&quot;
+          &quot;hard_stop&quot;: &quot;$1.4406&quot;
         }
       },
       &quot;ta&quot;: {
@@ -1578,382 +1996,63 @@
         &quot;stale&quot;: false,
         &quot;no_move&quot;: false,
         &quot;tape_score&quot;: 8.0,
-        &quot;rvol&quot;: 43.0,
+        &quot;rvol&quot;: 43.03,
         &quot;volume_indicator&quot;: &quot;high&quot;,
-        &quot;volume&quot;: 71036977,
+        &quot;volume&quot;: 71093606,
         &quot;adv&quot;: 1652065,
-        &quot;recent_pct_of_adv&quot;: 4299.89,
-        &quot;volume_acceleration&quot;: -0.232,
-        &quot;price_velocity_pct&quot;: 13.433,
-        &quot;buy_pressure_pct&quot;: 49.98,
+        &quot;recent_pct_of_adv&quot;: 4303.32,
+        &quot;volume_acceleration&quot;: -0.249,
+        &quot;price_velocity_pct&quot;: 18.881,
+        &quot;buy_pressure_pct&quot;: 50.13,
         &quot;large_bar_count&quot;: 73,
         &quot;vwap_distance_pct&quot;: 22.249,
-        &quot;recent_volume&quot;: 71036977,
+        &quot;recent_volume&quot;: 71093606,
         &quot;prior_volume&quot;: 0,
         &quot;median_range&quot;: 0.03,
         &quot;last_price&quot;: 1.16,
         &quot;vwap&quot;: 0.9488839171250663,
-        &quot;last_trade_time&quot;: &quot;2026-12-07T23:55:00.896000+00:00&quot;,
-        &quot;stale_age_seconds&quot;: 17
+        &quot;last_trade_time&quot;: &quot;2026-12-07T23:56:59.323000+00:00&quot;,
+        &quot;stale_age_seconds&quot;: 20
       },
       &quot;date&quot;: &quot;2026-12-08&quot;,
-      &quot;time&quot;: &quot;10:55:18&quot;,
+      &quot;time&quot;: &quot;10:57:20&quot;,
       &quot;skip_news_check&quot;: true,
       &quot;red_flag&quot;: false,
       &quot;previous_price&quot;: 1.43
-    },
-    {
-      &quot;ticker&quot;: &quot;YMAT&quot;,
-      &quot;name&quot;: &quot;J-Star Holding&quot;,
-      &quot;status&quot;: &quot;ALERT&quot;,
-      &quot;source&quot;: &quot;regular&quot;,
-      &quot;price&quot;: 5.51,
-      &quot;change_pct&quot;: 32.45,
-      &quot;volume&quot;: 3313112,
-      &quot;market_cap&quot;: 1880702.72,
-      &quot;float_shares&quot;: 293054,
-      &quot;country&quot;: &quot;Taiwan&quot;,
-      &quot;cap_size&quot;: &quot;nano-cap&quot;,
-      &quot;is_penny_stock&quot;: false,
-      &quot;scan_reason&quot;: &quot;Passed filters&quot;,
-      &quot;scan_passed&quot;: true,
-      &quot;sec_filings&quot;: &quot;424B5 (Nov 23)&quot;,
-      &quot;result&quot;: &quot;+32.5% · Entry $5.51 · T1 $5.73 · T2 $5.84 · T3 $6.06&quot;,
-      &quot;plan&quot;: {
-        &quot;valid&quot;: true,
-        &quot;ticker&quot;: &quot;YMAT&quot;,
-        &quot;entry&quot;: 5.51,
-        &quot;stop&quot;: 5.3998,
-        &quot;targets&quot;: {
-          &quot;t1&quot;: 5.7304,
-          &quot;t2&quot;: 5.8406,
-          &quot;t3&quot;: 6.061
-        },
-        &quot;risk_per_share&quot;: 0.1102,
-        &quot;risk_amount&quot;: 20.0,
-        &quot;daily_risk_budget&quot;: 60.0,
-        &quot;risk_unit_label&quot;: &quot;R = $20.0 (3% daily ÷ 3 trades)&quot;,
-        &quot;shares&quot;: 54,
-        &quot;position_value&quot;: 297.54,
-        &quot;risk_reward&quot;: 2.0,
-        &quot;confidence&quot;: &quot;MED&quot;,
-        &quot;strategy&quot;: &quot;Demand zone + candlestick confirmation scalp&quot;,
-        &quot;exit_rules&quot;: {
-          &quot;momentum_based&quot;: true,
-          &quot;time_based&quot;: false,
-          &quot;trail_breakeven_at&quot;: &quot;+1%&quot;,
-          &quot;hard_stop&quot;: &quot;$5.3998&quot;
-        }
-      },
-      &quot;ta&quot;: {
-        &quot;valid&quot;: false,
-        &quot;error&quot;: &quot;No bar data&quot;
-      },
-      &quot;news&quot;: {
-        &quot;ticker&quot;: &quot;YMAT&quot;,
-        &quot;total_items&quot;: 20,
-        &quot;scored_items&quot;: [
-          {
-            &quot;title&quot;: &quot;Weekly Report: what happened at YMAT last week (1130-1204)?&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;13h ago · 07 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-07T09:56:46.425+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;Why SentinelOne Shares Are Trading Higher By Around 14%; Here Are 20 Stocks Moving Premarket&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;3d ago · 04 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-04T09:21:21.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;J-Star announces effective date of 1-for-10 share consolidation&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-03T14:33:59.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;J-Star announces 1-for-10 share consolidation&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-03T14:15:37.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          }
-        ],
-        &quot;headlines&quot;: [
-          {
-            &quot;title&quot;: &quot;Weekly Report: what happened at YMAT last week (1130-1204)?&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;13h ago · 07 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-07T09:56:46.425+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;Why SentinelOne Shares Are Trading Higher By Around 14%; Here Are 20 Stocks Moving Premarket&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;3d ago · 04 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-04T09:21:21.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;J-Star announces effective date of 1-for-10 share consolidation&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-03T14:33:59.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;J-Star announces 1-for-10 share consolidation&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-03T14:15:37.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          }
-        ],
-        &quot;red_flags&quot;: [],
-        &quot;max_score&quot;: 0,
-        &quot;avg_score&quot;: 0.0,
-        &quot;catalyst_confirmed&quot;: false,
-        &quot;high_impact_count&quot;: 0,
-        &quot;top_headline&quot;: &quot;Weekly Report: what happened at YMAT last week (1130-1204)?&quot;,
-        &quot;news_filter_reason&quot;: &quot;low catalyst score (max 0/5)&quot;
-      },
-      &quot;tape&quot;: {
-        &quot;ticker&quot;: &quot;YMAT&quot;,
-        &quot;valid&quot;: true,
-        &quot;stale&quot;: false,
-        &quot;no_move&quot;: false,
-        &quot;tape_score&quot;: 8.0,
-        &quot;rvol&quot;: 4.69,
-        &quot;volume_indicator&quot;: &quot;high&quot;,
-        &quot;volume&quot;: 3313112,
-        &quot;adv&quot;: 706697,
-        &quot;recent_pct_of_adv&quot;: 468.82,
-        &quot;volume_acceleration&quot;: -0.96,
-        &quot;price_velocity_pct&quot;: 5.581,
-        &quot;buy_pressure_pct&quot;: 52.77,
-        &quot;large_bar_count&quot;: 129,
-        &quot;vwap_distance_pct&quot;: 12.952,
-        &quot;recent_volume&quot;: 3313112,
-        &quot;prior_volume&quot;: 0,
-        &quot;median_range&quot;: 0.0592,
-        &quot;last_price&quot;: 4.16,
-        &quot;vwap&quot;: 4.778976511315672,
-        &quot;last_trade_time&quot;: &quot;2026-12-07T23:54:55.341000+00:00&quot;,
-        &quot;stale_age_seconds&quot;: 28
-      },
-      &quot;date&quot;: &quot;2026-12-08&quot;,
-      &quot;time&quot;: &quot;10:55:18&quot;,
-      &quot;skip_news_check&quot;: true,
-      &quot;red_flag&quot;: false,
-      &quot;previous_price&quot;: 5.53
-    },
-    {
-      &quot;ticker&quot;: &quot;BFLR&quot;,
-      &quot;name&quot;: &quot;BlueFlare Inc&quot;,
-      &quot;status&quot;: &quot;CANDIDATE&quot;,
-      &quot;source&quot;: &quot;top_gainer_exempt&quot;,
-      &quot;price&quot;: 0.0112,
-      &quot;change_pct&quot;: 67.16,
-      &quot;volume&quot;: 869889663,
-      &quot;market_cap&quot;: 655302.24,
-      &quot;float_shares&quot;: 82835148,
-      &quot;country&quot;: &quot;United States&quot;,
-      &quot;cap_size&quot;: &quot;nano-cap&quot;,
-      &quot;is_penny_stock&quot;: true,
-      &quot;scan_reason&quot;: &quot;Top gainer tape exempt (67.2%, rvol 13.3x)&quot;,
-      &quot;scan_passed&quot;: true,
-      &quot;sec_filings&quot;: &quot;&quot;,
-      &quot;result&quot;: &quot;Top-10 gainer tape momentum · +67.2%&quot;,
-      &quot;plan&quot;: {
-        &quot;valid&quot;: true,
-        &quot;ticker&quot;: &quot;BFLR&quot;,
-        &quot;entry&quot;: 0.0112,
-        &quot;stop&quot;: 0.011,
-        &quot;targets&quot;: {
-          &quot;t1&quot;: 0.0116,
-          &quot;t2&quot;: 0.0118,
-          &quot;t3&quot;: 0.0122
-        },
-        &quot;risk_per_share&quot;: 0.0002,
-        &quot;risk_amount&quot;: 20.0,
-        &quot;daily_risk_budget&quot;: 60.0,
-        &quot;risk_unit_label&quot;: &quot;R = $20.0 (3% daily ÷ 3 trades)&quot;,
-        &quot;shares&quot;: 26785,
-        &quot;position_value&quot;: 299.99,
-        &quot;risk_reward&quot;: 2.0,
-        &quot;confidence&quot;: &quot;MED&quot;,
-        &quot;strategy&quot;: &quot;Demand zone + candlestick confirmation scalp&quot;,
-        &quot;exit_rules&quot;: {
-          &quot;momentum_based&quot;: true,
-          &quot;time_based&quot;: false,
-          &quot;trail_breakeven_at&quot;: &quot;+1%&quot;,
-          &quot;hard_stop&quot;: &quot;$0.011&quot;
-        }
-      },
-      &quot;ta&quot;: {
-        &quot;valid&quot;: false,
-        &quot;error&quot;: &quot;No bar data&quot;
-      },
-      &quot;news&quot;: {
-        &quot;ticker&quot;: &quot;BFLR&quot;,
-        &quot;total_items&quot;: 20,
-        &quot;scored_items&quot;: [
-          {
-            &quot;title&quot;: &quot;Weekly Report: what happened at BFLR last week (1130-1204)?&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;14h ago · 07 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-07T09:06:47.574+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;Why SentinelOne Shares Are Trading Higher By Around 14%; Here Are 20 Stocks Moving Premarket&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;3d ago · 04 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-04T09:21:21.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;BlueFlare, Inc. Files Form 8-K Reporting Name Change to BlueFlare, Inc. Effective November 25, 2026&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-03T01:08:55.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          }
-        ],
-        &quot;headlines&quot;: [
-          {
-            &quot;title&quot;: &quot;Weekly Report: what happened at BFLR last week (1130-1204)?&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;14h ago · 07 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-07T09:06:47.574+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;Why SentinelOne Shares Are Trading Higher By Around 14%; Here Are 20 Stocks Moving Premarket&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;3d ago · 04 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-04T09:21:21.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;BlueFlare, Inc. Files Form 8-K Reporting Name Change to BlueFlare, Inc. Effective November 25, 2026&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-03T01:08:55.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          }
-        ],
-        &quot;red_flags&quot;: [
-          {
-            &quot;title&quot;: &quot;BlueFlare, Inc. Receives Nasdaq Staff Delisting Determination&quot;,
-            &quot;flag&quot;: &quot;delisting&quot;
-          },
-          {
-            &quot;title&quot;: &quot;BlueFlare Faces Nasdaq Delisting After Low Bid Price Violation&quot;,
-            &quot;flag&quot;: &quot;delisting&quot;
-          }
-        ],
-        &quot;max_score&quot;: 0,
-        &quot;avg_score&quot;: 0.0,
-        &quot;catalyst_confirmed&quot;: false,
-        &quot;high_impact_count&quot;: 0,
-        &quot;top_headline&quot;: &quot;Weekly Report: what happened at BFLR last week (1130-1204)?&quot;,
-        &quot;news_filter_reason&quot;: &quot;news red flags; low catalyst score (max 0/5); red flags: delisting&quot;
-      },
-      &quot;tape&quot;: {
-        &quot;ticker&quot;: &quot;BFLR&quot;,
-        &quot;valid&quot;: true,
-        &quot;stale&quot;: false,
-        &quot;no_move&quot;: false,
-        &quot;tape_score&quot;: 8.0,
-        &quot;rvol&quot;: 13.33,
-        &quot;volume_indicator&quot;: &quot;high&quot;,
-        &quot;volume&quot;: 869889663,
-        &quot;adv&quot;: 65243450,
-        &quot;recent_pct_of_adv&quot;: 1333.3,
-        &quot;volume_acceleration&quot;: -0.585,
-        &quot;price_velocity_pct&quot;: 6.294,
-        &quot;buy_pressure_pct&quot;: 49.88,
-        &quot;large_bar_count&quot;: 274,
-        &quot;vwap_distance_pct&quot;: 32.661,
-        &quot;recent_volume&quot;: 869889663,
-        &quot;prior_volume&quot;: 0,
-        &quot;median_range&quot;: 0.0001,
-        &quot;last_price&quot;: 0.0067,
-        &quot;vwap&quot;: 0.00994966246748809,
-        &quot;last_trade_time&quot;: &quot;2026-12-07T23:54:56.082000+00:00&quot;,
-        &quot;stale_age_seconds&quot;: 21
-      },
-      &quot;date&quot;: &quot;2026-12-08&quot;,
-      &quot;time&quot;: &quot;10:55:19&quot;,
-      &quot;skip_news_check&quot;: true,
-      &quot;red_flag&quot;: true,
-      &quot;previous_price&quot;: 0.011
     },
     {
       &quot;ticker&quot;: &quot;FFAI&quot;,
       &quot;name&quot;: &quot;Faraday Future Physical AI Ecosystem Inc&quot;,
       &quot;status&quot;: &quot;CANDIDATE&quot;,
       &quot;source&quot;: &quot;top_gainer_exempt&quot;,
-      &quot;price&quot;: 0.133,
-      &quot;change_pct&quot;: 38.66,
-      &quot;volume&quot;: 82270516,
+      &quot;price&quot;: 0.134,
+      &quot;change_pct&quot;: 39.71,
+      &quot;volume&quot;: 82860147,
       &quot;market_cap&quot;: 1222261.74,
       &quot;float_shares&quot;: 12734797,
       &quot;country&quot;: &quot;United States&quot;,
       &quot;cap_size&quot;: &quot;nano-cap&quot;,
       &quot;is_penny_stock&quot;: true,
-      &quot;scan_reason&quot;: &quot;Top gainer tape exempt (38.7%, rvol 11.4x)&quot;,
+      &quot;scan_reason&quot;: &quot;Top gainer tape exempt (39.7%, rvol 11.5x)&quot;,
       &quot;scan_passed&quot;: true,
       &quot;sec_filings&quot;: &quot;&quot;,
-      &quot;result&quot;: &quot;Top-10 gainer tape momentum · +38.7%&quot;,
+      &quot;result&quot;: &quot;Top-10 gainer tape momentum · +39.7%&quot;,
       &quot;plan&quot;: {
         &quot;valid&quot;: true,
         &quot;ticker&quot;: &quot;FFAI&quot;,
-        &quot;entry&quot;: 0.133,
-        &quot;stop&quot;: 0.1303,
+        &quot;entry&quot;: 0.134,
+        &quot;stop&quot;: 0.1313,
         &quot;targets&quot;: {
-          &quot;t1&quot;: 0.1384,
-          &quot;t2&quot;: 0.1411,
-          &quot;t3&quot;: 0.1465
+          &quot;t1&quot;: 0.1394,
+          &quot;t2&quot;: 0.1421,
+          &quot;t3&quot;: 0.1475
         },
         &quot;risk_per_share&quot;: 0.0027,
         &quot;risk_amount&quot;: 20.0,
         &quot;daily_risk_budget&quot;: 60.0,
         &quot;risk_unit_label&quot;: &quot;R = $20.0 (3% daily ÷ 3 trades)&quot;,
-        &quot;shares&quot;: 2255,
-        &quot;position_value&quot;: 299.92,
+        &quot;shares&quot;: 2238,
+        &quot;position_value&quot;: 299.89,
         &quot;risk_reward&quot;: 2.0,
         &quot;confidence&quot;: &quot;MED&quot;,
         &quot;strategy&quot;: &quot;Demand zone + candlestick confirmation scalp&quot;,
@@ -1961,7 +2060,7 @@
           &quot;momentum_based&quot;: true,
           &quot;time_based&quot;: false,
           &quot;trail_breakeven_at&quot;: &quot;+1%&quot;,
-          &quot;hard_stop&quot;: &quot;$0.1303&quot;
+          &quot;hard_stop&quot;: &quot;$0.1313&quot;
         }
       },
       &quot;ta&quot;: {
@@ -2096,40 +2195,613 @@
         &quot;stale&quot;: false,
         &quot;no_move&quot;: false,
         &quot;tape_score&quot;: 8.0,
-        &quot;rvol&quot;: 11.42,
+        &quot;rvol&quot;: 11.51,
         &quot;volume_indicator&quot;: &quot;high&quot;,
-        &quot;volume&quot;: 82270516,
+        &quot;volume&quot;: 82860147,
         &quot;adv&quot;: 7201239,
-        &quot;recent_pct_of_adv&quot;: 1142.45,
+        &quot;recent_pct_of_adv&quot;: 1150.64,
         &quot;volume_acceleration&quot;: -0.928,
-        &quot;price_velocity_pct&quot;: 4.012,
-        &quot;buy_pressure_pct&quot;: 47.92,
-        &quot;large_bar_count&quot;: 234,
+        &quot;price_velocity_pct&quot;: 4.776,
+        &quot;buy_pressure_pct&quot;: 47.97,
+        &quot;large_bar_count&quot;: 235,
         &quot;vwap_distance_pct&quot;: 24.456,
-        &quot;recent_volume&quot;: 82270516,
+        &quot;recent_volume&quot;: 82860147,
         &quot;prior_volume&quot;: 0,
         &quot;median_range&quot;: 0.0007,
         &quot;last_price&quot;: 0.0957,
         &quot;vwap&quot;: 0.12668033538525575,
-        &quot;last_trade_time&quot;: &quot;2026-12-07T23:55:00.920000+00:00&quot;,
+        &quot;last_trade_time&quot;: &quot;2026-12-07T23:57:00.714000+00:00&quot;,
         &quot;stale_age_seconds&quot;: 17
       },
       &quot;date&quot;: &quot;2026-12-08&quot;,
-      &quot;time&quot;: &quot;10:55:19&quot;,
+      &quot;time&quot;: &quot;10:57:20&quot;,
       &quot;skip_news_check&quot;: true,
       &quot;red_flag&quot;: true,
-      &quot;previous_price&quot;: 0.124
+      &quot;previous_price&quot;: 0.133
+    },
+    {
+      &quot;ticker&quot;: &quot;BFLR&quot;,
+      &quot;name&quot;: &quot;BlueFlare Inc&quot;,
+      &quot;status&quot;: &quot;CANDIDATE&quot;,
+      &quot;source&quot;: &quot;top_gainer_exempt&quot;,
+      &quot;price&quot;: 0.0108,
+      &quot;change_pct&quot;: 61.19,
+      &quot;volume&quot;: 870964140,
+      &quot;market_cap&quot;: 655302.24,
+      &quot;float_shares&quot;: 82835148,
+      &quot;country&quot;: &quot;United States&quot;,
+      &quot;cap_size&quot;: &quot;nano-cap&quot;,
+      &quot;is_penny_stock&quot;: true,
+      &quot;scan_reason&quot;: &quot;Top gainer tape exempt (61.2%, rvol 13.3x)&quot;,
+      &quot;scan_passed&quot;: true,
+      &quot;sec_filings&quot;: &quot;&quot;,
+      &quot;result&quot;: &quot;Top-10 gainer tape momentum · +61.2%&quot;,
+      &quot;plan&quot;: {
+        &quot;valid&quot;: true,
+        &quot;ticker&quot;: &quot;BFLR&quot;,
+        &quot;entry&quot;: 0.0108,
+        &quot;stop&quot;: 0.0106,
+        &quot;targets&quot;: {
+          &quot;t1&quot;: 0.0112,
+          &quot;t2&quot;: 0.0114,
+          &quot;t3&quot;: 0.0118
+        },
+        &quot;risk_per_share&quot;: 0.0002,
+        &quot;risk_amount&quot;: 20.0,
+        &quot;daily_risk_budget&quot;: 60.0,
+        &quot;risk_unit_label&quot;: &quot;R = $20.0 (3% daily ÷ 3 trades)&quot;,
+        &quot;shares&quot;: 27777,
+        &quot;position_value&quot;: 299.99,
+        &quot;risk_reward&quot;: 2.0,
+        &quot;confidence&quot;: &quot;MED&quot;,
+        &quot;strategy&quot;: &quot;Demand zone + candlestick confirmation scalp&quot;,
+        &quot;exit_rules&quot;: {
+          &quot;momentum_based&quot;: true,
+          &quot;time_based&quot;: false,
+          &quot;trail_breakeven_at&quot;: &quot;+1%&quot;,
+          &quot;hard_stop&quot;: &quot;$0.0106&quot;
+        }
+      },
+      &quot;ta&quot;: {
+        &quot;valid&quot;: false,
+        &quot;error&quot;: &quot;No bar data&quot;
+      },
+      &quot;news&quot;: {
+        &quot;ticker&quot;: &quot;BFLR&quot;,
+        &quot;total_items&quot;: 20,
+        &quot;scored_items&quot;: [
+          {
+            &quot;title&quot;: &quot;Weekly Report: what happened at BFLR last week (1130-1204)?&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;14h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T09:06:47.574+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Why SentinelOne Shares Are Trading Higher By Around 14%; Here Are 20 Stocks Moving Premarket&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;3d ago · 04 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-04T09:21:21.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;BlueFlare, Inc. Files Form 8-K Reporting Name Change to BlueFlare, Inc. Effective November 25, 2026&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-03T01:08:55.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          }
+        ],
+        &quot;headlines&quot;: [
+          {
+            &quot;title&quot;: &quot;Weekly Report: what happened at BFLR last week (1130-1204)?&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;14h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T09:06:47.574+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Why SentinelOne Shares Are Trading Higher By Around 14%; Here Are 20 Stocks Moving Premarket&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;3d ago · 04 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-04T09:21:21.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;BlueFlare, Inc. Files Form 8-K Reporting Name Change to BlueFlare, Inc. Effective November 25, 2026&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-03T01:08:55.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          }
+        ],
+        &quot;red_flags&quot;: [
+          {
+            &quot;title&quot;: &quot;BlueFlare, Inc. Receives Nasdaq Staff Delisting Determination&quot;,
+            &quot;flag&quot;: &quot;delisting&quot;
+          },
+          {
+            &quot;title&quot;: &quot;BlueFlare Faces Nasdaq Delisting After Low Bid Price Violation&quot;,
+            &quot;flag&quot;: &quot;delisting&quot;
+          }
+        ],
+        &quot;max_score&quot;: 0,
+        &quot;avg_score&quot;: 0.0,
+        &quot;catalyst_confirmed&quot;: false,
+        &quot;high_impact_count&quot;: 0,
+        &quot;top_headline&quot;: &quot;Weekly Report: what happened at BFLR last week (1130-1204)?&quot;,
+        &quot;news_filter_reason&quot;: &quot;news red flags; low catalyst score (max 0/5); red flags: delisting&quot;
+      },
+      &quot;tape&quot;: {
+        &quot;ticker&quot;: &quot;BFLR&quot;,
+        &quot;valid&quot;: true,
+        &quot;stale&quot;: false,
+        &quot;no_move&quot;: false,
+        &quot;tape_score&quot;: 8.0,
+        &quot;rvol&quot;: 13.35,
+        &quot;volume_indicator&quot;: &quot;high&quot;,
+        &quot;volume&quot;: 870964140,
+        &quot;adv&quot;: 65243450,
+        &quot;recent_pct_of_adv&quot;: 1334.94,
+        &quot;volume_acceleration&quot;: -0.585,
+        &quot;price_velocity_pct&quot;: 6.294,
+        &quot;buy_pressure_pct&quot;: 49.88,
+        &quot;large_bar_count&quot;: 275,
+        &quot;vwap_distance_pct&quot;: 32.661,
+        &quot;recent_volume&quot;: 870964140,
+        &quot;prior_volume&quot;: 0,
+        &quot;median_range&quot;: 0.0001,
+        &quot;last_price&quot;: 0.0067,
+        &quot;vwap&quot;: 0.00994966246748809,
+        &quot;last_trade_time&quot;: &quot;2026-12-07T23:56:56.864000+00:00&quot;,
+        &quot;stale_age_seconds&quot;: 21
+      },
+      &quot;date&quot;: &quot;2026-12-08&quot;,
+      &quot;time&quot;: &quot;10:57:20&quot;,
+      &quot;skip_news_check&quot;: true,
+      &quot;red_flag&quot;: true,
+      &quot;previous_price&quot;: 0.0112
     }
   ],
   &quot;pre_market_results&quot;: [
     {
+      &quot;ticker&quot;: &quot;YMAT&quot;,
+      &quot;name&quot;: &quot;J-Star Holding&quot;,
+      &quot;status&quot;: &quot;ALERT&quot;,
+      &quot;source&quot;: &quot;regular&quot;,
+      &quot;price&quot;: 5.57,
+      &quot;change_pct&quot;: 33.53,
+      &quot;volume&quot;: 3314579,
+      &quot;market_cap&quot;: 1880702.72,
+      &quot;float_shares&quot;: 293054,
+      &quot;country&quot;: &quot;Taiwan&quot;,
+      &quot;cap_size&quot;: &quot;nano-cap&quot;,
+      &quot;is_penny_stock&quot;: false,
+      &quot;scan_reason&quot;: &quot;Passed filters&quot;,
+      &quot;scan_passed&quot;: true,
+      &quot;sec_filings&quot;: &quot;424B5 (Nov 23)&quot;,
+      &quot;result&quot;: &quot;+33.5% · Entry $5.57 · T1 $5.79 · T2 $5.90 · T3 $6.13&quot;,
+      &quot;plan&quot;: {
+        &quot;valid&quot;: true,
+        &quot;ticker&quot;: &quot;YMAT&quot;,
+        &quot;entry&quot;: 5.57,
+        &quot;stop&quot;: 5.4586,
+        &quot;targets&quot;: {
+          &quot;t1&quot;: 5.7928,
+          &quot;t2&quot;: 5.9042,
+          &quot;t3&quot;: 6.127
+        },
+        &quot;risk_per_share&quot;: 0.1114,
+        &quot;risk_amount&quot;: 20.0,
+        &quot;daily_risk_budget&quot;: 60.0,
+        &quot;risk_unit_label&quot;: &quot;R = $20.0 (3% daily ÷ 3 trades)&quot;,
+        &quot;shares&quot;: 53,
+        &quot;position_value&quot;: 295.21,
+        &quot;risk_reward&quot;: 2.0,
+        &quot;confidence&quot;: &quot;MED&quot;,
+        &quot;strategy&quot;: &quot;Demand zone + candlestick confirmation scalp&quot;,
+        &quot;exit_rules&quot;: {
+          &quot;momentum_based&quot;: true,
+          &quot;time_based&quot;: false,
+          &quot;trail_breakeven_at&quot;: &quot;+1%&quot;,
+          &quot;hard_stop&quot;: &quot;$5.4586&quot;
+        }
+      },
+      &quot;ta&quot;: {
+        &quot;valid&quot;: false,
+        &quot;error&quot;: &quot;No bar data&quot;
+      },
+      &quot;news&quot;: {
+        &quot;ticker&quot;: &quot;YMAT&quot;,
+        &quot;total_items&quot;: 20,
+        &quot;scored_items&quot;: [
+          {
+            &quot;title&quot;: &quot;Weekly Report: what happened at YMAT last week (1130-1204)?&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;14h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T09:56:46.425+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Why SentinelOne Shares Are Trading Higher By Around 14%; Here Are 20 Stocks Moving Premarket&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;3d ago · 04 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-04T09:21:21.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;J-Star announces effective date of 1-for-10 share consolidation&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-03T14:33:59.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;J-Star announces 1-for-10 share consolidation&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-03T14:15:37.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          }
+        ],
+        &quot;headlines&quot;: [
+          {
+            &quot;title&quot;: &quot;Weekly Report: what happened at YMAT last week (1130-1204)?&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;14h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T09:56:46.425+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Why SentinelOne Shares Are Trading Higher By Around 14%; Here Are 20 Stocks Moving Premarket&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;3d ago · 04 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-04T09:21:21.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;J-Star announces effective date of 1-for-10 share consolidation&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-03T14:33:59.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;J-Star announces 1-for-10 share consolidation&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-03T14:15:37.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          }
+        ],
+        &quot;red_flags&quot;: [],
+        &quot;max_score&quot;: 0,
+        &quot;avg_score&quot;: 0.0,
+        &quot;catalyst_confirmed&quot;: false,
+        &quot;high_impact_count&quot;: 0,
+        &quot;top_headline&quot;: &quot;Weekly Report: what happened at YMAT last week (1130-1204)?&quot;,
+        &quot;news_filter_reason&quot;: &quot;low catalyst score (max 0/5)&quot;
+      },
+      &quot;tape&quot;: {
+        &quot;ticker&quot;: &quot;YMAT&quot;,
+        &quot;valid&quot;: true,
+        &quot;stale&quot;: false,
+        &quot;no_move&quot;: false,
+        &quot;tape_score&quot;: 8.0,
+        &quot;rvol&quot;: 4.69,
+        &quot;volume_indicator&quot;: &quot;high&quot;,
+        &quot;volume&quot;: 3314579,
+        &quot;adv&quot;: 706697,
+        &quot;recent_pct_of_adv&quot;: 469.02,
+        &quot;volume_acceleration&quot;: -0.963,
+        &quot;price_velocity_pct&quot;: 0.0,
+        &quot;buy_pressure_pct&quot;: 52.96,
+        &quot;large_bar_count&quot;: 129,
+        &quot;vwap_distance_pct&quot;: 12.952,
+        &quot;recent_volume&quot;: 3314579,
+        &quot;prior_volume&quot;: 0,
+        &quot;median_range&quot;: 0.0589,
+        &quot;last_price&quot;: 4.16,
+        &quot;vwap&quot;: 4.778976511315672,
+        &quot;last_trade_time&quot;: &quot;2026-12-07T23:56:53.354000+00:00&quot;,
+        &quot;stale_age_seconds&quot;: 74
+      },
+      &quot;date&quot;: &quot;2026-12-08&quot;,
+      &quot;time&quot;: &quot;10:57:19&quot;,
+      &quot;skip_news_check&quot;: true,
+      &quot;red_flag&quot;: false,
+      &quot;previous_price&quot;: 5.51
+    },
+    {
+      &quot;ticker&quot;: &quot;POAS&quot;,
+      &quot;name&quot;: &quot;PHAOS TECHNOLOGY HLDGS (CAYMAN&quot;,
+      &quot;status&quot;: &quot;ALERT&quot;,
+      &quot;source&quot;: &quot;regular&quot;,
+      &quot;price&quot;: 2.37,
+      &quot;change_pct&quot;: 13.4,
+      &quot;volume&quot;: 50703286,
+      &quot;market_cap&quot;: 4399057.08,
+      &quot;float_shares&quot;: 767705,
+      &quot;country&quot;: &quot;Singapore&quot;,
+      &quot;cap_size&quot;: &quot;nano-cap&quot;,
+      &quot;is_penny_stock&quot;: false,
+      &quot;scan_reason&quot;: &quot;Passed filters&quot;,
+      &quot;scan_passed&quot;: true,
+      &quot;sec_filings&quot;: &quot;&quot;,
+      &quot;result&quot;: &quot;+13.4% · Entry $2.37 · T1 $2.46 · T2 $2.51 · T3 $2.61&quot;,
+      &quot;plan&quot;: {
+        &quot;valid&quot;: true,
+        &quot;ticker&quot;: &quot;POAS&quot;,
+        &quot;entry&quot;: 2.37,
+        &quot;stop&quot;: 2.3226,
+        &quot;targets&quot;: {
+          &quot;t1&quot;: 2.4648,
+          &quot;t2&quot;: 2.5122,
+          &quot;t3&quot;: 2.607
+        },
+        &quot;risk_per_share&quot;: 0.0474,
+        &quot;risk_amount&quot;: 20.0,
+        &quot;daily_risk_budget&quot;: 60.0,
+        &quot;risk_unit_label&quot;: &quot;R = $20.0 (3% daily ÷ 3 trades)&quot;,
+        &quot;shares&quot;: 126,
+        &quot;position_value&quot;: 298.62,
+        &quot;risk_reward&quot;: 2.0,
+        &quot;confidence&quot;: &quot;MED&quot;,
+        &quot;strategy&quot;: &quot;Demand zone + candlestick confirmation scalp&quot;,
+        &quot;exit_rules&quot;: {
+          &quot;momentum_based&quot;: true,
+          &quot;time_based&quot;: false,
+          &quot;trail_breakeven_at&quot;: &quot;+1%&quot;,
+          &quot;hard_stop&quot;: &quot;$2.3226&quot;
+        }
+      },
+      &quot;ta&quot;: {
+        &quot;valid&quot;: false,
+        &quot;error&quot;: &quot;No bar data&quot;
+      },
+      &quot;news&quot;: {
+        &quot;ticker&quot;: &quot;POAS&quot;,
+        &quot;total_items&quot;: 20,
+        &quot;scored_items&quot;: [
+          {
+            &quot;title&quot;: &quot;Phaos Technology Stock Jumps on SONAX Distributor Stake Deal&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;8h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T15:45:10.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Nasdaq Down Over 300 Points; Tesla Shares Plummet&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;9h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T14:43:57.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;12 Information Technology Stocks Moving In Monday&#39;s Pre-Market Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;11h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T12:05:31.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Phaos Technology to acquire 20% interest in Universal Consultants&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;12h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T11:35:34.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Phaos Technology Signs Nonbinding MoU To Acquire 20% Of Universal Consultants, The Sole Singapore Distributor Of German Car Care Brand SONAX, For Shares&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;12h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T11:33:28.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Weekly Report: what happened at POAS last week (1130-1204)?&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;13h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T10:35:03.560+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;12 Information Technology Stocks Moving In Thursday&#39;s Intraday Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-03T17:05:41.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Phaos names Gan Hong Loon CEO and Ng Huijun interim CFO&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-03T12:57:27.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Phaos Technology (POAS) Expands Into Silicon Photonics With New Singapore Laboratory; Stock Up&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;5d ago · 02 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-02T11:43:58.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          }
+        ],
+        &quot;headlines&quot;: [
+          {
+            &quot;title&quot;: &quot;Phaos Technology Stock Jumps on SONAX Distributor Stake Deal&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;8h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T15:45:10.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Nasdaq Down Over 300 Points; Tesla Shares Plummet&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;9h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T14:43:57.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;12 Information Technology Stocks Moving In Monday&#39;s Pre-Market Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;11h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T12:05:31.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Phaos Technology to acquire 20% interest in Universal Consultants&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;12h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T11:35:34.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Phaos Technology Signs Nonbinding MoU To Acquire 20% Of Universal Consultants, The Sole Singapore Distributor Of German Car Care Brand SONAX, For Shares&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;12h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T11:33:28.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Weekly Report: what happened at POAS last week (1130-1204)?&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;13h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T10:35:03.560+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;12 Information Technology Stocks Moving In Thursday&#39;s Intraday Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-03T17:05:41.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Phaos names Gan Hong Loon CEO and Ng Huijun interim CFO&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-03T12:57:27.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Phaos Technology (POAS) Expands Into Silicon Photonics With New Singapore Laboratory; Stock Up&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;5d ago · 02 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-02T11:43:58.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          }
+        ],
+        &quot;red_flags&quot;: [],
+        &quot;max_score&quot;: 0,
+        &quot;avg_score&quot;: 0.0,
+        &quot;catalyst_confirmed&quot;: false,
+        &quot;high_impact_count&quot;: 0,
+        &quot;top_headline&quot;: &quot;Phaos Technology Stock Jumps on SONAX Distributor Stake Deal&quot;,
+        &quot;news_filter_reason&quot;: &quot;low catalyst score (max 0/5)&quot;
+      },
+      &quot;tape&quot;: {
+        &quot;ticker&quot;: &quot;POAS&quot;,
+        &quot;valid&quot;: true,
+        &quot;stale&quot;: false,
+        &quot;no_move&quot;: false,
+        &quot;tape_score&quot;: 8.0,
+        &quot;rvol&quot;: 16.34,
+        &quot;volume_indicator&quot;: &quot;high&quot;,
+        &quot;volume&quot;: 50703286,
+        &quot;adv&quot;: 3102834,
+        &quot;recent_pct_of_adv&quot;: 1634.1,
+        &quot;volume_acceleration&quot;: -0.94,
+        &quot;price_velocity_pct&quot;: 0.029,
+        &quot;buy_pressure_pct&quot;: 47.59,
+        &quot;large_bar_count&quot;: 187,
+        &quot;vwap_distance_pct&quot;: 20.925,
+        &quot;recent_volume&quot;: 50703286,
+        &quot;prior_volume&quot;: 0,
+        &quot;median_range&quot;: 0.04,
+        &quot;last_price&quot;: 2.09,
+        &quot;vwap&quot;: 2.6430744458970215,
+        &quot;last_trade_time&quot;: &quot;2026-12-07T23:56:56.494000+00:00&quot;,
+        &quot;stale_age_seconds&quot;: 52
+      },
+      &quot;date&quot;: &quot;2026-12-08&quot;,
+      &quot;time&quot;: &quot;10:57:19&quot;,
+      &quot;skip_news_check&quot;: true,
+      &quot;red_flag&quot;: false,
+      &quot;previous_price&quot;: null
+    },
+    {
       &quot;ticker&quot;: &quot;CHGA&quot;,
       &quot;name&quot;: &quot;Change Agents Corp&quot;,
       &quot;status&quot;: &quot;ALERT&quot;,
       &quot;source&quot;: &quot;regular&quot;,
-      &quot;price&quot;: 1.43,
-      &quot;change_pct&quot;: 23.28,
-      &quot;volume&quot;: 71036977,
+      &quot;price&quot;: 1.47,
+      &quot;change_pct&quot;: 27.450000000000003,
+      &quot;volume&quot;: 71093606,
       &quot;market_cap&quot;: 1910966.6,
       &quot;float_shares&quot;: 1326182,
       &quot;country&quot;: &quot;United States&quot;,
@@ -2138,23 +2810,23 @@
       &quot;scan_reason&quot;: &quot;Passed filters&quot;,
       &quot;scan_passed&quot;: true,
       &quot;sec_filings&quot;: &quot;S-1 (Dec 07), 8-K (Nov 27), 8-K (Nov 25)&quot;,
-      &quot;result&quot;: &quot;+23.3% · Entry $1.43 · T1 $1.49 · T2 $1.52 · T3 $1.57&quot;,
+      &quot;result&quot;: &quot;+27.5% · Entry $1.47 · T1 $1.53 · T2 $1.56 · T3 $1.62&quot;,
       &quot;plan&quot;: {
         &quot;valid&quot;: true,
         &quot;ticker&quot;: &quot;CHGA&quot;,
-        &quot;entry&quot;: 1.43,
-        &quot;stop&quot;: 1.4014,
+        &quot;entry&quot;: 1.47,
+        &quot;stop&quot;: 1.4406,
         &quot;targets&quot;: {
-          &quot;t1&quot;: 1.4872,
-          &quot;t2&quot;: 1.5158,
-          &quot;t3&quot;: 1.573
+          &quot;t1&quot;: 1.5288,
+          &quot;t2&quot;: 1.5582,
+          &quot;t3&quot;: 1.617
         },
-        &quot;risk_per_share&quot;: 0.0286,
+        &quot;risk_per_share&quot;: 0.0294,
         &quot;risk_amount&quot;: 20.0,
         &quot;daily_risk_budget&quot;: 60.0,
         &quot;risk_unit_label&quot;: &quot;R = $20.0 (3% daily ÷ 3 trades)&quot;,
-        &quot;shares&quot;: 209,
-        &quot;position_value&quot;: 298.87,
+        &quot;shares&quot;: 204,
+        &quot;position_value&quot;: 299.88,
         &quot;risk_reward&quot;: 2.0,
         &quot;confidence&quot;: &quot;MED&quot;,
         &quot;strategy&quot;: &quot;Demand zone + candlestick confirmation scalp&quot;,
@@ -2162,7 +2834,7 @@
           &quot;momentum_based&quot;: true,
           &quot;time_based&quot;: false,
           &quot;trail_breakeven_at&quot;: &quot;+1%&quot;,
-          &quot;hard_stop&quot;: &quot;$1.4014&quot;
+          &quot;hard_stop&quot;: &quot;$1.4406&quot;
         }
       },
       &quot;ta&quot;: {
@@ -2226,382 +2898,63 @@
         &quot;stale&quot;: false,
         &quot;no_move&quot;: false,
         &quot;tape_score&quot;: 8.0,
-        &quot;rvol&quot;: 43.0,
+        &quot;rvol&quot;: 43.03,
         &quot;volume_indicator&quot;: &quot;high&quot;,
-        &quot;volume&quot;: 71036977,
+        &quot;volume&quot;: 71093606,
         &quot;adv&quot;: 1652065,
-        &quot;recent_pct_of_adv&quot;: 4299.89,
-        &quot;volume_acceleration&quot;: -0.232,
-        &quot;price_velocity_pct&quot;: 13.433,
-        &quot;buy_pressure_pct&quot;: 49.98,
+        &quot;recent_pct_of_adv&quot;: 4303.32,
+        &quot;volume_acceleration&quot;: -0.249,
+        &quot;price_velocity_pct&quot;: 18.881,
+        &quot;buy_pressure_pct&quot;: 50.13,
         &quot;large_bar_count&quot;: 73,
         &quot;vwap_distance_pct&quot;: 22.249,
-        &quot;recent_volume&quot;: 71036977,
+        &quot;recent_volume&quot;: 71093606,
         &quot;prior_volume&quot;: 0,
         &quot;median_range&quot;: 0.03,
         &quot;last_price&quot;: 1.16,
         &quot;vwap&quot;: 0.9488839171250663,
-        &quot;last_trade_time&quot;: &quot;2026-12-07T23:55:00.896000+00:00&quot;,
-        &quot;stale_age_seconds&quot;: 17
+        &quot;last_trade_time&quot;: &quot;2026-12-07T23:56:59.323000+00:00&quot;,
+        &quot;stale_age_seconds&quot;: 20
       },
       &quot;date&quot;: &quot;2026-12-08&quot;,
-      &quot;time&quot;: &quot;10:55:18&quot;,
+      &quot;time&quot;: &quot;10:57:20&quot;,
       &quot;skip_news_check&quot;: true,
       &quot;red_flag&quot;: false,
       &quot;previous_price&quot;: 1.43
-    },
-    {
-      &quot;ticker&quot;: &quot;YMAT&quot;,
-      &quot;name&quot;: &quot;J-Star Holding&quot;,
-      &quot;status&quot;: &quot;ALERT&quot;,
-      &quot;source&quot;: &quot;regular&quot;,
-      &quot;price&quot;: 5.51,
-      &quot;change_pct&quot;: 32.45,
-      &quot;volume&quot;: 3313112,
-      &quot;market_cap&quot;: 1880702.72,
-      &quot;float_shares&quot;: 293054,
-      &quot;country&quot;: &quot;Taiwan&quot;,
-      &quot;cap_size&quot;: &quot;nano-cap&quot;,
-      &quot;is_penny_stock&quot;: false,
-      &quot;scan_reason&quot;: &quot;Passed filters&quot;,
-      &quot;scan_passed&quot;: true,
-      &quot;sec_filings&quot;: &quot;424B5 (Nov 23)&quot;,
-      &quot;result&quot;: &quot;+32.5% · Entry $5.51 · T1 $5.73 · T2 $5.84 · T3 $6.06&quot;,
-      &quot;plan&quot;: {
-        &quot;valid&quot;: true,
-        &quot;ticker&quot;: &quot;YMAT&quot;,
-        &quot;entry&quot;: 5.51,
-        &quot;stop&quot;: 5.3998,
-        &quot;targets&quot;: {
-          &quot;t1&quot;: 5.7304,
-          &quot;t2&quot;: 5.8406,
-          &quot;t3&quot;: 6.061
-        },
-        &quot;risk_per_share&quot;: 0.1102,
-        &quot;risk_amount&quot;: 20.0,
-        &quot;daily_risk_budget&quot;: 60.0,
-        &quot;risk_unit_label&quot;: &quot;R = $20.0 (3% daily ÷ 3 trades)&quot;,
-        &quot;shares&quot;: 54,
-        &quot;position_value&quot;: 297.54,
-        &quot;risk_reward&quot;: 2.0,
-        &quot;confidence&quot;: &quot;MED&quot;,
-        &quot;strategy&quot;: &quot;Demand zone + candlestick confirmation scalp&quot;,
-        &quot;exit_rules&quot;: {
-          &quot;momentum_based&quot;: true,
-          &quot;time_based&quot;: false,
-          &quot;trail_breakeven_at&quot;: &quot;+1%&quot;,
-          &quot;hard_stop&quot;: &quot;$5.3998&quot;
-        }
-      },
-      &quot;ta&quot;: {
-        &quot;valid&quot;: false,
-        &quot;error&quot;: &quot;No bar data&quot;
-      },
-      &quot;news&quot;: {
-        &quot;ticker&quot;: &quot;YMAT&quot;,
-        &quot;total_items&quot;: 20,
-        &quot;scored_items&quot;: [
-          {
-            &quot;title&quot;: &quot;Weekly Report: what happened at YMAT last week (1130-1204)?&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;13h ago · 07 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-07T09:56:46.425+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;Why SentinelOne Shares Are Trading Higher By Around 14%; Here Are 20 Stocks Moving Premarket&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;3d ago · 04 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-04T09:21:21.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;J-Star announces effective date of 1-for-10 share consolidation&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-03T14:33:59.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;J-Star announces 1-for-10 share consolidation&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-03T14:15:37.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          }
-        ],
-        &quot;headlines&quot;: [
-          {
-            &quot;title&quot;: &quot;Weekly Report: what happened at YMAT last week (1130-1204)?&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;13h ago · 07 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-07T09:56:46.425+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;Why SentinelOne Shares Are Trading Higher By Around 14%; Here Are 20 Stocks Moving Premarket&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;3d ago · 04 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-04T09:21:21.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;J-Star announces effective date of 1-for-10 share consolidation&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-03T14:33:59.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;J-Star announces 1-for-10 share consolidation&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-03T14:15:37.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          }
-        ],
-        &quot;red_flags&quot;: [],
-        &quot;max_score&quot;: 0,
-        &quot;avg_score&quot;: 0.0,
-        &quot;catalyst_confirmed&quot;: false,
-        &quot;high_impact_count&quot;: 0,
-        &quot;top_headline&quot;: &quot;Weekly Report: what happened at YMAT last week (1130-1204)?&quot;,
-        &quot;news_filter_reason&quot;: &quot;low catalyst score (max 0/5)&quot;
-      },
-      &quot;tape&quot;: {
-        &quot;ticker&quot;: &quot;YMAT&quot;,
-        &quot;valid&quot;: true,
-        &quot;stale&quot;: false,
-        &quot;no_move&quot;: false,
-        &quot;tape_score&quot;: 8.0,
-        &quot;rvol&quot;: 4.69,
-        &quot;volume_indicator&quot;: &quot;high&quot;,
-        &quot;volume&quot;: 3313112,
-        &quot;adv&quot;: 706697,
-        &quot;recent_pct_of_adv&quot;: 468.82,
-        &quot;volume_acceleration&quot;: -0.96,
-        &quot;price_velocity_pct&quot;: 5.581,
-        &quot;buy_pressure_pct&quot;: 52.77,
-        &quot;large_bar_count&quot;: 129,
-        &quot;vwap_distance_pct&quot;: 12.952,
-        &quot;recent_volume&quot;: 3313112,
-        &quot;prior_volume&quot;: 0,
-        &quot;median_range&quot;: 0.0592,
-        &quot;last_price&quot;: 4.16,
-        &quot;vwap&quot;: 4.778976511315672,
-        &quot;last_trade_time&quot;: &quot;2026-12-07T23:54:55.341000+00:00&quot;,
-        &quot;stale_age_seconds&quot;: 28
-      },
-      &quot;date&quot;: &quot;2026-12-08&quot;,
-      &quot;time&quot;: &quot;10:55:18&quot;,
-      &quot;skip_news_check&quot;: true,
-      &quot;red_flag&quot;: false,
-      &quot;previous_price&quot;: 5.53
-    },
-    {
-      &quot;ticker&quot;: &quot;BFLR&quot;,
-      &quot;name&quot;: &quot;BlueFlare Inc&quot;,
-      &quot;status&quot;: &quot;CANDIDATE&quot;,
-      &quot;source&quot;: &quot;top_gainer_exempt&quot;,
-      &quot;price&quot;: 0.0112,
-      &quot;change_pct&quot;: 67.16,
-      &quot;volume&quot;: 869889663,
-      &quot;market_cap&quot;: 655302.24,
-      &quot;float_shares&quot;: 82835148,
-      &quot;country&quot;: &quot;United States&quot;,
-      &quot;cap_size&quot;: &quot;nano-cap&quot;,
-      &quot;is_penny_stock&quot;: true,
-      &quot;scan_reason&quot;: &quot;Top gainer tape exempt (67.2%, rvol 13.3x)&quot;,
-      &quot;scan_passed&quot;: true,
-      &quot;sec_filings&quot;: &quot;&quot;,
-      &quot;result&quot;: &quot;Top-10 gainer tape momentum · +67.2%&quot;,
-      &quot;plan&quot;: {
-        &quot;valid&quot;: true,
-        &quot;ticker&quot;: &quot;BFLR&quot;,
-        &quot;entry&quot;: 0.0112,
-        &quot;stop&quot;: 0.011,
-        &quot;targets&quot;: {
-          &quot;t1&quot;: 0.0116,
-          &quot;t2&quot;: 0.0118,
-          &quot;t3&quot;: 0.0122
-        },
-        &quot;risk_per_share&quot;: 0.0002,
-        &quot;risk_amount&quot;: 20.0,
-        &quot;daily_risk_budget&quot;: 60.0,
-        &quot;risk_unit_label&quot;: &quot;R = $20.0 (3% daily ÷ 3 trades)&quot;,
-        &quot;shares&quot;: 26785,
-        &quot;position_value&quot;: 299.99,
-        &quot;risk_reward&quot;: 2.0,
-        &quot;confidence&quot;: &quot;MED&quot;,
-        &quot;strategy&quot;: &quot;Demand zone + candlestick confirmation scalp&quot;,
-        &quot;exit_rules&quot;: {
-          &quot;momentum_based&quot;: true,
-          &quot;time_based&quot;: false,
-          &quot;trail_breakeven_at&quot;: &quot;+1%&quot;,
-          &quot;hard_stop&quot;: &quot;$0.011&quot;
-        }
-      },
-      &quot;ta&quot;: {
-        &quot;valid&quot;: false,
-        &quot;error&quot;: &quot;No bar data&quot;
-      },
-      &quot;news&quot;: {
-        &quot;ticker&quot;: &quot;BFLR&quot;,
-        &quot;total_items&quot;: 20,
-        &quot;scored_items&quot;: [
-          {
-            &quot;title&quot;: &quot;Weekly Report: what happened at BFLR last week (1130-1204)?&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;14h ago · 07 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-07T09:06:47.574+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;Why SentinelOne Shares Are Trading Higher By Around 14%; Here Are 20 Stocks Moving Premarket&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;3d ago · 04 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-04T09:21:21.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;BlueFlare, Inc. Files Form 8-K Reporting Name Change to BlueFlare, Inc. Effective November 25, 2026&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-03T01:08:55.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          }
-        ],
-        &quot;headlines&quot;: [
-          {
-            &quot;title&quot;: &quot;Weekly Report: what happened at BFLR last week (1130-1204)?&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;14h ago · 07 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-07T09:06:47.574+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;Why SentinelOne Shares Are Trading Higher By Around 14%; Here Are 20 Stocks Moving Premarket&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;3d ago · 04 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-04T09:21:21.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;BlueFlare, Inc. Files Form 8-K Reporting Name Change to BlueFlare, Inc. Effective November 25, 2026&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-03T01:08:55.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          }
-        ],
-        &quot;red_flags&quot;: [
-          {
-            &quot;title&quot;: &quot;BlueFlare, Inc. Receives Nasdaq Staff Delisting Determination&quot;,
-            &quot;flag&quot;: &quot;delisting&quot;
-          },
-          {
-            &quot;title&quot;: &quot;BlueFlare Faces Nasdaq Delisting After Low Bid Price Violation&quot;,
-            &quot;flag&quot;: &quot;delisting&quot;
-          }
-        ],
-        &quot;max_score&quot;: 0,
-        &quot;avg_score&quot;: 0.0,
-        &quot;catalyst_confirmed&quot;: false,
-        &quot;high_impact_count&quot;: 0,
-        &quot;top_headline&quot;: &quot;Weekly Report: what happened at BFLR last week (1130-1204)?&quot;,
-        &quot;news_filter_reason&quot;: &quot;news red flags; low catalyst score (max 0/5); red flags: delisting&quot;
-      },
-      &quot;tape&quot;: {
-        &quot;ticker&quot;: &quot;BFLR&quot;,
-        &quot;valid&quot;: true,
-        &quot;stale&quot;: false,
-        &quot;no_move&quot;: false,
-        &quot;tape_score&quot;: 8.0,
-        &quot;rvol&quot;: 13.33,
-        &quot;volume_indicator&quot;: &quot;high&quot;,
-        &quot;volume&quot;: 869889663,
-        &quot;adv&quot;: 65243450,
-        &quot;recent_pct_of_adv&quot;: 1333.3,
-        &quot;volume_acceleration&quot;: -0.585,
-        &quot;price_velocity_pct&quot;: 6.294,
-        &quot;buy_pressure_pct&quot;: 49.88,
-        &quot;large_bar_count&quot;: 274,
-        &quot;vwap_distance_pct&quot;: 32.661,
-        &quot;recent_volume&quot;: 869889663,
-        &quot;prior_volume&quot;: 0,
-        &quot;median_range&quot;: 0.0001,
-        &quot;last_price&quot;: 0.0067,
-        &quot;vwap&quot;: 0.00994966246748809,
-        &quot;last_trade_time&quot;: &quot;2026-12-07T23:54:56.082000+00:00&quot;,
-        &quot;stale_age_seconds&quot;: 21
-      },
-      &quot;date&quot;: &quot;2026-12-08&quot;,
-      &quot;time&quot;: &quot;10:55:19&quot;,
-      &quot;skip_news_check&quot;: true,
-      &quot;red_flag&quot;: true,
-      &quot;previous_price&quot;: 0.011
     },
     {
       &quot;ticker&quot;: &quot;FFAI&quot;,
       &quot;name&quot;: &quot;Faraday Future Physical AI Ecosystem Inc&quot;,
       &quot;status&quot;: &quot;CANDIDATE&quot;,
       &quot;source&quot;: &quot;top_gainer_exempt&quot;,
-      &quot;price&quot;: 0.133,
-      &quot;change_pct&quot;: 38.66,
-      &quot;volume&quot;: 82270516,
+      &quot;price&quot;: 0.134,
+      &quot;change_pct&quot;: 39.71,
+      &quot;volume&quot;: 82860147,
       &quot;market_cap&quot;: 1222261.74,
       &quot;float_shares&quot;: 12734797,
       &quot;country&quot;: &quot;United States&quot;,
       &quot;cap_size&quot;: &quot;nano-cap&quot;,
       &quot;is_penny_stock&quot;: true,
-      &quot;scan_reason&quot;: &quot;Top gainer tape exempt (38.7%, rvol 11.4x)&quot;,
+      &quot;scan_reason&quot;: &quot;Top gainer tape exempt (39.7%, rvol 11.5x)&quot;,
       &quot;scan_passed&quot;: true,
       &quot;sec_filings&quot;: &quot;&quot;,
-      &quot;result&quot;: &quot;Top-10 gainer tape momentum · +38.7%&quot;,
+      &quot;result&quot;: &quot;Top-10 gainer tape momentum · +39.7%&quot;,
       &quot;plan&quot;: {
         &quot;valid&quot;: true,
         &quot;ticker&quot;: &quot;FFAI&quot;,
-        &quot;entry&quot;: 0.133,
-        &quot;stop&quot;: 0.1303,
+        &quot;entry&quot;: 0.134,
+        &quot;stop&quot;: 0.1313,
         &quot;targets&quot;: {
-          &quot;t1&quot;: 0.1384,
-          &quot;t2&quot;: 0.1411,
-          &quot;t3&quot;: 0.1465
+          &quot;t1&quot;: 0.1394,
+          &quot;t2&quot;: 0.1421,
+          &quot;t3&quot;: 0.1475
         },
         &quot;risk_per_share&quot;: 0.0027,
         &quot;risk_amount&quot;: 20.0,
         &quot;daily_risk_budget&quot;: 60.0,
         &quot;risk_unit_label&quot;: &quot;R = $20.0 (3% daily ÷ 3 trades)&quot;,
-        &quot;shares&quot;: 2255,
-        &quot;position_value&quot;: 299.92,
+        &quot;shares&quot;: 2238,
+        &quot;position_value&quot;: 299.89,
         &quot;risk_reward&quot;: 2.0,
         &quot;confidence&quot;: &quot;MED&quot;,
         &quot;strategy&quot;: &quot;Demand zone + candlestick confirmation scalp&quot;,
@@ -2609,7 +2962,7 @@
           &quot;momentum_based&quot;: true,
           &quot;time_based&quot;: false,
           &quot;trail_breakeven_at&quot;: &quot;+1%&quot;,
-          &quot;hard_stop&quot;: &quot;$0.1303&quot;
+          &quot;hard_stop&quot;: &quot;$0.1313&quot;
         }
       },
       &quot;ta&quot;: {
@@ -2744,29 +3097,184 @@
         &quot;stale&quot;: false,
         &quot;no_move&quot;: false,
         &quot;tape_score&quot;: 8.0,
-        &quot;rvol&quot;: 11.42,
+        &quot;rvol&quot;: 11.51,
         &quot;volume_indicator&quot;: &quot;high&quot;,
-        &quot;volume&quot;: 82270516,
+        &quot;volume&quot;: 82860147,
         &quot;adv&quot;: 7201239,
-        &quot;recent_pct_of_adv&quot;: 1142.45,
+        &quot;recent_pct_of_adv&quot;: 1150.64,
         &quot;volume_acceleration&quot;: -0.928,
-        &quot;price_velocity_pct&quot;: 4.012,
-        &quot;buy_pressure_pct&quot;: 47.92,
-        &quot;large_bar_count&quot;: 234,
+        &quot;price_velocity_pct&quot;: 4.776,
+        &quot;buy_pressure_pct&quot;: 47.97,
+        &quot;large_bar_count&quot;: 235,
         &quot;vwap_distance_pct&quot;: 24.456,
-        &quot;recent_volume&quot;: 82270516,
+        &quot;recent_volume&quot;: 82860147,
         &quot;prior_volume&quot;: 0,
         &quot;median_range&quot;: 0.0007,
         &quot;last_price&quot;: 0.0957,
         &quot;vwap&quot;: 0.12668033538525575,
-        &quot;last_trade_time&quot;: &quot;2026-12-07T23:55:00.920000+00:00&quot;,
+        &quot;last_trade_time&quot;: &quot;2026-12-07T23:57:00.714000+00:00&quot;,
         &quot;stale_age_seconds&quot;: 17
       },
       &quot;date&quot;: &quot;2026-12-08&quot;,
-      &quot;time&quot;: &quot;10:55:19&quot;,
+      &quot;time&quot;: &quot;10:57:20&quot;,
       &quot;skip_news_check&quot;: true,
       &quot;red_flag&quot;: true,
-      &quot;previous_price&quot;: 0.124
+      &quot;previous_price&quot;: 0.133
+    },
+    {
+      &quot;ticker&quot;: &quot;BFLR&quot;,
+      &quot;name&quot;: &quot;BlueFlare Inc&quot;,
+      &quot;status&quot;: &quot;CANDIDATE&quot;,
+      &quot;source&quot;: &quot;top_gainer_exempt&quot;,
+      &quot;price&quot;: 0.0108,
+      &quot;change_pct&quot;: 61.19,
+      &quot;volume&quot;: 870964140,
+      &quot;market_cap&quot;: 655302.24,
+      &quot;float_shares&quot;: 82835148,
+      &quot;country&quot;: &quot;United States&quot;,
+      &quot;cap_size&quot;: &quot;nano-cap&quot;,
+      &quot;is_penny_stock&quot;: true,
+      &quot;scan_reason&quot;: &quot;Top gainer tape exempt (61.2%, rvol 13.3x)&quot;,
+      &quot;scan_passed&quot;: true,
+      &quot;sec_filings&quot;: &quot;&quot;,
+      &quot;result&quot;: &quot;Top-10 gainer tape momentum · +61.2%&quot;,
+      &quot;plan&quot;: {
+        &quot;valid&quot;: true,
+        &quot;ticker&quot;: &quot;BFLR&quot;,
+        &quot;entry&quot;: 0.0108,
+        &quot;stop&quot;: 0.0106,
+        &quot;targets&quot;: {
+          &quot;t1&quot;: 0.0112,
+          &quot;t2&quot;: 0.0114,
+          &quot;t3&quot;: 0.0118
+        },
+        &quot;risk_per_share&quot;: 0.0002,
+        &quot;risk_amount&quot;: 20.0,
+        &quot;daily_risk_budget&quot;: 60.0,
+        &quot;risk_unit_label&quot;: &quot;R = $20.0 (3% daily ÷ 3 trades)&quot;,
+        &quot;shares&quot;: 27777,
+        &quot;position_value&quot;: 299.99,
+        &quot;risk_reward&quot;: 2.0,
+        &quot;confidence&quot;: &quot;MED&quot;,
+        &quot;strategy&quot;: &quot;Demand zone + candlestick confirmation scalp&quot;,
+        &quot;exit_rules&quot;: {
+          &quot;momentum_based&quot;: true,
+          &quot;time_based&quot;: false,
+          &quot;trail_breakeven_at&quot;: &quot;+1%&quot;,
+          &quot;hard_stop&quot;: &quot;$0.0106&quot;
+        }
+      },
+      &quot;ta&quot;: {
+        &quot;valid&quot;: false,
+        &quot;error&quot;: &quot;No bar data&quot;
+      },
+      &quot;news&quot;: {
+        &quot;ticker&quot;: &quot;BFLR&quot;,
+        &quot;total_items&quot;: 20,
+        &quot;scored_items&quot;: [
+          {
+            &quot;title&quot;: &quot;Weekly Report: what happened at BFLR last week (1130-1204)?&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;14h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T09:06:47.574+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Why SentinelOne Shares Are Trading Higher By Around 14%; Here Are 20 Stocks Moving Premarket&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;3d ago · 04 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-04T09:21:21.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;BlueFlare, Inc. Files Form 8-K Reporting Name Change to BlueFlare, Inc. Effective November 25, 2026&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-03T01:08:55.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          }
+        ],
+        &quot;headlines&quot;: [
+          {
+            &quot;title&quot;: &quot;Weekly Report: what happened at BFLR last week (1130-1204)?&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;14h ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T09:06:47.574+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Why SentinelOne Shares Are Trading Higher By Around 14%; Here Are 20 Stocks Moving Premarket&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;3d ago · 04 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-04T09:21:21.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;BlueFlare, Inc. Files Form 8-K Reporting Name Change to BlueFlare, Inc. Effective November 25, 2026&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-03T01:08:55.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          }
+        ],
+        &quot;red_flags&quot;: [
+          {
+            &quot;title&quot;: &quot;BlueFlare, Inc. Receives Nasdaq Staff Delisting Determination&quot;,
+            &quot;flag&quot;: &quot;delisting&quot;
+          },
+          {
+            &quot;title&quot;: &quot;BlueFlare Faces Nasdaq Delisting After Low Bid Price Violation&quot;,
+            &quot;flag&quot;: &quot;delisting&quot;
+          }
+        ],
+        &quot;max_score&quot;: 0,
+        &quot;avg_score&quot;: 0.0,
+        &quot;catalyst_confirmed&quot;: false,
+        &quot;high_impact_count&quot;: 0,
+        &quot;top_headline&quot;: &quot;Weekly Report: what happened at BFLR last week (1130-1204)?&quot;,
+        &quot;news_filter_reason&quot;: &quot;news red flags; low catalyst score (max 0/5); red flags: delisting&quot;
+      },
+      &quot;tape&quot;: {
+        &quot;ticker&quot;: &quot;BFLR&quot;,
+        &quot;valid&quot;: true,
+        &quot;stale&quot;: false,
+        &quot;no_move&quot;: false,
+        &quot;tape_score&quot;: 8.0,
+        &quot;rvol&quot;: 13.35,
+        &quot;volume_indicator&quot;: &quot;high&quot;,
+        &quot;volume&quot;: 870964140,
+        &quot;adv&quot;: 65243450,
+        &quot;recent_pct_of_adv&quot;: 1334.94,
+        &quot;volume_acceleration&quot;: -0.585,
+        &quot;price_velocity_pct&quot;: 6.294,
+        &quot;buy_pressure_pct&quot;: 49.88,
+        &quot;large_bar_count&quot;: 275,
+        &quot;vwap_distance_pct&quot;: 32.661,
+        &quot;recent_volume&quot;: 870964140,
+        &quot;prior_volume&quot;: 0,
+        &quot;median_range&quot;: 0.0001,
+        &quot;last_price&quot;: 0.0067,
+        &quot;vwap&quot;: 0.00994966246748809,
+        &quot;last_trade_time&quot;: &quot;2026-12-07T23:56:56.864000+00:00&quot;,
+        &quot;stale_age_seconds&quot;: 21
+      },
+      &quot;date&quot;: &quot;2026-12-08&quot;,
+      &quot;time&quot;: &quot;10:57:20&quot;,
+      &quot;skip_news_check&quot;: true,
+      &quot;red_flag&quot;: true,
+      &quot;previous_price&quot;: 0.0112
     }
   ],
   &quot;pre_market_watchlist&quot;: [],
@@ -9149,38 +9657,38 @@
   ],
   &quot;losers_scanned&quot;: 50,
   &quot;active_plan&quot;: {
-    &quot;ticker&quot;: &quot;CHGA&quot;,
-    &quot;name&quot;: &quot;Change Agents Corp&quot;,
+    &quot;ticker&quot;: &quot;YMAT&quot;,
+    &quot;name&quot;: &quot;J-Star Holding&quot;,
     &quot;status&quot;: &quot;ALERT&quot;,
     &quot;source&quot;: &quot;regular&quot;,
-    &quot;price&quot;: 1.43,
-    &quot;change_pct&quot;: 23.28,
-    &quot;volume&quot;: 71036977,
-    &quot;market_cap&quot;: 1910966.6,
-    &quot;float_shares&quot;: 1326182,
-    &quot;country&quot;: &quot;United States&quot;,
+    &quot;price&quot;: 5.57,
+    &quot;change_pct&quot;: 33.53,
+    &quot;volume&quot;: 3314579,
+    &quot;market_cap&quot;: 1880702.72,
+    &quot;float_shares&quot;: 293054,
+    &quot;country&quot;: &quot;Taiwan&quot;,
     &quot;cap_size&quot;: &quot;nano-cap&quot;,
     &quot;is_penny_stock&quot;: false,
     &quot;scan_reason&quot;: &quot;Passed filters&quot;,
     &quot;scan_passed&quot;: true,
-    &quot;sec_filings&quot;: &quot;S-1 (Dec 07), 8-K (Nov 27), 8-K (Nov 25)&quot;,
-    &quot;result&quot;: &quot;+23.3% · Entry $1.43 · T1 $1.49 · T2 $1.52 · T3 $1.57&quot;,
+    &quot;sec_filings&quot;: &quot;424B5 (Nov 23)&quot;,
+    &quot;result&quot;: &quot;+33.5% · Entry $5.57 · T1 $5.79 · T2 $5.90 · T3 $6.13&quot;,
     &quot;plan&quot;: {
       &quot;valid&quot;: true,
-      &quot;ticker&quot;: &quot;CHGA&quot;,
-      &quot;entry&quot;: 1.43,
-      &quot;stop&quot;: 1.4014,
+      &quot;ticker&quot;: &quot;YMAT&quot;,
+      &quot;entry&quot;: 5.57,
+      &quot;stop&quot;: 5.4586,
       &quot;targets&quot;: {
-        &quot;t1&quot;: 1.4872,
-        &quot;t2&quot;: 1.5158,
-        &quot;t3&quot;: 1.573
+        &quot;t1&quot;: 5.7928,
+        &quot;t2&quot;: 5.9042,
+        &quot;t3&quot;: 6.127
       },
-      &quot;risk_per_share&quot;: 0.0286,
+      &quot;risk_per_share&quot;: 0.1114,
       &quot;risk_amount&quot;: 20.0,
       &quot;daily_risk_budget&quot;: 60.0,
       &quot;risk_unit_label&quot;: &quot;R = $20.0 (3% daily ÷ 3 trades)&quot;,
-      &quot;shares&quot;: 209,
-      &quot;position_value&quot;: 298.87,
+      &quot;shares&quot;: 53,
+      &quot;position_value&quot;: 295.21,
       &quot;risk_reward&quot;: 2.0,
       &quot;confidence&quot;: &quot;MED&quot;,
       &quot;strategy&quot;: &quot;Demand zone + candlestick confirmation scalp&quot;,
@@ -9188,7 +9696,7 @@
         &quot;momentum_based&quot;: true,
         &quot;time_based&quot;: false,
         &quot;trail_breakeven_at&quot;: &quot;+1%&quot;,
-        &quot;hard_stop&quot;: &quot;$1.4014&quot;
+        &quot;hard_stop&quot;: &quot;$5.4586&quot;
       }
     },
     &quot;ta&quot;: {
@@ -9196,23 +9704,41 @@
       &quot;error&quot;: &quot;No bar data&quot;
     },
     &quot;news&quot;: {
-      &quot;ticker&quot;: &quot;CHGA&quot;,
+      &quot;ticker&quot;: &quot;YMAT&quot;,
       &quot;total_items&quot;: 20,
       &quot;scored_items&quot;: [
         {
-          &quot;title&quot;: &quot;Change Agents registers to sell 9.48M shares of common stock for holders&quot;,
+          &quot;title&quot;: &quot;Weekly Report: what happened at YMAT last week (1130-1204)?&quot;,
           &quot;source&quot;: &quot;Webull&quot;,
-          &quot;time&quot;: &quot;1h ago · 07 Dec&quot;,
-          &quot;raw_time&quot;: &quot;2026-12-07T22:20:09.000+0000&quot;,
+          &quot;time&quot;: &quot;14h ago · 07 Dec&quot;,
+          &quot;raw_time&quot;: &quot;2026-12-07T09:56:46.425+0000&quot;,
           &quot;url&quot;: &quot;&quot;,
           &quot;score&quot;: 0,
           &quot;keywords&quot;: []
         },
         {
-          &quot;title&quot;: &quot;Weekly Report: what happened at CHGA last week (1130-1204)?&quot;,
+          &quot;title&quot;: &quot;Why SentinelOne Shares Are Trading Higher By Around 14%; Here Are 20 Stocks Moving Premarket&quot;,
           &quot;source&quot;: &quot;Webull&quot;,
-          &quot;time&quot;: &quot;13h ago · 07 Dec&quot;,
-          &quot;raw_time&quot;: &quot;2026-12-07T10:08:13.666+0000&quot;,
+          &quot;time&quot;: &quot;3d ago · 04 Dec&quot;,
+          &quot;raw_time&quot;: &quot;2026-12-04T09:21:21.000+0000&quot;,
+          &quot;url&quot;: &quot;&quot;,
+          &quot;score&quot;: 0,
+          &quot;keywords&quot;: []
+        },
+        {
+          &quot;title&quot;: &quot;J-Star announces effective date of 1-for-10 share consolidation&quot;,
+          &quot;source&quot;: &quot;Webull&quot;,
+          &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
+          &quot;raw_time&quot;: &quot;2026-12-03T14:33:59.000+0000&quot;,
+          &quot;url&quot;: &quot;&quot;,
+          &quot;score&quot;: 0,
+          &quot;keywords&quot;: []
+        },
+        {
+          &quot;title&quot;: &quot;J-Star announces 1-for-10 share consolidation&quot;,
+          &quot;source&quot;: &quot;Webull&quot;,
+          &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
+          &quot;raw_time&quot;: &quot;2026-12-03T14:15:37.000+0000&quot;,
           &quot;url&quot;: &quot;&quot;,
           &quot;score&quot;: 0,
           &quot;keywords&quot;: []
@@ -9220,19 +9746,37 @@
       ],
       &quot;headlines&quot;: [
         {
-          &quot;title&quot;: &quot;Change Agents registers to sell 9.48M shares of common stock for holders&quot;,
+          &quot;title&quot;: &quot;Weekly Report: what happened at YMAT last week (1130-1204)?&quot;,
           &quot;source&quot;: &quot;Webull&quot;,
-          &quot;time&quot;: &quot;1h ago · 07 Dec&quot;,
-          &quot;raw_time&quot;: &quot;2026-12-07T22:20:09.000+0000&quot;,
+          &quot;time&quot;: &quot;14h ago · 07 Dec&quot;,
+          &quot;raw_time&quot;: &quot;2026-12-07T09:56:46.425+0000&quot;,
           &quot;url&quot;: &quot;&quot;,
           &quot;score&quot;: 0,
           &quot;keywords&quot;: []
         },
         {
-          &quot;title&quot;: &quot;Weekly Report: what happened at CHGA last week (1130-1204)?&quot;,
+          &quot;title&quot;: &quot;Why SentinelOne Shares Are Trading Higher By Around 14%; Here Are 20 Stocks Moving Premarket&quot;,
           &quot;source&quot;: &quot;Webull&quot;,
-          &quot;time&quot;: &quot;13h ago · 07 Dec&quot;,
-          &quot;raw_time&quot;: &quot;2026-12-07T10:08:13.666+0000&quot;,
+          &quot;time&quot;: &quot;3d ago · 04 Dec&quot;,
+          &quot;raw_time&quot;: &quot;2026-12-04T09:21:21.000+0000&quot;,
+          &quot;url&quot;: &quot;&quot;,
+          &quot;score&quot;: 0,
+          &quot;keywords&quot;: []
+        },
+        {
+          &quot;title&quot;: &quot;J-Star announces effective date of 1-for-10 share consolidation&quot;,
+          &quot;source&quot;: &quot;Webull&quot;,
+          &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
+          &quot;raw_time&quot;: &quot;2026-12-03T14:33:59.000+0000&quot;,
+          &quot;url&quot;: &quot;&quot;,
+          &quot;score&quot;: 0,
+          &quot;keywords&quot;: []
+        },
+        {
+          &quot;title&quot;: &quot;J-Star announces 1-for-10 share consolidation&quot;,
+          &quot;source&quot;: &quot;Webull&quot;,
+          &quot;time&quot;: &quot;4d ago · 03 Dec&quot;,
+          &quot;raw_time&quot;: &quot;2026-12-03T14:15:37.000+0000&quot;,
           &quot;url&quot;: &quot;&quot;,
           &quot;score&quot;: 0,
           &quot;keywords&quot;: []
@@ -9243,49 +9787,49 @@
       &quot;avg_score&quot;: 0.0,
       &quot;catalyst_confirmed&quot;: false,
       &quot;high_impact_count&quot;: 0,
-      &quot;top_headline&quot;: &quot;Change Agents registers to sell 9.48M shares of common stock for holders&quot;,
+      &quot;top_headline&quot;: &quot;Weekly Report: what happened at YMAT last week (1130-1204)?&quot;,
       &quot;news_filter_reason&quot;: &quot;low catalyst score (max 0/5)&quot;
     },
     &quot;tape&quot;: {
-      &quot;ticker&quot;: &quot;CHGA&quot;,
+      &quot;ticker&quot;: &quot;YMAT&quot;,
       &quot;valid&quot;: true,
       &quot;stale&quot;: false,
       &quot;no_move&quot;: false,
       &quot;tape_score&quot;: 8.0,
-      &quot;rvol&quot;: 43.0,
+      &quot;rvol&quot;: 4.69,
       &quot;volume_indicator&quot;: &quot;high&quot;,
-      &quot;volume&quot;: 71036977,
-      &quot;adv&quot;: 1652065,
-      &quot;recent_pct_of_adv&quot;: 4299.89,
-      &quot;volume_acceleration&quot;: -0.232,
-      &quot;price_velocity_pct&quot;: 13.433,
-      &quot;buy_pressure_pct&quot;: 49.98,
-      &quot;large_bar_count&quot;: 73,
-      &quot;vwap_distance_pct&quot;: 22.249,
-      &quot;recent_volume&quot;: 71036977,
+      &quot;volume&quot;: 3314579,
+      &quot;adv&quot;: 706697,
+      &quot;recent_pct_of_adv&quot;: 469.02,
+      &quot;volume_acceleration&quot;: -0.963,
+      &quot;price_velocity_pct&quot;: 0.0,
+      &quot;buy_pressure_pct&quot;: 52.96,
+      &quot;large_bar_count&quot;: 129,
+      &quot;vwap_distance_pct&quot;: 12.952,
+      &quot;recent_volume&quot;: 3314579,
       &quot;prior_volume&quot;: 0,
-      &quot;median_range&quot;: 0.03,
-      &quot;last_price&quot;: 1.16,
-      &quot;vwap&quot;: 0.9488839171250663,
-      &quot;last_trade_time&quot;: &quot;2026-12-07T23:55:00.896000+00:00&quot;,
-      &quot;stale_age_seconds&quot;: 17
+      &quot;median_range&quot;: 0.0589,
+      &quot;last_price&quot;: 4.16,
+      &quot;vwap&quot;: 4.778976511315672,
+      &quot;last_trade_time&quot;: &quot;2026-12-07T23:56:53.354000+00:00&quot;,
+      &quot;stale_age_seconds&quot;: 74
     },
     &quot;date&quot;: &quot;2026-12-08&quot;,
-    &quot;time&quot;: &quot;10:55:18&quot;,
+    &quot;time&quot;: &quot;10:57:19&quot;,
     &quot;skip_news_check&quot;: true,
     &quot;red_flag&quot;: false,
-    &quot;previous_price&quot;: 1.43
+    &quot;previous_price&quot;: 5.51
   },
-  &quot;total_candidates&quot;: 4,
-  &quot;alerts_generated&quot;: 2,
+  &quot;total_candidates&quot;: 5,
+  &quot;alerts_generated&quot;: 3,
   &quot;all_gainers&quot;: [
     {
       &quot;ticker&quot;: &quot;BFLR&quot;,
       &quot;name&quot;: &quot;BlueFlare Inc&quot;,
-      &quot;price&quot;: 0.0112,
-      &quot;change_pct&quot;: 67.16,
-      &quot;volume&quot;: 869889663,
-      &quot;rvol&quot;: 2.6035450786680268,
+      &quot;price&quot;: 0.0108,
+      &quot;change_pct&quot;: 61.19,
+      &quot;volume&quot;: 870964140,
+      &quot;rvol&quot;: 2.606760945489394,
       &quot;market_cap&quot;: 655302.24,
       &quot;float_shares&quot;: 82835148,
       &quot;cap_size&quot;: &quot;nano-cap&quot;,
@@ -9297,25 +9841,25 @@
     {
       &quot;ticker&quot;: &quot;FFAI&quot;,
       &quot;name&quot;: &quot;Faraday Future Physical AI Ecosystem Inc&quot;,
-      &quot;price&quot;: 0.133,
-      &quot;change_pct&quot;: 38.66,
-      &quot;volume&quot;: 82270516,
-      &quot;rvol&quot;: 3.5364123096466122,
+      &quot;price&quot;: 0.134,
+      &quot;change_pct&quot;: 39.71,
+      &quot;volume&quot;: 82860147,
+      &quot;rvol&quot;: 3.561757699804968,
       &quot;market_cap&quot;: 1222261.74,
       &quot;float_shares&quot;: 12734797,
       &quot;cap_size&quot;: &quot;nano-cap&quot;,
       &quot;is_penny_stock&quot;: true,
       &quot;country&quot;: &quot;United States&quot;,
       &quot;passed&quot;: false,
-      &quot;reason&quot;: &quot;Filtered: price $0.133, tiny price $0.133&quot;
+      &quot;reason&quot;: &quot;Filtered: price $0.134, tiny price $0.134&quot;
     },
     {
       &quot;ticker&quot;: &quot;YMAT&quot;,
       &quot;name&quot;: &quot;J-Star Holding&quot;,
-      &quot;price&quot;: 5.51,
-      &quot;change_pct&quot;: 32.45,
-      &quot;volume&quot;: 3313112,
-      &quot;rvol&quot;: 3.8813993184057396,
+      &quot;price&quot;: 5.57,
+      &quot;change_pct&quot;: 33.53,
+      &quot;volume&quot;: 3314579,
+      &quot;rvol&quot;: 3.883117948141197,
       &quot;market_cap&quot;: 1880702.72,
       &quot;float_shares&quot;: 293054,
       &quot;cap_size&quot;: &quot;nano-cap&quot;,
@@ -9344,8 +9888,8 @@
       &quot;name&quot;: &quot;Aurelion Inc&quot;,
       &quot;price&quot;: 0.529,
       &quot;change_pct&quot;: 26.979999999999997,
-      &quot;volume&quot;: 54759,
-      &quot;rvol&quot;: 1.0445207439198856,
+      &quot;volume&quot;: 54762,
+      &quot;rvol&quot;: 1.0445779685264664,
       &quot;market_cap&quot;: 14441256.53,
       &quot;float_shares&quot;: 31293369,
       &quot;cap_size&quot;: &quot;nano-cap&quot;,
@@ -9357,10 +9901,10 @@
     {
       &quot;ticker&quot;: &quot;CHGA&quot;,
       &quot;name&quot;: &quot;Change Agents Corp&quot;,
-      &quot;price&quot;: 1.43,
-      &quot;change_pct&quot;: 23.28,
-      &quot;volume&quot;: 71036977,
-      &quot;rvol&quot;: 6.124851495776699,
+      &quot;price&quot;: 1.47,
+      &quot;change_pct&quot;: 27.450000000000003,
+      &quot;volume&quot;: 71093606,
+      &quot;rvol&quot;: 6.129734082705395,
       &quot;market_cap&quot;: 1910966.6,
       &quot;float_shares&quot;: 1326182,
       &quot;cap_size&quot;: &quot;nano-cap&quot;,
@@ -9372,10 +9916,10 @@
     {
       &quot;ticker&quot;: &quot;TWG&quot;,
       &quot;name&quot;: &quot;Top Wealth Grp&quot;,
-      &quot;price&quot;: 2.73,
-      &quot;change_pct&quot;: 22.43,
-      &quot;volume&quot;: 25441432,
-      &quot;rvol&quot;: 1.2682869050466503,
+      &quot;price&quot;: 2.75,
+      &quot;change_pct&quot;: 23.32,
+      &quot;volume&quot;: 25443747,
+      &quot;rvol&quot;: 1.2684023106647453,
       &quot;market_cap&quot;: 1399244.72,
       &quot;float_shares&quot;: 444087,
       &quot;cap_size&quot;: &quot;nano-cap&quot;,
@@ -9383,6 +9927,36 @@
       &quot;country&quot;: &quot;China / Hong Kong&quot;,
       &quot;passed&quot;: false,
       &quot;reason&quot;: &quot;Filtered: tiny rvol 1.3x&quot;
+    },
+    {
+      &quot;ticker&quot;: &quot;USNA&quot;,
+      &quot;name&quot;: &quot;Usana Health Sciences Inc&quot;,
+      &quot;price&quot;: 18.59,
+      &quot;change_pct&quot;: 22.71,
+      &quot;volume&quot;: 645847,
+      &quot;rvol&quot;: 2.204609613146136,
+      &quot;market_cap&quot;: 280104577.65,
+      &quot;float_shares&quot;: 10917659,
+      &quot;cap_size&quot;: &quot;micro-cap&quot;,
+      &quot;is_penny_stock&quot;: false,
+      &quot;country&quot;: &quot;United States&quot;,
+      &quot;passed&quot;: false,
+      &quot;reason&quot;: &quot;Filtered: vol/float 0.06x < 0.1x&quot;
+    },
+    {
+      &quot;ticker&quot;: &quot;FGL&quot;,
+      &quot;name&quot;: &quot;Founder Group Ltd&quot;,
+      &quot;price&quot;: 1.07,
+      &quot;change_pct&quot;: 21.23,
+      &quot;volume&quot;: 4800032,
+      &quot;rvol&quot;: 0.14638345316873844,
+      &quot;market_cap&quot;: 145826.94,
+      &quot;float_shares&quot;: 72664,
+      &quot;cap_size&quot;: &quot;nano-cap&quot;,
+      &quot;is_penny_stock&quot;: false,
+      &quot;country&quot;: &quot;Malaysia&quot;,
+      &quot;passed&quot;: false,
+      &quot;reason&quot;: &quot;Filtered: mktcap $0.1M&quot;
     },
     {
       &quot;ticker&quot;: &quot;ENLV&quot;,
@@ -9398,36 +9972,6 @@
       &quot;country&quot;: &quot;International (region 83)&quot;,
       &quot;passed&quot;: false,
       &quot;reason&quot;: &quot;Filtered: tiny price $0.777, tiny avg $vol, tiny vol/float 0.14x, avg $vol $0.0M < $2.0M&quot;
-    },
-    {
-      &quot;ticker&quot;: &quot;USNA&quot;,
-      &quot;name&quot;: &quot;Usana Health Sciences Inc&quot;,
-      &quot;price&quot;: 18.31,
-      &quot;change_pct&quot;: 20.86,
-      &quot;volume&quot;: 645096,
-      &quot;rvol&quot;: 2.2020460619962927,
-      &quot;market_cap&quot;: 280104577.65,
-      &quot;float_shares&quot;: 10917659,
-      &quot;cap_size&quot;: &quot;micro-cap&quot;,
-      &quot;is_penny_stock&quot;: false,
-      &quot;country&quot;: &quot;United States&quot;,
-      &quot;passed&quot;: false,
-      &quot;reason&quot;: &quot;Filtered: vol/float 0.06x < 0.1x&quot;
-    },
-    {
-      &quot;ticker&quot;: &quot;FGL&quot;,
-      &quot;name&quot;: &quot;Founder Group Ltd&quot;,
-      &quot;price&quot;: 1.06,
-      &quot;change_pct&quot;: 20.1,
-      &quot;volume&quot;: 4798698,
-      &quot;rvol&quot;: 0.14634277103859283,
-      &quot;market_cap&quot;: 145826.94,
-      &quot;float_shares&quot;: 72664,
-      &quot;cap_size&quot;: &quot;nano-cap&quot;,
-      &quot;is_penny_stock&quot;: false,
-      &quot;country&quot;: &quot;Malaysia&quot;,
-      &quot;passed&quot;: false,
-      &quot;reason&quot;: &quot;Filtered: mktcap $0.1M&quot;
     },
     {
       &quot;ticker&quot;: &quot;USBC&quot;,
@@ -9494,8 +10038,8 @@
       &quot;name&quot;: &quot;Freecast Inc&quot;,
       &quot;price&quot;: 0.89,
       &quot;change_pct&quot;: 13.96,
-      &quot;volume&quot;: 203688,
-      &quot;rvol&quot;: 0.6582748111832516,
+      &quot;volume&quot;: 204193,
+      &quot;rvol&quot;: 0.6599068600994742,
       &quot;market_cap&quot;: 39694222.69,
       &quot;float_shares&quot;: 27831116,
       &quot;cap_size&quot;: &quot;nano-cap&quot;,
@@ -9503,21 +10047,6 @@
       &quot;country&quot;: &quot;United States&quot;,
       &quot;passed&quot;: false,
       &quot;reason&quot;: &quot;Filtered: vol/float 0.01x < 0.1x&quot;
-    },
-    {
-      &quot;ticker&quot;: &quot;WBUY&quot;,
-      &quot;name&quot;: &quot;Webuy Global&quot;,
-      &quot;price&quot;: 0.479,
-      &quot;change_pct&quot;: 13.8,
-      &quot;volume&quot;: 6415067,
-      &quot;rvol&quot;: 5.896808311149677,
-      &quot;market_cap&quot;: 2308092.89,
-      &quot;float_shares&quot;: 2535500,
-      &quot;cap_size&quot;: &quot;nano-cap&quot;,
-      &quot;is_penny_stock&quot;: true,
-      &quot;country&quot;: &quot;International (region 39)&quot;,
-      &quot;passed&quot;: false,
-      &quot;reason&quot;: &quot;Filtered: tiny price $0.479, tiny avg $vol, avg $vol $0.5M < $2.0M&quot;
     },
     {
       &quot;ticker&quot;: &quot;BCYC&quot;,
@@ -9535,6 +10064,36 @@
       &quot;reason&quot;: &quot;Filtered: vol/float 0.01x < 0.1x&quot;
     },
     {
+      &quot;ticker&quot;: &quot;POAS&quot;,
+      &quot;name&quot;: &quot;PHAOS TECHNOLOGY HLDGS (CAYMAN&quot;,
+      &quot;price&quot;: 2.37,
+      &quot;change_pct&quot;: 13.4,
+      &quot;volume&quot;: 50703286,
+      &quot;rvol&quot;: 5.817974379163684,
+      &quot;market_cap&quot;: 4399057.08,
+      &quot;float_shares&quot;: 767705,
+      &quot;cap_size&quot;: &quot;nano-cap&quot;,
+      &quot;is_penny_stock&quot;: false,
+      &quot;country&quot;: &quot;Singapore&quot;,
+      &quot;passed&quot;: true,
+      &quot;reason&quot;: &quot;Passed filters&quot;
+    },
+    {
+      &quot;ticker&quot;: &quot;WBUY&quot;,
+      &quot;name&quot;: &quot;Webuy Global&quot;,
+      &quot;price&quot;: 0.477,
+      &quot;change_pct&quot;: 13.320000000000002,
+      &quot;volume&quot;: 6415267,
+      &quot;rvol&quot;: 5.896992153604048,
+      &quot;market_cap&quot;: 2308092.89,
+      &quot;float_shares&quot;: 2535500,
+      &quot;cap_size&quot;: &quot;nano-cap&quot;,
+      &quot;is_penny_stock&quot;: true,
+      &quot;country&quot;: &quot;International (region 39)&quot;,
+      &quot;passed&quot;: false,
+      &quot;reason&quot;: &quot;Filtered: tiny price $0.477, tiny avg $vol, avg $vol $0.5M < $2.0M&quot;
+    },
+    {
       &quot;ticker&quot;: &quot;ISPC&quot;,
       &quot;name&quot;: &quot;Ispecimen Inc.&quot;,
       &quot;price&quot;: 2.4,
@@ -9550,44 +10109,29 @@
       &quot;reason&quot;: &quot;Filtered: tiny rvol 0.1x, tiny vol/float 0.15x&quot;
     },
     {
-      &quot;ticker&quot;: &quot;POAS&quot;,
-      &quot;name&quot;: &quot;PHAOS TECHNOLOGY HLDGS (CAYMAN&quot;,
-      &quot;price&quot;: 2.341,
-      &quot;change_pct&quot;: 12.0,
-      &quot;volume&quot;: 50700368,
-      &quot;rvol&quot;: 5.817639551767321,
-      &quot;market_cap&quot;: 4399057.08,
-      &quot;float_shares&quot;: 767705,
+      &quot;ticker&quot;: &quot;ZCMD&quot;,
+      &quot;name&quot;: &quot;Zhongchao Inc&quot;,
+      &quot;price&quot;: 0.057,
+      &quot;change_pct&quot;: 12.43,
+      &quot;volume&quot;: 419541290,
+      &quot;rvol&quot;: 5.809525554287048,
+      &quot;market_cap&quot;: 224942.67,
+      &quot;float_shares&quot;: 3083003,
       &quot;cap_size&quot;: &quot;nano-cap&quot;,
-      &quot;is_penny_stock&quot;: false,
-      &quot;country&quot;: &quot;Singapore&quot;,
-      &quot;passed&quot;: true,
-      &quot;reason&quot;: &quot;Passed filters&quot;
-    },
-    {
-      &quot;ticker&quot;: &quot;TNMG&quot;,
-      &quot;name&quot;: &quot;TNL Mediagene&quot;,
-      &quot;price&quot;: 2.15,
-      &quot;change_pct&quot;: 11.98,
-      &quot;volume&quot;: 11144,
-      &quot;rvol&quot;: 1.1734231862693483,
-      &quot;market_cap&quot;: 1460300.16,
-      &quot;float_shares&quot;: 678588,
-      &quot;cap_size&quot;: &quot;nano-cap&quot;,
-      &quot;is_penny_stock&quot;: false,
-      &quot;country&quot;: &quot;Taiwan&quot;,
+      &quot;is_penny_stock&quot;: true,
+      &quot;country&quot;: &quot;China / Cayman-China&quot;,
       &quot;passed&quot;: false,
-      &quot;reason&quot;: &quot;Filtered: tiny rvol 1.2x, tiny avg $vol, tiny vol/float 0.02x, vol 11,144, vol/float 0.02x < 0.1x, avg $vol $0.0M < $2.0M&quot;
+      &quot;reason&quot;: &quot;Filtered: price $0.057&quot;
     }
   ],
   &quot;all_losers&quot;: [
     {
       &quot;ticker&quot;: &quot;ABTS&quot;,
       &quot;name&quot;: &quot;Abits Group Inc.&quot;,
-      &quot;price&quot;: 1.285,
-      &quot;change_pct&quot;: -21.65,
-      &quot;volume&quot;: 4340994,
-      &quot;rvol&quot;: 1.6037051143892926,
+      &quot;price&quot;: 1.28,
+      &quot;change_pct&quot;: -21.95,
+      &quot;volume&quot;: 4341094,
+      &quot;rvol&quot;: 1.6037420576588386,
       &quot;market_cap&quot;: 264968.24,
       &quot;float_shares&quot;: 122547,
       &quot;cap_size&quot;: &quot;nano-cap&quot;,
@@ -9657,34 +10201,49 @@
       &quot;reason&quot;: &quot;Filtered: price $0.270, mktcap $1.0M, rvol 0.3x&quot;
     },
     {
-      &quot;ticker&quot;: &quot;ZYN&quot;,
-      &quot;name&quot;: &quot;PTL Limited&quot;,
-      &quot;price&quot;: 0.346,
-      &quot;change_pct&quot;: -12.29,
-      &quot;volume&quot;: 196756530,
-      &quot;rvol&quot;: 5.106334889189074,
-      &quot;market_cap&quot;: 2478519.69,
-      &quot;float_shares&quot;: 6140469,
-      &quot;cap_size&quot;: &quot;nano-cap&quot;,
-      &quot;is_penny_stock&quot;: true,
-      &quot;country&quot;: &quot;China / Hong Kong&quot;,
-      &quot;passed&quot;: false,
-      &quot;reason&quot;: &quot;Filtered: price $0.346, mktcap $2.5M&quot;
-    },
-    {
       &quot;ticker&quot;: &quot;DCX&quot;,
       &quot;name&quot;: &quot;Digital Currency X Technology Inc&quot;,
-      &quot;price&quot;: 0.19,
-      &quot;change_pct&quot;: -11.99,
-      &quot;volume&quot;: 16792512,
-      &quot;rvol&quot;: 2.5791954114084445,
+      &quot;price&quot;: 0.187,
+      &quot;change_pct&quot;: -13.29,
+      &quot;volume&quot;: 16794626,
+      &quot;rvol&quot;: 2.5795201048849012,
       &quot;market_cap&quot;: 741838.61,
       &quot;float_shares&quot;: 3323447,
       &quot;cap_size&quot;: &quot;nano-cap&quot;,
       &quot;is_penny_stock&quot;: true,
       &quot;country&quot;: &quot;China / Cayman-China&quot;,
       &quot;passed&quot;: false,
-      &quot;reason&quot;: &quot;Filtered: price $0.190, mktcap $0.7M&quot;
+      &quot;reason&quot;: &quot;Filtered: price $0.187, mktcap $0.7M&quot;
+    },
+    {
+      &quot;ticker&quot;: &quot;ZYN&quot;,
+      &quot;name&quot;: &quot;PTL Limited&quot;,
+      &quot;price&quot;: 0.344,
+      &quot;change_pct&quot;: -12.770000000000001,
+      &quot;volume&quot;: 196766972,
+      &quot;rvol&quot;: 5.106605885780205,
+      &quot;market_cap&quot;: 2478519.69,
+      &quot;float_shares&quot;: 6140469,
+      &quot;cap_size&quot;: &quot;nano-cap&quot;,
+      &quot;is_penny_stock&quot;: true,
+      &quot;country&quot;: &quot;China / Hong Kong&quot;,
+      &quot;passed&quot;: false,
+      &quot;reason&quot;: &quot;Filtered: price $0.344, mktcap $2.5M&quot;
+    },
+    {
+      &quot;ticker&quot;: &quot;FVN&quot;,
+      &quot;name&quot;: &quot;Future Vision II Acquisition Corp&quot;,
+      &quot;price&quot;: 20.75,
+      &quot;change_pct&quot;: -12.45,
+      &quot;volume&quot;: 55171,
+      &quot;rvol&quot;: 5.327443028196215,
+      &quot;market_cap&quot;: 134473089.0,
+      &quot;float_shares&quot;: 3742470,
+      &quot;cap_size&quot;: &quot;micro-cap&quot;,
+      &quot;is_penny_stock&quot;: false,
+      &quot;country&quot;: &quot;International (region 39)&quot;,
+      &quot;passed&quot;: false,
+      &quot;reason&quot;: &quot;Filtered: price $20.750, vol 55,171, vol/float 0.01x&quot;
     },
     {
       &quot;ticker&quot;: &quot;EDBL&quot;,
@@ -9700,21 +10259,6 @@
       &quot;country&quot;: &quot;United States&quot;,
       &quot;passed&quot;: false,
       &quot;reason&quot;: &quot;Filtered: mktcap $1.3M&quot;
-    },
-    {
-      &quot;ticker&quot;: &quot;JYD&quot;,
-      &quot;name&quot;: &quot;Jayud Global Logistics Limited&quot;,
-      &quot;price&quot;: 0.409,
-      &quot;change_pct&quot;: -11.25,
-      &quot;volume&quot;: 11064091,
-      &quot;rvol&quot;: 4.262276963283622,
-      &quot;market_cap&quot;: 3893631.67,
-      &quot;float_shares&quot;: 7958708,
-      &quot;cap_size&quot;: &quot;nano-cap&quot;,
-      &quot;is_penny_stock&quot;: true,
-      &quot;country&quot;: &quot;China / Cayman-China&quot;,
-      &quot;passed&quot;: false,
-      &quot;reason&quot;: &quot;Filtered: price $0.409, mktcap $3.9M&quot;
     },
     {
       &quot;ticker&quot;: &quot;ESYN&quot;,
@@ -9775,6 +10319,21 @@
       &quot;country&quot;: &quot;China / Hong Kong&quot;,
       &quot;passed&quot;: false,
       &quot;reason&quot;: &quot;Filtered: rvol 0.1x, vol 89,640, vol/float 0.02x&quot;
+    },
+    {
+      &quot;ticker&quot;: &quot;JYD&quot;,
+      &quot;name&quot;: &quot;Jayud Global Logistics Limited&quot;,
+      &quot;price&quot;: 0.413,
+      &quot;change_pct&quot;: -10.23,
+      &quot;volume&quot;: 11065304,
+      &quot;rvol&quot;: 4.262744253543297,
+      &quot;market_cap&quot;: 3893631.67,
+      &quot;float_shares&quot;: 7958708,
+      &quot;cap_size&quot;: &quot;nano-cap&quot;,
+      &quot;is_penny_stock&quot;: true,
+      &quot;country&quot;: &quot;China / Cayman-China&quot;,
+      &quot;passed&quot;: false,
+      &quot;reason&quot;: &quot;Filtered: price $0.413, mktcap $3.9M&quot;
     },
     {
       &quot;ticker&quot;: &quot;GOW&quot;,
@@ -9897,21 +10456,6 @@
       &quot;reason&quot;: &quot;Filtered: vol 58,769, vol/float 0.01x&quot;
     },
     {
-      &quot;ticker&quot;: &quot;CDT&quot;,
-      &quot;name&quot;: &quot;CDT Equity&quot;,
-      &quot;price&quot;: 0.136,
-      &quot;change_pct&quot;: -8.5,
-      &quot;volume&quot;: 2340230,
-      &quot;rvol&quot;: 0.6560503483172841,
-      &quot;market_cap&quot;: 281601.34,
-      &quot;float_shares&quot;: 1721917,
-      &quot;cap_size&quot;: &quot;nano-cap&quot;,
-      &quot;is_penny_stock&quot;: true,
-      &quot;country&quot;: &quot;United States&quot;,
-      &quot;passed&quot;: false,
-      &quot;reason&quot;: &quot;Filtered: price $0.136, mktcap $0.3M, rvol 0.7x&quot;
-    },
-    {
       &quot;ticker&quot;: &quot;CHAI&quot;,
       &quot;name&quot;: &quot;Core AI Holdings Inc&quot;,
       &quot;price&quot;: 1.63,
@@ -9987,34 +10531,19 @@
       &quot;reason&quot;: &quot;Filtered: mktcap $2.4M, rvol 0.0x, vol/float 0.16x&quot;
     },
     {
-      &quot;ticker&quot;: &quot;AMBR&quot;,
-      &quot;name&quot;: &quot;Amber International&quot;,
-      &quot;price&quot;: 0.795,
-      &quot;change_pct&quot;: -8.14,
-      &quot;volume&quot;: 173264,
-      &quot;rvol&quot;: 0.022545271997625554,
-      &quot;market_cap&quot;: 81566947.17,
-      &quot;float_shares&quot;: 94265001,
-      &quot;cap_size&quot;: &quot;micro-cap&quot;,
-      &quot;is_penny_stock&quot;: true,
-      &quot;country&quot;: &quot;Singapore&quot;,
-      &quot;passed&quot;: false,
-      &quot;reason&quot;: &quot;Filtered: rvol 0.0x, float 94.3M, vol/float 0.00x&quot;
-    },
-    {
-      &quot;ticker&quot;: &quot;FVN&quot;,
-      &quot;name&quot;: &quot;Future Vision II Acquisition Corp&quot;,
-      &quot;price&quot;: 21.79,
-      &quot;change_pct&quot;: -8.06,
-      &quot;volume&quot;: 55169,
-      &quot;rvol&quot;: 5.327249903437621,
-      &quot;market_cap&quot;: 134473089.0,
-      &quot;float_shares&quot;: 3742470,
+      &quot;ticker&quot;: &quot;QXL&quot;,
+      &quot;name&quot;: &quot;Quantum X Labs Inc&quot;,
+      &quot;price&quot;: 4.04,
+      &quot;change_pct&quot;: -7.969999999999999,
+      &quot;volume&quot;: 5405126,
+      &quot;rvol&quot;: 0.2184141770893193,
+      &quot;market_cap&quot;: 97132793.19,
+      &quot;float_shares&quot;: 4249877,
       &quot;cap_size&quot;: &quot;micro-cap&quot;,
       &quot;is_penny_stock&quot;: false,
-      &quot;country&quot;: &quot;International (region 39)&quot;,
+      &quot;country&quot;: &quot;International (region 83)&quot;,
       &quot;passed&quot;: false,
-      &quot;reason&quot;: &quot;Filtered: price $21.790, vol 55,169, vol/float 0.01x&quot;
+      &quot;reason&quot;: &quot;Filtered: move -8.0%, rvol 0.2x&quot;
     },
     {
       &quot;ticker&quot;: &quot;BDMD&quot;,
@@ -10092,64 +10621,34 @@
       &quot;reason&quot;: &quot;Filtered: mktcap $1.4M, move -7.8%, rvol 0.3x, vol 59,676, vol/float 0.11x&quot;
     },
     {
-      &quot;ticker&quot;: &quot;QTEX&quot;,
-      &quot;name&quot;: &quot;QTREX Quantum Ltd.&quot;,
-      &quot;price&quot;: 0.781,
-      &quot;change_pct&quot;: -7.6899999999999995,
-      &quot;volume&quot;: 2279461,
-      &quot;rvol&quot;: 0.3325190525225711,
-      &quot;market_cap&quot;: 56711950.55,
-      &quot;float_shares&quot;: 61449767,
-      &quot;cap_size&quot;: &quot;micro-cap&quot;,
-      &quot;is_penny_stock&quot;: true,
-      &quot;country&quot;: &quot;International (region 83)&quot;,
-      &quot;passed&quot;: false,
-      &quot;reason&quot;: &quot;Filtered: move -7.7%, rvol 0.3x, float 61.4M, vol/float 0.04x&quot;
-    },
-    {
       &quot;ticker&quot;: &quot;AIOS&quot;,
       &quot;name&quot;: &quot;AIOS Tech Inc.&quot;,
       &quot;price&quot;: 5.68,
-      &quot;change_pct&quot;: -7.642276422764239,
+      &quot;change_pct&quot;: -7.64,
       &quot;volume&quot;: 27721,
-      &quot;rvol&quot;: 1.3423563023582392,
-      &quot;market_cap&quot;: 50733422.0,
-      &quot;float_shares&quot;: 36582671,
+      &quot;rvol&quot;: 1.0667667205418303,
+      &quot;market_cap&quot;: 50733422.55,
+      &quot;float_shares&quot;: 2190087,
       &quot;cap_size&quot;: &quot;micro-cap&quot;,
       &quot;is_penny_stock&quot;: false,
-      &quot;country&quot;: &quot;&quot;,
+      &quot;country&quot;: &quot;China / Cayman-China&quot;,
       &quot;passed&quot;: false,
-      &quot;reason&quot;: &quot;Filtered: move -7.6%, vol 27,721, vol/float 0.00x&quot;
-    },
-    {
-      &quot;ticker&quot;: &quot;SXTC&quot;,
-      &quot;name&quot;: &quot;China Sxt Pharmaceuticals Inc&quot;,
-      &quot;price&quot;: 0.203,
-      &quot;change_pct&quot;: -7.727272727272721,
-      &quot;volume&quot;: 37168517,
-      &quot;rvol&quot;: 6.0124863148604435,
-      &quot;market_cap&quot;: 22786.0,
-      &quot;float_shares&quot;: 103575,
-      &quot;cap_size&quot;: &quot;nano-cap&quot;,
-      &quot;is_penny_stock&quot;: true,
-      &quot;country&quot;: &quot;&quot;,
-      &quot;passed&quot;: false,
-      &quot;reason&quot;: &quot;Filtered: price $0.203, mktcap $0.0M, move -7.7%&quot;
+      &quot;reason&quot;: &quot;Filtered: move -7.6%, vol 27,721, vol/float 0.01x&quot;
     },
     {
       &quot;ticker&quot;: &quot;OFAL&quot;,
       &quot;name&quot;: &quot;OFA Group&quot;,
       &quot;price&quot;: 1.7,
-      &quot;change_pct&quot;: -7.608695652173919,
+      &quot;change_pct&quot;: -7.61,
       &quot;volume&quot;: 152475,
-      &quot;rvol&quot;: 0.11096967738554785,
-      &quot;market_cap&quot;: 38511409.0,
-      &quot;float_shares&quot;: 930114,
+      &quot;rvol&quot;: 0.0666391034194306,
+      &quot;market_cap&quot;: 38511409.76,
+      &quot;float_shares&quot;: 723048,
       &quot;cap_size&quot;: &quot;nano-cap&quot;,
       &quot;is_penny_stock&quot;: false,
-      &quot;country&quot;: &quot;&quot;,
+      &quot;country&quot;: &quot;China / Hong Kong&quot;,
       &quot;passed&quot;: false,
-      &quot;reason&quot;: &quot;Filtered: move -7.6%, rvol 0.1x, vol/float 0.16x&quot;
+      &quot;reason&quot;: &quot;Filtered: move -7.6%, rvol 0.1x&quot;
     },
     {
       &quot;ticker&quot;: &quot;SQFT&quot;,
@@ -10182,6 +10681,21 @@
       &quot;reason&quot;: &quot;Filtered: move -7.4%, vol 25,096, vol/float 0.01x&quot;
     },
     {
+      &quot;ticker&quot;: &quot;SXTC&quot;,
+      &quot;name&quot;: &quot;China Sxt Pharmaceuticals Inc&quot;,
+      &quot;price&quot;: 0.204,
+      &quot;change_pct&quot;: -7.27272727272728,
+      &quot;volume&quot;: 37184505,
+      &quot;rvol&quot;: 6.0150725797685105,
+      &quot;market_cap&quot;: 22786.0,
+      &quot;float_shares&quot;: 103575,
+      &quot;cap_size&quot;: &quot;nano-cap&quot;,
+      &quot;is_penny_stock&quot;: true,
+      &quot;country&quot;: &quot;&quot;,
+      &quot;passed&quot;: false,
+      &quot;reason&quot;: &quot;Filtered: price $0.204, mktcap $0.0M, move -7.3%&quot;
+    },
+    {
       &quot;ticker&quot;: &quot;HCAT&quot;,
       &quot;name&quot;: &quot;Health Catalyst&quot;,
       &quot;price&quot;: 1.25,
@@ -10212,19 +10726,19 @@
       &quot;reason&quot;: &quot;Filtered: move -7.3%, vol 13,488, vol/float 0.00x&quot;
     },
     {
-      &quot;ticker&quot;: &quot;QXL&quot;,
-      &quot;name&quot;: &quot;Quantum X Labs Inc&quot;,
-      &quot;price&quot;: 4.08,
-      &quot;change_pct&quot;: -7.061503416856484,
-      &quot;volume&quot;: 5399196,
-      &quot;rvol&quot;: 0.36375738916430395,
-      &quot;market_cap&quot;: 97132793.0,
-      &quot;float_shares&quot;: 22125921,
-      &quot;cap_size&quot;: &quot;micro-cap&quot;,
-      &quot;is_penny_stock&quot;: false,
+      &quot;ticker&quot;: &quot;JDZG&quot;,
+      &quot;name&quot;: &quot;Jiade Limited&quot;,
+      &quot;price&quot;: 0.103,
+      &quot;change_pct&quot;: -7.207207207207214,
+      &quot;volume&quot;: 53087447,
+      &quot;rvol&quot;: 4.035250048932325,
+      &quot;market_cap&quot;: 663947.0,
+      &quot;float_shares&quot;: 10087303,
+      &quot;cap_size&quot;: &quot;nano-cap&quot;,
+      &quot;is_penny_stock&quot;: true,
       &quot;country&quot;: &quot;&quot;,
       &quot;passed&quot;: false,
-      &quot;reason&quot;: &quot;Filtered: move -7.1%, rvol 0.4x&quot;
+      &quot;reason&quot;: &quot;Filtered: price $0.103, mktcap $0.7M, move -7.2%&quot;
     },
     {
       &quot;ticker&quot;: &quot;SMTK&quot;,
@@ -10255,9 +10769,106 @@
       &quot;country&quot;: &quot;&quot;,
       &quot;passed&quot;: false,
       &quot;reason&quot;: &quot;Filtered: move -6.9%, vol 82,040, vol/float 0.00x&quot;
+    },
+    {
+      &quot;ticker&quot;: &quot;DKI&quot;,
+      &quot;name&quot;: &quot;DARKIRIS INC.&quot;,
+      &quot;price&quot;: 1.09,
+      &quot;change_pct&quot;: -6.837606837606826,
+      &quot;volume&quot;: 423762,
+      &quot;rvol&quot;: 0.14237391320124096,
+      &quot;market_cap&quot;: 1194504.0,
+      &quot;float_shares&quot;: 1012346,
+      &quot;cap_size&quot;: &quot;nano-cap&quot;,
+      &quot;is_penny_stock&quot;: false,
+      &quot;country&quot;: &quot;&quot;,
+      &quot;passed&quot;: false,
+      &quot;reason&quot;: &quot;Filtered: mktcap $1.2M, move -6.8%, rvol 0.1x&quot;
+    },
+    {
+      &quot;ticker&quot;: &quot;GIXI&quot;,
+      &quot;name&quot;: &quot;Gix Internet Ltd&quot;,
+      &quot;price&quot;: 3.33,
+      &quot;change_pct&quot;: -6.722689075630246,
+      &quot;volume&quot;: 320188,
+      &quot;rvol&quot;: 0.19171487660212463,
+      &quot;market_cap&quot;: 8897693.0,
+      &quot;float_shares&quot;: 2492351,
+      &quot;cap_size&quot;: &quot;nano-cap&quot;,
+      &quot;is_penny_stock&quot;: false,
+      &quot;country&quot;: &quot;&quot;,
+      &quot;passed&quot;: false,
+      &quot;reason&quot;: &quot;Filtered: move -6.7%, rvol 0.2x, vol/float 0.13x&quot;
     }
   ],
   &quot;live_quotes&quot;: {
+    &quot;YMAT&quot;: {
+      &quot;price&quot;: 4.16,
+      &quot;open&quot;: 4.64,
+      &quot;high&quot;: 4.99,
+      &quot;low&quot;: 3.66,
+      &quot;close&quot;: 4.16,
+      &quot;preClose&quot;: 4.48,
+      &quot;volume&quot;: 3314647,
+      &quot;changeRatio&quot;: -0.0714,
+      &quot;marketValue&quot;: 1880702.72,
+      &quot;name&quot;: &quot;J-Star Holding&quot;,
+      &quot;_timestamp&quot;: &quot;2026-12-07T23:57:21.924815Z&quot;
+    },
+    &quot;POAS&quot;: {
+      &quot;price&quot;: 2.09,
+      &quot;open&quot;: 2.7,
+      &quot;high&quot;: 2.86,
+      &quot;low&quot;: 1.77,
+      &quot;close&quot;: 2.09,
+      &quot;preClose&quot;: 1.46,
+      &quot;volume&quot;: 50703690,
+      &quot;changeRatio&quot;: 0.4315,
+      &quot;marketValue&quot;: 4399057.08,
+      &quot;name&quot;: &quot;PHAOS TECHNOLOGY HLDGS (CAYMAN&quot;,
+      &quot;_timestamp&quot;: &quot;2026-12-07T23:57:21.924858Z&quot;
+    },
+    &quot;CHGA&quot;: {
+      &quot;price&quot;: 1.16,
+      &quot;open&quot;: 0.61,
+      &quot;high&quot;: 1.37,
+      &quot;low&quot;: 0.6,
+      &quot;close&quot;: 1.16,
+      &quot;preClose&quot;: 0.626,
+      &quot;volume&quot;: 71125397,
+      &quot;changeRatio&quot;: 0.853,
+      &quot;marketValue&quot;: 1910966.6,
+      &quot;name&quot;: &quot;Change Agents Corp&quot;,
+      &quot;_timestamp&quot;: &quot;2026-12-07T23:57:21.924875Z&quot;
+    },
+    &quot;BFLR&quot;: {
+      &quot;price&quot;: 0.0067,
+      &quot;open&quot;: 0.011,
+      &quot;high&quot;: 0.0119,
+      &quot;low&quot;: 0.0064,
+      &quot;close&quot;: 0.0067,
+      &quot;preClose&quot;: 0.0135,
+      &quot;volume&quot;: 871059794,
+      &quot;changeRatio&quot;: -0.5037,
+      &quot;marketValue&quot;: 655302.24,
+      &quot;name&quot;: &quot;BlueFlare Inc&quot;,
+      &quot;_timestamp&quot;: &quot;2026-12-07T23:57:21.924889Z&quot;
+    },
+    &quot;FFAI&quot;: {
+      &quot;price&quot;: 0.0957,
+      &quot;open&quot;: 0.108,
+      &quot;high&quot;: 0.177,
+      &quot;low&quot;: 0.0913,
+      &quot;close&quot;: 0.0957,
+      &quot;preClose&quot;: 0.1075,
+      &quot;volume&quot;: 82902600,
+      &quot;changeRatio&quot;: -0.1098,
+      &quot;marketValue&quot;: 1222261.74,
+      &quot;name&quot;: &quot;Faraday Future Physical AI Ecosystem Inc&quot;,
+      &quot;_timestamp&quot;: &quot;2026-12-07T23:57:21.924902Z&quot;
+    }
+  },
+  &quot;previous_live_quotes&quot;: {
     &quot;BFLR&quot;: {
       &quot;price&quot;: 0.0067,
       &quot;open&quot;: 0.011,
@@ -10311,78 +10922,11 @@
       &quot;_timestamp&quot;: &quot;2026-12-07T23:55:20.135431Z&quot;
     }
   },
-  &quot;previous_live_quotes&quot;: {
-    &quot;YMAT&quot;: {
-      &quot;price&quot;: 4.16,
-      &quot;open&quot;: 4.64,
-      &quot;high&quot;: 4.99,
-      &quot;low&quot;: 3.66,
-      &quot;close&quot;: 4.16,
-      &quot;preClose&quot;: 4.48,
-      &quot;volume&quot;: 3306363,
-      &quot;changeRatio&quot;: -0.0714,
-      &quot;marketValue&quot;: 1880702.72,
-      &quot;name&quot;: &quot;J-Star Holding&quot;,
-      &quot;_timestamp&quot;: &quot;2026-12-07T23:53:21.285658Z&quot;
-    },
-    &quot;BFLR&quot;: {
-      &quot;price&quot;: 0.0067,
-      &quot;open&quot;: 0.011,
-      &quot;high&quot;: 0.0119,
-      &quot;low&quot;: 0.0064,
-      &quot;close&quot;: 0.0067,
-      &quot;preClose&quot;: 0.0135,
-      &quot;volume&quot;: 869173151,
-      &quot;changeRatio&quot;: -0.5037,
-      &quot;marketValue&quot;: 655302.24,
-      &quot;name&quot;: &quot;BlueFlare Inc&quot;,
-      &quot;_timestamp&quot;: &quot;2026-12-07T23:53:21.285692Z&quot;
-    },
-    &quot;FFAI&quot;: {
-      &quot;price&quot;: 0.0957,
-      &quot;open&quot;: 0.108,
-      &quot;high&quot;: 0.177,
-      &quot;low&quot;: 0.0913,
-      &quot;close&quot;: 0.0957,
-      &quot;preClose&quot;: 0.1075,
-      &quot;volume&quot;: 81681385,
-      &quot;changeRatio&quot;: -0.1098,
-      &quot;marketValue&quot;: 1222261.74,
-      &quot;name&quot;: &quot;Faraday Future Physical AI Ecosystem Inc&quot;,
-      &quot;_timestamp&quot;: &quot;2026-12-07T23:53:21.285706Z&quot;
-    },
-    &quot;POAS&quot;: {
-      &quot;price&quot;: 2.09,
-      &quot;open&quot;: 2.7,
-      &quot;high&quot;: 2.86,
-      &quot;low&quot;: 1.77,
-      &quot;close&quot;: 2.09,
-      &quot;preClose&quot;: 1.46,
-      &quot;volume&quot;: 50699577,
-      &quot;changeRatio&quot;: 0.4315,
-      &quot;marketValue&quot;: 4399057.08,
-      &quot;name&quot;: &quot;PHAOS TECHNOLOGY HLDGS (CAYMAN&quot;,
-      &quot;_timestamp&quot;: &quot;2026-12-07T23:53:21.285718Z&quot;
-    },
-    &quot;CHGA&quot;: {
-      &quot;price&quot;: 1.16,
-      &quot;open&quot;: 0.61,
-      &quot;high&quot;: 1.37,
-      &quot;low&quot;: 0.6,
-      &quot;close&quot;: 1.16,
-      &quot;preClose&quot;: 0.626,
-      &quot;volume&quot;: 70977304,
-      &quot;changeRatio&quot;: 0.853,
-      &quot;marketValue&quot;: 1910966.6,
-      &quot;name&quot;: &quot;Change Agents Corp&quot;,
-      &quot;_timestamp&quot;: &quot;2026-12-07T23:53:21.285729Z&quot;
-    }
-  },
   &quot;scan_stats&quot;: {
     &quot;gainers_scanned&quot;: 20,
     &quot;losers_scanned&quot;: 50,
     &quot;market_status&quot;: &quot;AFTER-HOURS&quot;,
-    &quot;market_time&quot;: &quot;10:55 AM AEDT&quot;,
+    &quot;market_time&quot;: &quot;10:57 AM AEDT&quot;,
     &quot;market&quot;: &quot;us&quot;,
     &quot;au_filters&quot;: {},
     &quot;us_filters&quot;: {}
