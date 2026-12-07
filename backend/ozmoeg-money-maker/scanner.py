@@ -217,7 +217,11 @@ class SmallCapScanner:
                 tickers.append(sym)
         if not tickers:
             return gainers
-        quotes = self.wb.get_quotes(tickers, max_workers=10, ticker_ids=ticker_ids)
+        # Webull quote endpoints can hang during extended hours. Cap batch size and time.
+        max_quote_tickers = 40
+        if len(tickers) > max_quote_tickers:
+            tickers = tickers[:max_quote_tickers]
+        quotes = self.wb.get_quotes(tickers, max_workers=5, ticker_ids=ticker_ids, total_budget=12.0)
         backup_symbols = []
         for g in gainers_list:
             t = g.get('ticker', g) if isinstance(g, dict) else g

@@ -11,7 +11,7 @@ import hmac
 import base64
 import json
 import requests
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor, as_completed, wait
 from typing import Dict, Any, Optional
 from pathlib import Path
 
@@ -85,6 +85,8 @@ class WebullClient:
             # paper_webull does not accept region_code and defaults to US.
             from webull import webull
             self._legacy_wb = webull(region_code=self.region_code)
+            # Cap legacy HTTP timeout so a hung Webull endpoint cannot stall the scanner.
+            self._legacy_wb.timeout = 5
             logger.info("Legacy Webull client initialized for region_code=%s", self.region_code)
             
             # Try to login (needed for trade/account endpoints, but public data works without it)
@@ -104,6 +106,8 @@ class WebullClient:
             if not hasattr(self, '_legacy_wb') or self._legacy_wb is None:
                 from webull import paper_webull
                 self._legacy_wb = paper_webull()
+                if hasattr(self._legacy_wb, 'timeout'):
+                    self._legacy_wb.timeout = 5
 
     def _sign_request(self, method: str, endpoint: str, timestamp: str, body: str = '') -> str:
         """Generate HMAC-SHA256 signature for official API."""
@@ -173,22 +177,33 @@ class WebullClient:
                 logger.warning("Legacy get_quote failed: %s", e)
         return {}
 
-    def get_quotes(self, tickers: list, max_workers: int = 10, ticker_ids: Dict[str, int] = None) -> Dict[str, Dict]:
-        """Fetch detailed quotes for multiple tickers in parallel."""
+    def get_quotes(self, tickers: list, max_workers: int = 10, ticker_ids: Dict[str, int] = None,
+                   total_budget: float = 20.0) -> Dict[str, Dict]:
+        """Fetch detailed quotes for multiple tickers in parallel with a hard time budget.
+
+        During extended hours Webull quote endpoints can hang for 15s per ticker.
+        With 100 tickers and 10 workers that is 150s, blowing the 1-minute scan cadence.
+        Cap the whole batch to `total_budget` seconds and cancel pending futures.
+        """
         if not tickers:
             return {}
         ticker_ids = ticker_ids or {}
         quotes = {}
         with ThreadPoolExecutor(max_workers=max_workers) as ex:
             future_to_ticker = {ex.submit(self.get_quote, t, ticker_ids.get(str(t).upper())): t for t in tickers}
-            for future in as_completed(future_to_ticker):
+            done, pending = wait(future_to_ticker.keys(), timeout=total_budget)
+            for future in done:
                 t = future_to_ticker[future]
                 try:
-                    q = future.result(timeout=10)
+                    q = future.result(timeout=1)
                     if q:
                         quotes[t] = q
                 except Exception as e:
                     logger.debug("Quote failed for %s: %s", t, e)
+            for future in pending:
+                future.cancel()
+        if pending:
+            logger.warning("Quote batch budget exhausted: %d/%d tickers quoted", len(quotes), len(tickers))
         return quotes
 
     def get_bars(self, ticker: str, tId: int = None, interval: str = 'm1', count: int = 100) -> Optional[list]:
@@ -245,7 +260,7 @@ class WebullClient:
         elif hasattr(self, '_legacy_wb') and self._legacy_wb:
             try:
                 raw = self._legacy_wb.active_gainer_loser(direction=direction, rank_type=rank_type, count=num)
-            except (TypeError, ValueError) as te:
+            except Exception as te:
                 logger.warning("Legacy active_gainer_loser failed: %s", te)
 
         if not raw:

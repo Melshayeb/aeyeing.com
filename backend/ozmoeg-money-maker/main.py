@@ -745,11 +745,14 @@ def run_scan(config: Dict[str, Any], args) -> Dict[str, Any]:
         # If we still have no losers but have gainers, ask for losers explicitly.
         if all_gainers and not all_losers:
             for loser_rank_type in (rank_type, '1d'):
-                loser_resp = client.active_gainer_loser(direction='loser', rank_type=loser_rank_type) or {"gainer_list": [], "loser_list": []}
-                all_losers = loser_resp.get('loser_list', [])
-                logger.info("Explicit loser fetch (rank_type=%s) returned %d losers", loser_rank_type, len(all_losers))
-                if all_losers:
-                    break
+                try:
+                    loser_resp = client.active_gainer_loser(direction='loser', rank_type=loser_rank_type) or {"gainer_list": [], "loser_list": []}
+                    all_losers = loser_resp.get('loser_list', [])
+                    logger.info("Explicit loser fetch (rank_type=%s) returned %d losers", loser_rank_type, len(all_losers))
+                    if all_losers:
+                        break
+                except Exception as e:
+                    logger.warning("Loser fetch failed (rank_type=%s): %s", loser_rank_type, e)
 
         # Build scanner, feeding the current market_status so that the scanner uses
         # the same relaxed/regular thresholds as the website promises. The explicit
@@ -1362,7 +1365,11 @@ def run_scan(config: Dict[str, Any], args) -> Dict[str, Any]:
         logger.error("Error in run_scan: %s", e)
         import traceback
         logger.error("Stack trace: %s", traceback.format_exc())
-        return {"scan_results": [], "active_plan": None, "scan_stats": scan_stats, "sent_alerts_summary": {}, "error": str(e)}
+        try:
+            safe_scan_stats = scan_stats if scan_stats is not None else {}
+        except NameError:
+            safe_scan_stats = {}
+        return {"scan_results": [], "active_plan": None, "scan_stats": safe_scan_stats, "sent_alerts_summary": {}, "error": str(e)}
 def main():
     parser = argparse.ArgumentParser(description='OzMoEg Money Maker Scanner')
     parser.add_argument('--mode', choices=['scan', 'paper', 'live'], default='scan',
