@@ -201,26 +201,51 @@ def _is_us_active_trading_window() -> bool:
     # Active: 21:00-23:59 or 00:00-19:59
     return minutes >= 1260 or minutes < 1200
 
-def _is_catalyst_watchlist_window() -> bool:
-    """Return True during the ET catalyst watchlist window (20:00-20:59 ET).
+def _get_phase_preview_window(_now_override=None) -> Optional[str]:
+    """Return the upcoming market phase if currently inside a 30-min preview window.
 
-    This is the hour before the US overnight session opens (21:00 ET).
-    Derived from ET so both US and Australian DST changes are handled
-    automatically. Only active Sunday-Thursday (Friday/Saturday are weekend).
+    Preview windows are news-only watchlist generation slots that run before each
+    US market phase so the Watchlist tab is always populated with catalyst tickers.
+    ET-derived so US and Australian DST changes are handled automatically.
+
+    Returns one of: 'OVERNIGHT', 'PRE-MARKET', 'OPEN', 'AFTER-HOURS', or None.
     """
     import pytz
     from datetime import datetime as _dt
     et = pytz.timezone('America/New_York')
-    et_now = _dt.now(et)
-    et_weekday = et_now.weekday()
-    # Friday 20:00+ and all day Saturday/Sunday before 21:00 are weekend.
-    if et_weekday == 4:  # Friday
-        return False
-    if et_weekday == 5:  # Saturday
-        return False
-    if et_weekday == 6 and et_now.hour < 21:  # Sunday before overnight open
-        return False
-    return et_now.hour == 20
+    et_now = _now_override if _now_override else _dt.now(et)
+    if et_now.tzinfo is None:
+        et_now = et.localize(et_now)
+    weekday = et_now.weekday()  # Mon=0 .. Sun=6
+    minutes = et_now.hour * 60 + et_now.minute
+
+    # Weekend boundaries match _market_status_now / _is_us_active_trading_window.
+    if weekday == 4 and minutes >= 1200:  # Friday 20:00+
+        return None
+    if weekday == 5:  # Saturday
+        return None
+    if weekday == 6 and minutes < 1260:  # Sunday before 21:00
+        return None
+
+    # 30-minute preview windows before each active phase.
+    if 1230 <= minutes < 1260:          # 20:30-20:59 -> overnight preview
+        return 'OVERNIGHT'
+    if weekday < 5 and 210 <= minutes < 240:  # 03:30-03:59 Mon-Fri -> pre-market preview
+        return 'PRE-MARKET'
+    if weekday < 5 and 540 <= minutes < 570:  # 09:00-09:29 Mon-Fri -> open preview
+        return 'OPEN'
+    if weekday < 5 and 930 <= minutes < 960:    # 15:30-15:59 Mon-Fri -> after-hours preview
+        return 'AFTER-HOURS'
+    return None
+
+
+def _is_catalyst_watchlist_window() -> bool:
+    """Return True during any 30-minute phase preview window.
+
+    Kept for backward compatibility; the actual windows are defined in
+    _get_phase_preview_window().
+    """
+    return _get_phase_preview_window() is not None
 
 def _scan_allowed_minute(market: str, market_status: str) -> bool:
     """
@@ -229,11 +254,12 @@ def _scan_allowed_minute(market: str, market_status: str) -> bool:
     silently no-ops when the current phase does not need a scan.
 
     Rules (derived from ET market hours so US/AU DST changes are automatic):
-    - US CLOSED/WEEKEND      : NO scans.
-    - US CLOSED but ET 03:00-03:59: catalyst watchlist scans every 1 minute.
+    - US CLOSED/WEEKEND      : NO scans, EXCEPT during a 30-minute phase preview
+                               window (e.g. 20:30-20:59 ET for overnight preview).
     - US PRE-MARKET          : every 1 minute.
     - US OPEN                : every 1 minute.
     - US AFTER-HOURS         : every 1 minute.
+    - US OVERNIGHT           : every 1 minute.
     - AU OPEN                : any cron invocation while ASX is open is allowed.
     - AU CLOSED/WEEKEND      : NO scans.
     """
@@ -256,8 +282,9 @@ def _scan_allowed_minute(market: str, market_status: str) -> bool:
         return True
 
     if market == 'us':
-        # Catalyst watchlist window: 1h before US overnight session opens (20:00-20:59 ET).
-        if _is_catalyst_watchlist_window():
+        # Phase preview windows override CLOSED/WEEKEND gating so watchlists can be
+        # generated 30 minutes before each market phase.
+        if _get_phase_preview_window() is not None:
             return True
         if status in ('CLOSED', 'WEEKEND'):
             return False
