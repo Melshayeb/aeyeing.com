@@ -125,8 +125,9 @@ def run_fast_feed(market: str = 'us') -> bool:
         t = r.get('ticker')
         if t:
             tickers.append(str(t).upper())
-    # Also include tickers in pre_market_results/watchlist if present
-    for key in ['pre_market_results', 'pre_market_watchlist']:
+    # Also include tickers in pre_market_results and every phase watchlist.
+    for key in ['pre_market_results', 'pre_market_watchlist', 'overnight_watchlist',
+                'open_watchlist', 'after_hours_watchlist']:
         for r in (snapshot.get(key) or []):
             t = r.get('ticker')
             if t:

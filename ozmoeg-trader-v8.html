@@ -1598,7 +1598,7 @@
 
 
     <script id="ozmoeg-embedded-data" type="application/json" data-us='{
-  &quot;last_updated&quot;: &quot;2026-12-07T04:07:13.528404Z&quot;,
+  &quot;last_updated&quot;: &quot;2026-12-07T04:09:12.629450Z&quot;,
   &quot;market_status&quot;: &quot;OVERNIGHT&quot;,
   &quot;status&quot;: &quot;OVERNIGHT&quot;,
   &quot;scan_results&quot;: [],
@@ -1799,15 +1799,19 @@
         &quot;last_price&quot;: 2.95,
         &quot;vwap&quot;: null,
         &quot;last_trade_time&quot;: &quot;2026-12-05T00:59:15.742000+00:00&quot;,
-        &quot;stale_age_seconds&quot;: 184077
+        &quot;stale_age_seconds&quot;: 184196
       },
       &quot;date&quot;: &quot;2026-12-07&quot;,
-      &quot;time&quot;: &quot;15:07:13&quot;,
+      &quot;time&quot;: &quot;15:09:12&quot;,
       &quot;skip_news_check&quot;: false,
       &quot;red_flag&quot;: false
     }
   ],
   &quot;pre_market_watchlist&quot;: [],
+  &quot;overnight_watchlist&quot;: [],
+  &quot;open_watchlist&quot;: [],
+  &quot;after_hours_watchlist&quot;: [],
+  &quot;phase_watchlists&quot;: {},
   &quot;bounce_results&quot;: [
     {
       &quot;ticker&quot;: &quot;BCTX&quot;,
@@ -3013,7 +3017,7 @@
     &quot;gainers_scanned&quot;: 50,
     &quot;losers_scanned&quot;: 50,
     &quot;market_status&quot;: &quot;OVERNIGHT&quot;,
-    &quot;market_time&quot;: &quot;03:07 PM AEDT&quot;,
+    &quot;market_time&quot;: &quot;03:09 PM AEDT&quot;,
     &quot;market&quot;: &quot;us&quot;,
     &quot;au_filters&quot;: {},
     &quot;us_filters&quot;: {}
@@ -3128,8 +3132,8 @@
 <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
 <div class="scanner-toggle" id="scanner-toggle">
 <button class="active" data-view="live" title="Current market scan">📊 Live</button>
-<button data-view="premarket" title="Saved pre-market / after-hours / overnight watchlist">🌅 Pre/After/Overnight</button>
-<button data-view="watchlist" title="ET 03:00 catalyst watchlist">⏰ Watchlist</button>
+<button data-view="premarket" title="Saved pre-market / after-hours / overnight candidates">🌅 Pre/After/Overnight</button>
+<button data-view="watchlist" title="30-min news-only preview watchlist for the current/upcoming phase">⏰ Watchlist</button>
 </div>
 <button class="bubble-view-btn" id="bubble-view-btn" title="Open interactive bubble chart" type="button">🫧 Bubble View</button>
 <span id="scanner-timestamp"></span>
@@ -3298,6 +3302,10 @@
             window._lastLiveResults = [];
             window._lastPreMarketResults = [];
             window._lastPreMarketWatchlist = [];
+            window._lastOvernightWatchlist = [];
+            window._lastOpenWatchlist = [];
+            window._lastAfterHoursWatchlist = [];
+            window._lastPhaseWatchlists = {};
             window._latestData = null;
             window._lastScanTimestamp = null;
             window._lastLoadedSnapshot = null;
@@ -5395,11 +5403,21 @@
             }
         }
 
+        function getCurrentPhaseWatchlist() {
+            // Return the 30-min news-only preview watchlist that matches the current US market phase.
+            const status = (typeof currentMarketStatus !== 'undefined') ? currentMarketStatus : '';
+            if (status === 'OVERNIGHT' || status === 'CLOSED') return window._lastOvernightWatchlist || [];
+            if (status === 'PRE-MARKET') return window._lastPreMarketWatchlist || [];
+            if (status === 'OPEN') return window._lastOpenWatchlist || [];
+            if (status === 'AFTER-HOURS') return window._lastAfterHoursWatchlist || [];
+            return window._lastPreMarketWatchlist || [];
+        }
+
         function renderScannerView() {
             const view = getActiveScannerView();
             const isPre = view === 'premarket';
             const isWatchlist = view === 'watchlist';
-            const rows = isWatchlist ? (window._lastPreMarketWatchlist || []) :
+            const rows = isWatchlist ? getCurrentPhaseWatchlist() :
                          isPre ? (window._lastPreMarketResults || []) :
                          (window._lastLiveResults || []);
             // AUS/ASX market: show ALERT / ALERT/HALT rows only; US market keeps all rows.
@@ -5446,13 +5464,13 @@
                     populateAlertSelector(displayedResults);
                     renderSelectedAlert().catch(err => console.error('renderSelectedAlert failed:', err));
                 } else {
-                    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding: 2rem; color: var(--text-secondary);">No catalyst watchlist saved yet. Runs ET 03:00–03:59 on US weekdays.</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding: 2rem; color: var(--text-secondary);">No news-only preview watchlist for this phase yet. It is generated 30 minutes before each market phase.</td></tr>';
                     populateAlertSelector([]);
                     renderSelectedAlert().catch(err => console.error('renderSelectedAlert failed:', err));
                 }
                 if (tsEl) {
                     const ts = window._lastScanTimestamp ? window._lastScanTimestamp.toLocaleString('en-AU', { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' }) : '';
-                    tsEl.textContent = window._lastPreMarketWatchlist?.length ? `${window._lastPreMarketWatchlist.length} catalyst rows from ${ts}` : 'No catalyst watchlist';
+                    tsEl.textContent = rows?.length ? `${rows.length} ${(currentMarketStatus || 'phase').toLowerCase()} watchlist rows from ${ts}` : 'No phase watchlist';
                 }
             } else if (isPre) {
                 const sorted = [...rows].sort((a, b) => {
@@ -6577,6 +6595,10 @@
                         window._lastLiveResults = data?.scan_results || [];
                         window._lastPreMarketResults = data?.pre_market_results || [];
                         window._lastPreMarketWatchlist = data?.pre_market_watchlist || [];
+                        window._lastOvernightWatchlist = data?.overnight_watchlist || [];
+                        window._lastOpenWatchlist = data?.open_watchlist || [];
+                        window._lastAfterHoursWatchlist = data?.after_hours_watchlist || [];
+                        window._lastPhaseWatchlists = data?.phase_watchlists || {};
                         window._lastBubbleViewResults = data?.scan_results || [];
                         window._lastLiveQuotes = data?.live_quotes || {};
                     }
@@ -6773,6 +6795,10 @@
                 window._lastLiveResults = results;
                 window._lastPreMarketResults = preMarketResults;
                 window._lastPreMarketWatchlist = preMarketWatchlist;
+                window._lastOvernightWatchlist = data.overnight_watchlist || [];
+                window._lastOpenWatchlist = data.open_watchlist || [];
+                window._lastAfterHoursWatchlist = data.after_hours_watchlist || [];
+                window._lastPhaseWatchlists = data.phase_watchlists || {};
                 window._lastAllGainers = data.all_gainers || [];
                 window._lastAllLosers = data.all_losers || [];
                 window._lastBounceResults = data.bounce_results || [];

@@ -74,6 +74,19 @@ class WebsiteUpdater:
             if explicit_watchlist is not None:
                 pre_market_watchlist = explicit_watchlist
 
+            # Phase preview watchlists: merge incoming phase watchlists with previously saved ones.
+            phase_watchlists = {}
+            if self.scan_results_file.exists():
+                try:
+                    old_data = json.loads(self.scan_results_file.read_text(encoding='utf-8'))
+                    phase_watchlists = old_data.get('phase_watchlists', {}) or {}
+                except Exception:
+                    phase_watchlists = {}
+            incoming_phase_watchlists = scan_stats.get('phase_watchlists', {}) or {}
+            for ph, rows in incoming_phase_watchlists.items():
+                if rows is not None:
+                    phase_watchlists[ph] = rows
+
             # Preserve the previous scan's live quotes so the tracker can compute
             # real scan-to-scan P&L without relying on browser localStorage.
             previous_live_quotes = {}
@@ -133,6 +146,10 @@ class WebsiteUpdater:
                 "scan_results": scan_results,
                 "pre_market_results": pre_market_results,
                 "pre_market_watchlist": pre_market_watchlist,
+                "overnight_watchlist": phase_watchlists.get('OVERNIGHT', []),
+                "open_watchlist": phase_watchlists.get('OPEN', []),
+                "after_hours_watchlist": phase_watchlists.get('AFTER-HOURS', []),
+                "phase_watchlists": phase_watchlists,
                 "bounce_results": scan_stats.get('bounce_results', []),
                 "losers_scanned": scan_stats.get('losers_scanned', 0),
                 "active_plan": active_plan,

@@ -462,57 +462,58 @@ def _format_market_time() -> str:
     sydney = pytz.timezone('Australia/Sydney')
     return datetime.now(sydney).strftime('%I:%M %p %Z')
 
-def _run_catalyst_watchlist(config: Dict[str, Any], args, client: WebullClient) -> Dict[str, Any]:
+def _build_phase_watchlist(config: Dict[str, Any], client: WebullClient, phase: str,
+                           web_path: Path = None) -> List[Dict[str, Any]]:
     """
-    Catalyst-only watchlist run for the ET hour before US pre-market opens
-    (03:00-03:59 ET, ET-derived so DST changes are automatic).
-    No live price/volume data is reliable yet, so we nominate tickers purely from
-    news/catalyst quality, with no trade-plan or Telegram alert output.
+    Build a news-only watchlist for an upcoming market phase.
+
+    - phase: 'OVERNIGHT', 'PRE-MARKET', 'OPEN', or 'AFTER-HOURS'.
+    - News-only scoring (no bars, no tape momentum, no trade plans).
+    - Seeds from the previous JSON's saved watchlists / pre_market_results / scan_results
+      plus the Webull ranking endpoint most relevant to the target phase.
     """
-    market = 'us'
-    market_status = 'CLOSED'
+    phase = str(phase).upper()
     scan_cfg = config.get('scanner', {})
     news_cfg = config.get('news', {})
-    web_path = Path.home() / 'Desktop/aeyeing.com/ozmoeg-latest.json'
+    if web_path is None:
+        web_path = Path.home() / 'Desktop/aeyeing.com/ozmoeg-latest.json'
 
-    logger.info("=== Running OzMoEg Catalyst Watchlist (US market still closed) ===")
+    logger.info("=== Building %s preview watchlist ===", phase)
 
-    # Seed universe: yesterday's saved watchlist + alerts + any pre-market gainers Webull gives us.
     universe_symbols = set()
-    previous_watchlist = []
     try:
         if web_path.exists():
             old_data = json.loads(web_path.read_text(encoding='utf-8'))
-            for r in (old_data.get('pre_market_watchlist', []) or []):
-                t = r.get('ticker')
-                if t:
-                    universe_symbols.add(str(t).upper())
-                    previous_watchlist.append(r)
-            for r in (old_data.get('pre_market_results', []) or []):
-                t = r.get('ticker')
-                if t:
-                    universe_symbols.add(str(t).upper())
-            for r in (old_data.get('scan_results', []) or []):
-                t = r.get('ticker')
-                if t:
-                    universe_symbols.add(str(t).upper())
+            # Seed from every saved watchlist and recent result set.
+            for key in ['pre_market_watchlist', 'overnight_watchlist', 'open_watchlist',
+                        'after_hours_watchlist', 'pre_market_results', 'scan_results']:
+                for r in (old_data.get(key, []) or []):
+                    t = r.get('ticker')
+                    if t:
+                        universe_symbols.add(str(t).upper())
     except Exception as e:
         logger.warning("Could not load previous watchlist universe: %s", e)
 
-    # Try to add current Webull pre-market gainers if any exist at 3 AM ET.
+    # Pick a Webull ranking endpoint relevant to the upcoming phase.
+    rank_map = {
+        'OVERNIGHT': '1d',
+        'PRE-MARKET': 'preMarket',
+        'OPEN': 'preMarket',      # 09:00 ET is still pre-market; use pre-market gainers.
+        'AFTER-HOURS': 'openMarket',  # 15:30 ET is still regular session.
+    }
+    rank_type = rank_map.get(phase, '1d')
     try:
-        pre_resp = client.active_gainer_loser(direction='gainer', rank_type='preMarket') or {}
-        for item in pre_resp.get('gainer_list', []) or []:
+        resp = client.active_gainer_loser(direction='gainer', rank_type=rank_type) or {}
+        for item in resp.get('gainer_list', []) or []:
             t = item.get('ticker', item) if isinstance(item, dict) else item
             sym = t.get('symbol', '') if isinstance(t, dict) else (t if isinstance(t, str) else '')
             if sym:
                 universe_symbols.add(str(sym).upper())
     except Exception as e:
-        logger.warning("Could not fetch pre-market gainers for watchlist seed: %s", e)
+        logger.warning("Could not fetch %s gainers for %s watchlist: %s", rank_type, phase, e)
 
-    logger.info("Catalyst watchlist universe size: %d", len(universe_symbols))
+    logger.info("%s watchlist universe size: %d", phase, len(universe_symbols))
 
-    # Load news and score each candidate.
     news_monitor = NewsMonitor(client, news_cfg)
     watchlist = []
     min_score = int(scan_cfg.get('catalyst_watchlist_min_news_score', 3))
@@ -521,7 +522,7 @@ def _run_catalyst_watchlist(config: Dict[str, Any], args, client: WebullClient) 
     price_min = float(scan_cfg.get('extended_hours_price_min', 0.20))
     price_max = float(scan_cfg.get('extended_hours_price_max', 50.0))
 
-    def _build_watchlist_item(sym: str):
+    def _build_item(sym: str):
         try:
             analysis = news_monitor.analyze(sym)
             max_score = 0
@@ -530,14 +531,11 @@ def _run_catalyst_watchlist(config: Dict[str, Any], args, client: WebullClient) 
                 s = h.get('score', 0)
                 if isinstance(s, (int, float)):
                     max_score = max(max_score, int(s))
-
-            # Reject if red-flagged or below catalyst score threshold.
             if red_flags:
                 return None
             if max_score < min_score:
                 return None
 
-            # Fetch a minimal quote for price/market-cap sanity only.
             quote = {}
             try:
                 quotes = client.get_quotes([sym], max_workers=2, ticker_ids={})
@@ -560,7 +558,6 @@ def _run_catalyst_watchlist(config: Dict[str, Any], args, client: WebullClient) 
             if market_cap and not (min_mkt <= market_cap <= max_mkt):
                 return None
 
-            # Compose a concise catalyst headline.
             catalyst_headline = analysis.get('catalyst', '')
             if not catalyst_headline and analysis.get('headlines'):
                 catalyst_headline = analysis['headlines'][0].get('title', '')
@@ -570,39 +567,52 @@ def _run_catalyst_watchlist(config: Dict[str, Any], args, client: WebullClient) 
                 'name': name,
                 'status': 'WATCHLIST',
                 'source': 'watchlist',
+                'phase': phase,
                 'price': price,
                 'change_pct': 0.0,
                 'volume': 0,
                 'market_cap': market_cap,
-                'scan_reason': f'Catalyst score {max_score}/{min_score}',
+                'scan_reason': f'{phase} catalyst score {max_score}/{min_score}',
                 'scan_passed': True,
-                'result': f'Catalyst watchlist · score {max_score}',
+                'result': f'{phase} catalyst watchlist · score {max_score}',
                 'news': analysis,
                 'date': datetime.now().strftime('%Y-%m-%d'),
                 'time': datetime.now().strftime('%H:%M:%S'),
                 'catalyst_headline': catalyst_headline,
             }
         except Exception as e:
-            logger.warning("Failed to build watchlist item for %s: %s", sym, e)
+            logger.warning("Failed to build %s watchlist item for %s: %s", phase, sym, e)
             return None
 
     with ThreadPoolExecutor(max_workers=8) as ex:
-        futures = [ex.submit(_build_watchlist_item, sym) for sym in universe_symbols]
+        futures = [ex.submit(_build_item, sym) for sym in universe_symbols]
         for future in as_completed(futures):
             item = future.result(timeout=30)
             if item:
                 watchlist.append(item)
 
-    # Sort by highest news score first.
     watchlist.sort(key=lambda x: max((h.get('score', 0) for h in x.get('news', {}).get('headlines', [])), default=0), reverse=True)
-    watchlist = watchlist[:30]  # cap to avoid bloat
+    watchlist = watchlist[:30]
+    logger.info("%s watchlist completed: %d candidates", phase, len(watchlist))
+    return watchlist
+
+
+def _run_catalyst_watchlist(config: Dict[str, Any], args, client: WebullClient) -> Dict[str, Any]:
+    """
+    Backward-compatible catalyst watchlist run.
+    Now generates the upcoming phase's preview watchlist using _build_phase_watchlist.
+    """
+    market = 'us'
+    preview_phase = _get_phase_preview_window() or 'PRE-MARKET'
+    web_path = Path.home() / 'Desktop/aeyeing.com/ozmoeg-latest.json'
+    watchlist = _build_phase_watchlist(config, client, preview_phase, web_path)
 
     scan_stats = {
         'market': market,
-        'market_status': market_status,
+        'market_status': 'CLOSED',
         'market_time': _format_market_time(),
-        'total_scanned': len(universe_symbols),
-        'gainers_scanned': len(universe_symbols),
+        'total_scanned': len(watchlist),
+        'gainers_scanned': len(watchlist),
         'losers_scanned': 0,
         'filter_pass_count': len(watchlist),
         'bounce_pass_count': 0,
@@ -610,10 +620,10 @@ def _run_catalyst_watchlist(config: Dict[str, Any], args, client: WebullClient) 
         'all_gainers': [],
         'all_losers': [],
         'pre_market_watchlist': watchlist,
+        'phase_watchlists': {preview_phase: watchlist},
         'scan_time': time.time(),
     }
 
-    # Update website. Telegram is suppressed because tg_allowed returns False for CLOSED.
     website_updater = WebsiteUpdater(config.get('website_updater', {}), client)
     website_updater.update(watchlist, None, scan_stats)
     logger.info("Catalyst watchlist completed: %d candidates", len(watchlist))
@@ -661,9 +671,41 @@ def run_scan(config: Dict[str, Any], args) -> Dict[str, Any]:
             # Special logic for extended-hours: lower news gate, relaxed TA
             pass
 
-        # --- Catalyst watchlist mode (ET 03:00-03:59, before US pre-market opens) ---
-        if market == 'us' and _is_catalyst_watchlist_window() and market_status == 'CLOSED':
-            return _run_catalyst_watchlist(config, args, client)
+        # Phase preview watchlists: generate a news-only watchlist for the upcoming
+        # market phase whenever we are inside a 30-minute preview window. These are
+        # always generated, even when the market is currently active, so the Watchlist
+        # tab is pre-populated before each phase transition.
+        preview_phase = None
+        phase_watchlists: Dict[str, List[Dict[str, Any]]] = {}
+        if str(market).lower() == 'us':
+            preview_phase = _get_phase_preview_window()
+            if preview_phase:
+                web_path = Path.home() / 'Desktop/aeyeing.com/ozmoeg-latest.json'
+                phase_watchlists[preview_phase] = _build_phase_watchlist(config, client, preview_phase, web_path)
+
+        # During CLOSED + a preview window (e.g. 20:30-20:59 ET for overnight preview)
+        # there is no active market to scan, so run a watchlist-only update and exit.
+        if market == 'us' and market_status == 'CLOSED' and preview_phase:
+            scan_stats = {
+                'market': market,
+                'market_status': market_status,
+                'market_time': _format_market_time(),
+                'total_scanned': 0,
+                'gainers_scanned': 0,
+                'losers_scanned': 0,
+                'filter_pass_count': len(phase_watchlists.get(preview_phase, [])),
+                'bounce_pass_count': 0,
+                'bounce_results': [],
+                'all_gainers': [],
+                'all_losers': [],
+                'pre_market_watchlist': phase_watchlists.get(preview_phase, []),
+                'phase_watchlists': phase_watchlists,
+                'scan_time': time.time(),
+            }
+            website_updater = WebsiteUpdater(config.get('website_updater', {}), client)
+            website_updater.update([], None, scan_stats)
+            logger.info("Phase preview watchlist update completed: %s", preview_phase)
+            return {"scan_results": [], "active_plan": None, "scan_stats": scan_stats, "sent_alerts_summary": []}
 
         # Determine the appropriate Webull ranking endpoint for the current market phase.
         market_status_lower = market_status.lower()
@@ -846,6 +888,7 @@ def run_scan(config: Dict[str, Any], args) -> Dict[str, Any]:
             'bounce_results': bounce_results_enriched,
             'all_gainers': all_gainers_output,
             'all_losers': all_losers_output,
+            'phase_watchlists': phase_watchlists,
             'scan_time': time.time()
         }
 
