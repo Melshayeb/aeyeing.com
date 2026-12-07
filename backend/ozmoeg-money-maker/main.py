@@ -1019,6 +1019,9 @@ def run_scan(config: Dict[str, Any], args) -> Dict[str, Any]:
         # Batch-enrich all gainers in one parallel quote call, then filter.
         enriched_gainers = scanner.enrich_gainers_with_quotes(all_gainers)
         for enriched in enriched_gainers:
+            # Tag the phase so _change_pct does not infer extended-hours from a
+            # stale close and inflate the displayed percentage 100x.
+            enriched['market_status'] = market_status
             passed, reason = scanner._passes_filter_with_reason(enriched, mode='momentum')
             enriched['_scan_passed'] = passed
             enriched['_scan_reason'] = reason
@@ -1030,6 +1033,7 @@ def run_scan(config: Dict[str, Any], args) -> Dict[str, Any]:
 
         # Bounce scanner pass (Option C — beaten-down losers; research-only, never alerted)
         for gainer in enriched_losers:
+            gainer['market_status'] = market_status
             passed, reason = scanner._passes_filter_with_reason(gainer, mode='bounce')
             gainer['_scan_passed'] = passed
             gainer['_scan_reason'] = reason
