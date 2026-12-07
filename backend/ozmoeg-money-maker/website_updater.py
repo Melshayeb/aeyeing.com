@@ -53,7 +53,8 @@ class WebsiteUpdater:
             pre_market_results = []
             pre_market_watchlist = []
             if market_status in ('PRE-MARKET', 'AFTER-HOURS', 'OVERNIGHT'):
-                pre_market_results = scan_results
+                # Copy so scan_results and pre_market_results are independent JSON arrays.
+                pre_market_results = list(scan_results)
             elif self.scan_results_file.exists():
                 try:
                     old_data = json.loads(self.scan_results_file.read_text(encoding='utf-8'))
