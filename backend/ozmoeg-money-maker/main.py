@@ -632,6 +632,27 @@ def _run_catalyst_watchlist(config: Dict[str, Any], args, client: WebullClient) 
     logger.info("Catalyst watchlist completed: %d candidates", len(watchlist))
     return {"scan_results": watchlist, "active_plan": None, "scan_stats": scan_stats, "sent_alerts_summary": []}
 
+def _load_last_snapshot_tickers(client, repo_path: Path, limit: int = 80) -> Dict[str, list]:
+    """Load tickers from the most recent successful snapshot so a flaky Webull ranking endpoint
+    does not drop the whole watchlist.  Returns an empty dict if no snapshot exists."""
+    try:
+        snapshots = sorted(repo_path.glob('ozmoeg-latest_2*.json'))
+        if not snapshots:
+            return {"gainer_list": [], "loser_list": []}
+        latest = snapshots[-1]
+        data = json.loads(latest.read_text(encoding='utf-8'))
+        gainers = data.get('all_gainers', []) or data.get('scan_results', []) or data.get('pre_market_results', [])
+        # Convert result rows back to the Webull rank dict shape.
+        out = {}
+        if gainers:
+            out['gainer_list'] = [{'ticker': (g.get('ticker') or g.get('symbol')), 'name': g.get('name', ''), 'close': str(g.get('price', g.get('close', '')))} for g in gainers[:limit]]
+        logger.info("Last-snapshot fallback returned %d gainers from %s", len(out.get('gainer_list', [])), latest.name)
+        return out
+    except Exception as e:
+        logger.warning("Failed to load last snapshot tickers: %s", e)
+        return {"gainer_list": [], "loser_list": []}
+
+
 def run_scan(config: Dict[str, Any], args) -> Dict[str, Any]:
     """Run single scanner cycle."""
     scan_type = config.get('scanner', {}).get('type', 'regular')  # 'regular' or 'bouncers'
@@ -728,15 +749,25 @@ def run_scan(config: Dict[str, Any], args) -> Dict[str, Any]:
 
         logger.info(f"Starting US scan at {_format_market_time()} (status={market_status}, rank={rank_type})")
 
-        # Main scanner run
-        gainer_loser = client.active_gainer_loser(direction='gainer', rank_type=rank_type) or {"gainer_list": [], "loser_list": []}
+        # Main scanner run with retry and daily fallback.
+        def _fetch_rank(direction, rt, attempts=2):
+            for attempt in range(attempts):
+                try:
+                    resp = client.active_gainer_loser(direction=direction, rank_type=rt) or {"gainer_list": [], "loser_list": []}
+                    if resp.get('gainer_list') or resp.get('loser_list'):
+                        return resp
+                except Exception as e:
+                    logger.warning("%s fetch attempt %d failed (rank_type=%s): %s", direction, attempt+1, rt, e)
+            return {"gainer_list": [], "loser_list": []}
 
-        # Robust fallback: if the chosen ranking endpoint returned empty/no list,
-        # try the daily ranking as a last resort so we never report 0 simply because
-        # the endpoint name changed.  Never merge fallback results; replace them.
-        if not gainer_loser.get('gainer_list') and not gainer_loser.get('loser_list') and rank_type != '1d':
+        gainer_loser = _fetch_rank('gainer', rank_type)
+        if not gainer_loser.get('gainer_list') and not gainer_loser.get('loser_list'):
             logger.info("Empty response from rank_type=%s — trying 1d fallback", rank_type)
-            gainer_loser = client.active_gainer_loser(direction='gainer', rank_type='1d') or {"gainer_list": [], "loser_list": []}
+            gainer_loser = _fetch_rank('gainer', '1d')
+        if not gainer_loser.get('gainer_list') and not gainer_loser.get('loser_list'):
+            logger.warning("Webull ranking endpoints returned no data — falling back to last successful snapshot tickers")
+            repo_path = Path(config.get('website_updater', {}).get('repo_path', 'C:/Users/elsha/Desktop/aeyeing.com'))
+            gainer_loser = _load_last_snapshot_tickers(client, repo_path, limit=limit)
 
         all_gainers = gainer_loser.get('gainer_list', [])
         all_losers = gainer_loser.get('loser_list', [])
