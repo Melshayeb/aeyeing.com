@@ -23,6 +23,7 @@ from typing import Dict, Any, List, Optional
 
 from kill_switch import load_config, is_enabled, component_enabled
 from webull_client import WebullClient
+from alpaca_client import AlpacaClient
 from scanner import SmallCapScanner, _country_from_quote
 from analyzer import TechnicalAnalyzer
 from trade_planner import TradePlanner
@@ -653,6 +654,65 @@ def _load_last_snapshot_tickers(client, repo_path: Path, limit: int = 80) -> Dic
         return {"gainer_list": [], "loser_list": []}
 
 
+def _build_overnight_universe(config: Dict[str, Any], repo_path: Path,
+                         phase_watchlists: Dict[str, List[Dict[str, Any]]],
+                         default_limit: int = 500) -> List[str]:
+    """Build a ticker universe for Alpaca overnight scanning.
+
+    Sources (in priority order):
+      1. Explicit default_universe_file in config
+      2. Tickers from the most recent successful scan snapshot
+      3. Current phase watchlists
+    """
+    universe = set()
+    # 1. optional static file
+    universe_file = config.get('alpaca', {}).get('default_universe_file')
+    if universe_file:
+        try:
+            p = Path(universe_file)
+            if p.exists():
+                for line in p.read_text(encoding='utf-8').splitlines():
+                    t = line.strip().split('#')[0].strip().upper()
+                    if t:
+                        universe.add(t)
+                logger.info("Loaded %d tickers from default_universe_file", len(universe))
+        except Exception as e:
+            logger.warning("Failed to read default_universe_file: %s", e)
+    # 2. latest snapshot
+    try:
+        snapshots = sorted(repo_path.glob('ozmoeg-latest_2*.json'))
+        if snapshots:
+            latest = snapshots[-1]
+            data = json.loads(latest.read_text(encoding='utf-8'))
+            for key in ('all_gainers', 'all_losers', 'scan_results', 'pre_market_results'):
+                for row in data.get(key, []) or []:
+                    t = (row.get('ticker') or row.get('symbol'))
+                    if t:
+                        universe.add(str(t).upper())
+            for key in ('overnight_watchlist', 'open_watchlist', 'after_hours_watchlist'):
+                for row in data.get(key, []) or []:
+                    t = (row.get('ticker') or row.get('symbol'))
+                    if t:
+                        universe.add(str(t).upper())
+            for rows in (data.get('phase_watchlists') or {}).values():
+                for row in rows or []:
+                    t = (row.get('ticker') or row.get('symbol'))
+                    if t:
+                        universe.add(str(t).upper())
+            logger.info("Loaded %d tickers from last snapshot %s", len(universe), latest.name)
+    except Exception as e:
+        logger.warning("Failed to load snapshot universe: %s", e)
+    # 3. current phase watchlists
+    for rows in phase_watchlists.values():
+        for row in rows or []:
+            t = (row.get('ticker') or row.get('symbol'))
+            if t:
+                universe.add(str(t).upper())
+    result = sorted(universe)[:default_limit]
+    logger.info("Overnight scanning universe: %d tickers", len(result))
+    return result
+
+
 def run_scan(config: Dict[str, Any], args) -> Dict[str, Any]:
     """Run single scanner cycle."""
     scan_type = config.get('scanner', {}).get('type', 'regular')  # 'regular' or 'bouncers'
@@ -688,6 +748,7 @@ def run_scan(config: Dict[str, Any], args) -> Dict[str, Any]:
     try:
         # Get the client and run raw gainers / losers
         client = WebullClient(config.get('webull', {}))
+        alpaca_client = AlpacaClient(config.get('alpaca', {}))
 
         # Determine scanning logic: pre-market and regular scan
         market_status_lower = market_status.lower()

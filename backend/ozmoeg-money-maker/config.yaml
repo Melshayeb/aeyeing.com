@@ -5,6 +5,16 @@ webull:
   - REDACTED
   region_code: 6
   use_official_api: false
+alpaca:
+  api_key: null  # loaded from Hermes .env ALPACA_API_KEY
+  api_secret: null  # loaded from Hermes .env ALPACA_API_SECRET
+  feed: overnight
+  timeout: 8.0
+  snapshot_batch_size: 80
+  rate_limit_sleep: 0.5
+  # Default ticker universe for overnight scanning when Webull has no data.
+  # Override with a file path containing one ticker per line.
+  default_universe_file: null
 scanner:
   market: us
   region_code: 6
