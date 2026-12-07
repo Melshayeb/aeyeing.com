@@ -499,11 +499,14 @@ def _build_phase_watchlist(config: Dict[str, Any], client: WebullClient, phase: 
         'OVERNIGHT': '1d',
         'PRE-MARKET': 'preMarket',
         'OPEN': 'preMarket',      # 09:00 ET is still pre-market; use pre-market gainers.
-        'AFTER-HOURS': 'openMarket',  # 15:30 ET is still regular session.
+        'AFTER-HOURS': '1d',      # 15:30 ET: use daily gainers likely to continue after hours.
     }
     rank_type = rank_map.get(phase, '1d')
     try:
         resp = client.active_gainer_loser(direction='gainer', rank_type=rank_type) or {}
+        # Fallback to daily gainers if the phase-specific endpoint is empty.
+        if not resp.get('gainer_list') and rank_type != '1d':
+            resp = client.active_gainer_loser(direction='gainer', rank_type='1d') or {}
         for item in resp.get('gainer_list', []) or []:
             t = item.get('ticker', item) if isinstance(item, dict) else item
             sym = t.get('symbol', '') if isinstance(t, dict) else (t if isinstance(t, str) else '')

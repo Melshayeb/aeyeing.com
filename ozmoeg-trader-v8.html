@@ -1598,7 +1598,7 @@
 
 
     <script id="ozmoeg-embedded-data" type="application/json" data-us='{
-  &quot;last_updated&quot;: &quot;2026-12-07T04:09:12.629450Z&quot;,
+  &quot;last_updated&quot;: &quot;2026-12-07T04:10:47.252512Z&quot;,
   &quot;market_status&quot;: &quot;OVERNIGHT&quot;,
   &quot;status&quot;: &quot;OVERNIGHT&quot;,
   &quot;scan_results&quot;: [],
@@ -1799,10 +1799,10 @@
         &quot;last_price&quot;: 2.95,
         &quot;vwap&quot;: null,
         &quot;last_trade_time&quot;: &quot;2026-12-05T00:59:15.742000+00:00&quot;,
-        &quot;stale_age_seconds&quot;: 184196
+        &quot;stale_age_seconds&quot;: 184291
       },
       &quot;date&quot;: &quot;2026-12-07&quot;,
-      &quot;time&quot;: &quot;15:09:12&quot;,
+      &quot;time&quot;: &quot;15:10:47&quot;,
       &quot;skip_news_check&quot;: false,
       &quot;red_flag&quot;: false
     }
@@ -3017,7 +3017,7 @@
     &quot;gainers_scanned&quot;: 50,
     &quot;losers_scanned&quot;: 50,
     &quot;market_status&quot;: &quot;OVERNIGHT&quot;,
-    &quot;market_time&quot;: &quot;03:09 PM AEDT&quot;,
+    &quot;market_time&quot;: &quot;03:10 PM AEDT&quot;,
     &quot;market&quot;: &quot;us&quot;,
     &quot;au_filters&quot;: {},
     &quot;us_filters&quot;: {}
@@ -6587,6 +6587,9 @@
                                     data.scan_results = data.scan_results.map(applyFast);
                                     data.pre_market_results = (data.pre_market_results || []).map(applyFast);
                                     data.pre_market_watchlist = (data.pre_market_watchlist || []).map(applyFast);
+                                    data.overnight_watchlist = (data.overnight_watchlist || []).map(applyFast);
+                                    data.open_watchlist = (data.open_watchlist || []).map(applyFast);
+                                    data.after_hours_watchlist = (data.after_hours_watchlist || []).map(applyFast);
                                     window._lastFastFeedTimestamp = fastData.last_updated || new Date().toISOString();
                                 }
                             }
@@ -6742,8 +6745,8 @@
                             if (updated.plan && updated.plan.valid) updated.plan.entry = u.price;
                             return updated;
                         });
-                        // Also update pre_market_results / watchlist if present
-                        ['pre_market_results', 'pre_market_watchlist'].forEach(key => {
+                        // Also update pre_market_results and every phase watchlist if present
+                        ['pre_market_results', 'pre_market_watchlist', 'overnight_watchlist', 'open_watchlist', 'after_hours_watchlist'].forEach(key => {
                             if (Array.isArray(data[key])) {
                                 data[key] = data[key].map(r => {
                                     const u = updates[r.ticker?.toUpperCase()];
