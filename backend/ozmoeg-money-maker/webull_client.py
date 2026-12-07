@@ -178,18 +178,20 @@ class WebullClient:
         return {}
 
     def get_quotes(self, tickers: list, max_workers: int = 10, ticker_ids: Dict[str, int] = None,
-                   total_budget: float = 20.0) -> Dict[str, Dict]:
+                   total_budget: float = 12.0) -> Dict[str, Dict]:
         """Fetch detailed quotes for multiple tickers in parallel with a hard time budget.
 
         During extended hours Webull quote endpoints can hang for 15s per ticker.
         With 100 tickers and 10 workers that is 150s, blowing the 1-minute scan cadence.
-        Cap the whole batch to `total_budget` seconds and cancel pending futures.
+        Cap the whole batch to `total_budget` seconds, cancel pending futures, and do not
+        wait for already-running threads to finish (they will time out in the background).
         """
         if not tickers:
             return {}
         ticker_ids = ticker_ids or {}
         quotes = {}
-        with ThreadPoolExecutor(max_workers=max_workers) as ex:
+        ex = ThreadPoolExecutor(max_workers=max_workers)
+        try:
             future_to_ticker = {ex.submit(self.get_quote, t, ticker_ids.get(str(t).upper())): t for t in tickers}
             done, pending = wait(future_to_ticker.keys(), timeout=total_budget)
             for future in done:
@@ -202,6 +204,8 @@ class WebullClient:
                     logger.debug("Quote failed for %s: %s", t, e)
             for future in pending:
                 future.cancel()
+        finally:
+            ex.shutdown(wait=False)
         if pending:
             logger.warning("Quote batch budget exhausted: %d/%d tickers quoted", len(quotes), len(tickers))
         return quotes
