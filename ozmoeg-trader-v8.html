@@ -4271,6 +4271,7 @@
                     'OPEN': "🟢 Market Open — Live monitoring",
                     'PRE-MARKET': "🟡 Pre-Market — Scanning for setups",
                     'AFTER-HOURS': "🟡 After Hours — Scanning for setups",
+                    'OVERNIGHT': "🔵 Overnight Session — Scanning for setups",
                     'CLOSED': phase ? phase.statusText : "🔴 Closed — Pre-market in",
                     'WEEKEND': "🔴 Weekend — Markets Closed"
                 };
@@ -4321,6 +4322,7 @@
                 'OPEN': '#22c55e',
                 'PRE-MARKET': '#f59e0b',
                 'AFTER-HOURS': '#f59e0b',
+                'OVERNIGHT': '#3d5afe',
                 'CLOSED': '#ef4444',
                 'WEEKEND': '#ef4444',
                 'UNKNOWN': '#9ca3af'
@@ -4330,6 +4332,7 @@
                 'OPEN': 'Live Scanner — Market Open',
                 'PRE-MARKET': 'Scanner Active — Pre-Market',
                 'AFTER-HOURS': 'Scanner Active — After Hours',
+                'OVERNIGHT': 'Scanner Active — Overnight Session',
                 'CLOSED': phase ? phase.statusText : 'Scanner Idle — Market Closed',
                 'WEEKEND': 'Scanner Idle — Weekend',
                 'UNKNOWN': 'Scanner Status Unknown'
@@ -4360,7 +4363,7 @@
                                   (window._lastPreMarketResults && window._lastPreMarketResults.length > 0) ||
                                   (window._lastPreMarketWatchlist && window._lastPreMarketWatchlist.length > 0) ||
                                   gainersCount > 0 || losersCount > 0;
-            if (hasAttemptedLiveFetch && ['OPEN','PRE-MARKET','AFTER-HOURS'].includes(status) && !hasAnyResults) {
+            if (hasAttemptedLiveFetch && ['OPEN','PRE-MARKET','AFTER-HOURS','OVERNIGHT'].includes(status) && !hasAnyResults) {
                 warningEl.textContent = '⚠️ Data source returned 0 gainers/losers. The website will stay on the last known data until the API connection is restored.';
                 warningEl.style.display = 'block';
             } else {

@@ -123,6 +123,8 @@ class WebsiteUpdater:
 
             data = {
                 "last_updated": timestamp,
+                "market_status": market_status or 'UNKNOWN',
+                "status": market_status or 'UNKNOWN',
                 "scan_results": scan_results,
                 "pre_market_results": pre_market_results,
                 "pre_market_watchlist": pre_market_watchlist,
