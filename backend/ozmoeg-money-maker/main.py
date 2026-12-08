@@ -1010,10 +1010,12 @@ def run_scan(config: Dict[str, Any], args) -> Dict[str, Any]:
         scanner_cfg = config.get('scanner', {})
         scanner_cfg['market_status'] = market_status
         # During overnight, Webull individual quotes can be stale/spotty for micro-caps.
-        # Use Tiingo 24x5 consolidated as the primary re-pricing source; Webull remains the ranking client.
+        # Use Yahoo Finance for broad re-pricing and Tiingo 24x5 consolidated for the top N.
         if use_alpaca:
             scanner_cfg['use_tiingo_fallback'] = True
-            scanner_cfg['tiingo'] = {'timeout': 15.0, 'rate_limit_sleep': 0.25}
+            scanner_cfg['tiingo'] = {'timeout': 15.0, 'rate_limit_sleep': 1.0}
+            scanner_cfg['tiingo_top_n'] = 8
+            scanner_cfg['yahoo'] = {'timeout': 10.0, 'rate_limit_sleep': 0.15}
         scanner = SmallCapScanner(rank_client, scanner_cfg, config.get('webull', {}).get('region_code', 6), market)
 
         # Separate regular candidates from bounce candidates (bouncers)
