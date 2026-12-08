@@ -1010,7 +1010,7 @@ def run_scan(config: Dict[str, Any], args) -> Dict[str, Any]:
         scanner_cfg = config.get('scanner', {})
         scanner_cfg['market_status'] = market_status
         # During overnight, Webull individual quotes can be stale/spotty for micro-caps.
-        # Use Yahoo Finance as a fallback re-pricing source for any ticker Webull misses.
+        # Use Yahoo Finance as the primary re-pricing source; Webull remains the ranking client.
         if use_alpaca:
             scanner_cfg['use_yahoo_fallback'] = True
             scanner_cfg['yahoo'] = {'timeout': 10.0, 'rate_limit_sleep': 0.15}

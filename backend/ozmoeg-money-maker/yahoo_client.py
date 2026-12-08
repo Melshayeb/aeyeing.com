@@ -61,6 +61,12 @@ class YahooFinanceClient:
         if last_price is None:
             return None
 
+        # Sum all non-null volume candles to approximate session volume when the
+        # last candle has zero volume (common in pre/post hours for thin stocks).
+        total_volume = sum(v for v in volumes if v) if volumes else 0
+        if total_volume > last_volume:
+            last_volume = total_volume
+
         prev_close = meta.get('previousClose') or meta.get('chartPreviousClose') or 0
         regular_price = meta.get('regularMarketPrice') or 0
         regular_volume = meta.get('regularMarketVolume') or 0

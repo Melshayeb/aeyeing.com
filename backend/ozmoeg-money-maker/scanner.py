@@ -8,6 +8,7 @@ import logging
 from datetime import datetime
 from functools import lru_cache
 from typing import List, Dict, Any
+from yahoo_client import YahooFinanceClient
 
 # Optional yfinance fallback for average daily volume when Webull public data lacks it.
 try:
@@ -221,12 +222,20 @@ class SmallCapScanner:
         max_quote_tickers = 40
         if len(tickers) > max_quote_tickers:
             tickers = tickers[:max_quote_tickers]
+        # During overnight sessions, Yahoo Finance 1-minute pre/post bars are fresher than
+        # Webull's individual quote pPrice for thin micro-caps. Fetch Yahoo quotes first.
+        if self.cfg.get('use_yahoo_fallback', False):
+            yahoo = YahooFinanceClient(self.cfg.get('yahoo', {}))
+            yahoo_quotes = yahoo.get_quotes(tickers, total_budget=25.0)
+            logger.info("Yahoo Finance returned %d/%d quotes", len(yahoo_quotes), len(tickers))
+        else:
+            yahoo_quotes = {}
         quotes = self.wb.get_quotes(tickers, max_workers=5, ticker_ids=ticker_ids, total_budget=12.0)
         backup_symbols = []
         for g in gainers_list:
             t = g.get('ticker', g) if isinstance(g, dict) else g
             sym = t.get('symbol', '') if isinstance(t, dict) else (g if isinstance(g, str) else '')
-            q = quotes.get(sym, {})
+            q = yahoo_quotes.get(sym, {}) or quotes.get(sym, {})
             if not q and self.backup:
                 backup_symbols.append(sym)
                 continue
