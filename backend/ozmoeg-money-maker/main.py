@@ -1013,7 +1013,7 @@ def run_scan(config: Dict[str, Any], args) -> Dict[str, Any]:
         # Use Tiingo 24x5 consolidated as the primary re-pricing source; Webull remains the ranking client.
         if use_alpaca:
             scanner_cfg['use_tiingo_fallback'] = True
-            scanner_cfg['tiingo'] = {'timeout': 15.0, 'rate_limit_sleep': 0.05}
+            scanner_cfg['tiingo'] = {'timeout': 15.0, 'rate_limit_sleep': 0.25}
         scanner = SmallCapScanner(rank_client, scanner_cfg, config.get('webull', {}).get('region_code', 6), market)
 
         # Separate regular candidates from bounce candidates (bouncers)

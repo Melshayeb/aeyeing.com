@@ -51,24 +51,33 @@ class TiingoClient:
     def __init__(self, config: Dict[str, Any] = None):
         self.cfg = config or {}
         self.timeout = float(self.cfg.get('timeout', 15.0))
-        self.sleep = float(self.cfg.get('rate_limit_sleep', 0.05))
+        self.sleep = float(self.cfg.get('rate_limit_sleep', 0.25))
         self.api_key = self.cfg.get('api_key') or _read_hermes_env().get('TIINGO_API_KEY') or os.environ.get('TIINGO_API_KEY')
         if not self.api_key:
             logger.warning("Tiingo API key not found")
 
-    def _request(self, url: str) -> Optional[Dict]:
-        try:
-            req = urllib.request.Request(url, headers={
-                'Content-Type': 'application/json',
-                'Authorization': f'Token {self.api_key}'
-            })
-            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
-                text = resp.read().decode('utf-8')
-                data = json.loads(text)
-                return data
-        except Exception as e:
-            logger.warning("Tiingo request failed: %s", e)
-            return None
+    def _request(self, url: str, retries: int = 3) -> Optional[Dict]:
+        for attempt in range(retries):
+            try:
+                req = urllib.request.Request(url, headers={
+                    'Content-Type': 'application/json',
+                    'Authorization': f'Token {self.api_key}'
+                })
+                with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                    text = resp.read().decode('utf-8')
+                    return json.loads(text)
+            except urllib.error.HTTPError as e:
+                if e.code == 429 and attempt < retries - 1:
+                    wait = 1.5 * (2 ** attempt)
+                    logger.warning("Tiingo rate limited, retrying in %.1fs", wait)
+                    time.sleep(wait)
+                    continue
+                logger.warning("Tiingo request failed: %s", e)
+                return None
+            except Exception as e:
+                logger.warning("Tiingo request failed: %s", e)
+                return None
+        return None
 
     def _intraday_url(self, ticker: str) -> str:
         now = datetime.now(timezone.utc)
