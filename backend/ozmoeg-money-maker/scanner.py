@@ -9,6 +9,7 @@ from datetime import datetime
 from functools import lru_cache
 from typing import List, Dict, Any
 from tiingo_client import TiingoClient
+from yahoo_client import YahooFinanceClient
 
 # Optional yfinance fallback for average daily volume when Webull public data lacks it.
 try:
@@ -222,20 +223,28 @@ class SmallCapScanner:
         max_quote_tickers = 40
         if len(tickers) > max_quote_tickers:
             tickers = tickers[:max_quote_tickers]
-        # During overnight sessions, Tiingo 24x5 consolidated real-time data is the best
-        # free source for extended-hours prices. Fetch Tiingo quotes first, then Webull.
+        # During overnight sessions, Tiingo 24x5 consolidated real-time data is accurate
+        # but free-tier rate-limited. Use it only for the top gainers; Yahoo/Webull covers the rest.
+        tiingo_quotes = {}
+        yahoo_quotes = {}
         if self.cfg.get('use_tiingo_fallback', False):
-            tiingo = TiingoClient(self.cfg.get('tiingo', {}))
-            tiingo_quotes = tiingo.get_quotes(tickers, total_budget=30.0)
-            logger.info("Tiingo returned %d/%d quotes", len(tiingo_quotes), len(tickers))
-        else:
-            tiingo_quotes = {}
+            # Primary: Yahoo Finance for all discovered tickers (no rate limits)
+            yahoo = YahooFinanceClient(self.cfg.get('yahoo', {}))
+            yahoo_quotes = yahoo.get_quotes(tickers, total_budget=35.0)
+            logger.info("Yahoo returned %d/%d quotes", len(yahoo_quotes), len(tickers))
+            # Secondary: Tiingo for top N only (best accuracy, but rate-limited)
+            tiingo_limit = int(self.cfg.get('tiingo_top_n', 10))
+            tiingo_tickers = tickers[:tiingo_limit]
+            if tiingo_tickers:
+                tiingo = TiingoClient(self.cfg.get('tiingo', {}))
+                tiingo_quotes = tiingo.get_quotes(tiingo_tickers, total_budget=25.0)
+                logger.info("Tiingo returned %d/%d quotes for top %d", len(tiingo_quotes), len(tiingo_tickers), tiingo_limit)
         quotes = self.wb.get_quotes(tickers, max_workers=5, ticker_ids=ticker_ids, total_budget=12.0)
         backup_symbols = []
         for g in gainers_list:
             t = g.get('ticker', g) if isinstance(g, dict) else g
             sym = t.get('symbol', '') if isinstance(t, dict) else (g if isinstance(g, str) else '')
-            q = tiingo_quotes.get(sym, {}) or quotes.get(sym, {})
+            q = tiingo_quotes.get(sym, {}) or yahoo_quotes.get(sym, {}) or quotes.get(sym, {})
             if not q and self.backup:
                 backup_symbols.append(sym)
                 continue
