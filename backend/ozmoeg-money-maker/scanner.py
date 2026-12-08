@@ -271,6 +271,11 @@ class SmallCapScanner:
                         backup_quotes[sym] = bq
                 except Exception as e:
                     logger.debug("Backup quote failed for %s: %s", sym, e)
+        elif backup_symbols and self.cfg.get('use_yahoo_fallback', False):
+            logger.info("Fetching Yahoo Finance backup quotes for %d symbols: %s", len(backup_symbols), backup_symbols[:10])
+            yahoo = YahooFinanceClient(self.cfg.get('yahoo', {}))
+            backup_quotes = yahoo.get_quotes(backup_symbols, total_budget=20.0)
+            logger.info("Yahoo returned %d quotes", len(backup_quotes))
             for g in gainers:
                 t = g.get('ticker', g)
                 sym = t.get('symbol', '') if isinstance(t, dict) else (g if isinstance(g, str) else '')
