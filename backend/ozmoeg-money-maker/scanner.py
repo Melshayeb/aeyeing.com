@@ -202,7 +202,7 @@ class SmallCapScanner:
             logger.error(f"Failed to fetch active: {e}")
             return []
 
-    def enrich_gainers_with_quotes(self, gainers, ticker_ids: Dict[str, int] = None) -> List[Dict]:
+    def enrich_gainers_with_quotes(self, gainers, ticker_ids: Dict[str, int] = None, source: str = 'gainers') -> List[Dict]:
         """Fetch per-ticker quotes in parallel and merge avgVol/RVOL into each gainer.
         Accepts either a single gainer dict or a list of gainers for backwards compatibility.
         Falls back to the backup data provider when Webull returns no quote for a ticker."""
@@ -223,16 +223,19 @@ class SmallCapScanner:
         max_quote_tickers = 40
         if len(tickers) > max_quote_tickers:
             tickers = tickers[:max_quote_tickers]
-        # During overnight sessions, Tiingo 24x5 consolidated real-time data is accurate
-        # but free-tier rate-limited. Use it only for the top gainers; Yahoo/Webull covers the rest.
+        # During overnight sessions, Webull individual quotes can be stale/spotty for micro-caps.
+        # Use Yahoo Finance for broad re-pricing when enabled; Tiingo 24x5 is more accurate but
+        # free-tier rate-limited, so it is used only for the top N when enabled.
         tiingo_quotes = {}
         yahoo_quotes = {}
-        if self.cfg.get('use_tiingo_fallback', False):
-            # Primary: Yahoo Finance for all discovered tickers (no rate limits)
+        if self.cfg.get('use_yahoo_fallback', False):
             yahoo = YahooFinanceClient(self.cfg.get('yahoo', {}))
             yahoo_quotes = yahoo.get_quotes(tickers, total_budget=35.0)
             logger.info("Yahoo returned %d/%d quotes", len(yahoo_quotes), len(tickers))
-            # Secondary: Tiingo for top N only (best accuracy, but rate-limited)
+        run_tiingo = self.cfg.get('use_tiingo_fallback', False)
+        if run_tiingo and self.cfg.get('tiingo_gainers_only', False) and source != 'gainers':
+            run_tiingo = False
+        if run_tiingo:
             tiingo_limit = int(self.cfg.get('tiingo_top_n', 10))
             tiingo_tickers = tickers[:tiingo_limit]
             if tiingo_tickers:
