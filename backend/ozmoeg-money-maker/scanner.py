@@ -8,7 +8,7 @@ import logging
 from datetime import datetime
 from functools import lru_cache
 from typing import List, Dict, Any
-from yahoo_client import YahooFinanceClient
+from tiingo_client import TiingoClient
 
 # Optional yfinance fallback for average daily volume when Webull public data lacks it.
 try:
@@ -222,20 +222,20 @@ class SmallCapScanner:
         max_quote_tickers = 40
         if len(tickers) > max_quote_tickers:
             tickers = tickers[:max_quote_tickers]
-        # During overnight sessions, Yahoo Finance 1-minute pre/post bars are fresher than
-        # Webull's individual quote pPrice for thin micro-caps. Fetch Yahoo quotes first.
-        if self.cfg.get('use_yahoo_fallback', False):
-            yahoo = YahooFinanceClient(self.cfg.get('yahoo', {}))
-            yahoo_quotes = yahoo.get_quotes(tickers, total_budget=25.0)
-            logger.info("Yahoo Finance returned %d/%d quotes", len(yahoo_quotes), len(tickers))
+        # During overnight sessions, Tiingo 24x5 consolidated real-time data is the best
+        # free source for extended-hours prices. Fetch Tiingo quotes first, then Webull.
+        if self.cfg.get('use_tiingo_fallback', False):
+            tiingo = TiingoClient(self.cfg.get('tiingo', {}))
+            tiingo_quotes = tiingo.get_quotes(tickers, total_budget=30.0)
+            logger.info("Tiingo returned %d/%d quotes", len(tiingo_quotes), len(tickers))
         else:
-            yahoo_quotes = {}
+            tiingo_quotes = {}
         quotes = self.wb.get_quotes(tickers, max_workers=5, ticker_ids=ticker_ids, total_budget=12.0)
         backup_symbols = []
         for g in gainers_list:
             t = g.get('ticker', g) if isinstance(g, dict) else g
             sym = t.get('symbol', '') if isinstance(t, dict) else (g if isinstance(g, str) else '')
-            q = yahoo_quotes.get(sym, {}) or quotes.get(sym, {})
+            q = tiingo_quotes.get(sym, {}) or quotes.get(sym, {})
             if not q and self.backup:
                 backup_symbols.append(sym)
                 continue
@@ -280,11 +280,11 @@ class SmallCapScanner:
                         backup_quotes[sym] = bq
                 except Exception as e:
                     logger.debug("Backup quote failed for %s: %s", sym, e)
-        elif backup_symbols and self.cfg.get('use_yahoo_fallback', False):
-            logger.info("Fetching Yahoo Finance backup quotes for %d symbols: %s", len(backup_symbols), backup_symbols[:10])
-            yahoo = YahooFinanceClient(self.cfg.get('yahoo', {}))
-            backup_quotes = yahoo.get_quotes(backup_symbols, total_budget=20.0)
-            logger.info("Yahoo returned %d quotes", len(backup_quotes))
+        elif backup_symbols and self.cfg.get('use_tiingo_fallback', False):
+            logger.info("Fetching Tiingo backup quotes for %d symbols: %s", len(backup_symbols), backup_symbols[:10])
+            tiingo = TiingoClient(self.cfg.get('tiingo', {}))
+            backup_quotes = tiingo.get_quotes(backup_symbols, total_budget=20.0)
+            logger.info("Tiingo returned %d quotes", len(backup_quotes))
             for g in gainers:
                 t = g.get('ticker', g)
                 sym = t.get('symbol', '') if isinstance(t, dict) else (g if isinstance(g, str) else '')
