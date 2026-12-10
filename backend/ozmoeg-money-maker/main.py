@@ -601,6 +601,119 @@ def _build_phase_watchlist(config: Dict[str, Any], client: WebullClient, phase: 
     logger.info("%s watchlist completed: %d candidates", phase, len(watchlist))
     return watchlist
 
+def _build_overnight_watchlist_from_scan(config: Dict[str, Any], client: WebullClient,
+                                          all_gainers: List[Dict], all_losers: List[Dict],
+                                          existing_watchlist: List[Dict]) -> List[Dict[str, Any]]:
+    """
+    Rebuild the OVERNIGHT watchlist during the actual overnight scan.
+
+    Sources:
+      - Current scan gainers/losers (from Alpaca/Yahoo re-pricing)
+      - Existing preview watchlist items that still have recent news
+      - News scoring filters out dead catalysts
+    """
+    phase = 'OVERNIGHT'
+    scan_cfg = config.get('scanner', {})
+    news_cfg = config.get('news', {})
+    min_score = int(scan_cfg.get('catalyst_watchlist_min_news_score', 3))
+    min_mkt = float(scan_cfg.get('catalyst_watchlist_min_mkt_cap', 1_000_000))
+    max_mkt = float(scan_cfg.get('catalyst_watchlist_max_mkt_cap', 300_000_000))
+    price_min = float(scan_cfg.get('extended_hours_price_min', 0.20))
+    price_max = float(scan_cfg.get('extended_hours_price_max', 50.0))
+
+    universe_symbols = set()
+    for g in (all_gainers or []):
+        t = g.get('ticker', '')
+        if t:
+            universe_symbols.add(str(t).upper())
+    for l in (all_losers or []):
+        t = l.get('ticker', '')
+        if t:
+            universe_symbols.add(str(t).upper())
+    for w in (existing_watchlist or []):
+        t = w.get('ticker', '')
+        if t:
+            universe_symbols.add(str(t).upper())
+
+    logger.info("Rebuilding %s watchlist from %d scan symbols", phase, len(universe_symbols))
+
+    news_monitor = NewsMonitor(client, news_cfg)
+    watchlist = []
+
+    for sym in universe_symbols:
+        try:
+            analysis = news_monitor.analyze(sym)
+            max_score = 0
+            red_flags = analysis.get('red_flags', [])
+            for h in analysis.get('headlines', []):
+                s = h.get('score', 0)
+                if isinstance(s, (int, float)):
+                    max_score = max(max_score, int(s))
+            if red_flags:
+                continue
+            if max_score < min_score:
+                continue
+
+            price = 0.0
+            market_cap = 0.0
+            name = ''
+            for g in (all_gainers or []) + (all_losers or []):
+                if str(g.get('ticker', '')).upper() == sym:
+                    price = float(g.get('price') or 0)
+                    market_cap = float(g.get('market_cap') or 0)
+                    name = g.get('name', '')
+                    break
+            if not price:
+                try:
+                    quotes = client.get_quotes([sym], max_workers=2, ticker_ids={})
+                    quote = quotes.get(sym.upper(), {}) or {}
+                    price = (
+                        float(quote.get('pprice') or 0)
+                        or float(quote.get('price') or 0)
+                        or float(quote.get('close') or 0)
+                        or float(quote.get('preClose') or 0)
+                        or 0
+                    )
+                    market_cap = float(quote.get('marketValue', 0) or 0)
+                    name = quote.get('name', '') or sym
+                except Exception:
+                    pass
+
+            if price and not (price_min <= price <= price_max):
+                continue
+            if market_cap and not (min_mkt <= market_cap <= max_mkt):
+                continue
+
+            catalyst_headline = analysis.get('catalyst', '')
+            if not catalyst_headline and analysis.get('headlines'):
+                catalyst_headline = analysis['headlines'][0].get('title', '')
+
+            watchlist.append({
+                'ticker': sym,
+                'name': name or sym,
+                'status': 'WATCHLIST',
+                'source': 'watchlist',
+                'phase': phase,
+                'price': price,
+                'change_pct': 0.0,
+                'volume': 0,
+                'market_cap': market_cap,
+                'scan_reason': f'{phase} catalyst score {max_score}/{min_score}',
+                'scan_passed': True,
+                'result': f'{phase} catalyst watchlist · score {max_score}',
+                'news': analysis,
+                'date': datetime.now().strftime('%Y-%m-%d'),
+                'time': datetime.now().strftime('%H:%M:%S'),
+                'catalyst_headline': catalyst_headline,
+            })
+        except Exception as e:
+            logger.warning("Failed to rebuild %s watchlist item for %s: %s", phase, sym, e)
+
+    watchlist.sort(key=lambda x: max((h.get('score', 0) for h in x.get('news', {}).get('headlines', [])), default=0), reverse=True)
+    watchlist = watchlist[:30]
+    logger.info("%s watchlist rebuilt: %d candidates", phase, len(watchlist))
+    return watchlist
+
 
 def _run_catalyst_watchlist(config: Dict[str, Any], args, client: WebullClient) -> Dict[str, Any]:
     """
