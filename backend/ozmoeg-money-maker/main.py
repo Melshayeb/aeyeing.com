@@ -1257,6 +1257,14 @@ def run_scan(config: Dict[str, Any], args) -> Dict[str, Any]:
                 'reason': _scan_reason(gainer)
             })
 
+        # During overnight, rebuild the OVERNIGHT watchlist from live scan results so it
+        # does not stay frozen from the preview window for the entire session.
+        if market_status_lower == 'overnight':
+            phase_watchlists['OVERNIGHT'] = _build_overnight_watchlist_from_scan(
+                config, client, all_gainers_output, all_losers_output,
+                phase_watchlists.get('OVERNIGHT', [])
+            )
+
         # Determine scan status — keys must match website_updater.py expectations
         scan_stats = {
             'us_filters': config.get('scanner', {}).get('us_filters', {}),
