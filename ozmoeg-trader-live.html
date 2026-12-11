@@ -1470,18 +1470,436 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <script id="ozmoeg-embedded-data" type="application/json" data-us='{
-  &quot;last_updated&quot;: &quot;2026-12-11T00:55:59.480947Z&quot;,
+  &quot;last_updated&quot;: &quot;2026-12-11T00:56:59.277347Z&quot;,
   &quot;market_status&quot;: &quot;AFTER-HOURS&quot;,
   &quot;status&quot;: &quot;AFTER-HOURS&quot;,
   &quot;scan_results&quot;: [
     {
+      &quot;ticker&quot;: &quot;YSXT&quot;,
+      &quot;name&quot;: &quot;YSX Tech. Co, Ltd&quot;,
+      &quot;status&quot;: &quot;ALERT&quot;,
+      &quot;source&quot;: &quot;regular&quot;,
+      &quot;price&quot;: 4.16,
+      &quot;change_pct&quot;: 24.55,
+      &quot;volume&quot;: 47082753,
+      &quot;market_cap&quot;: 106487550.0,
+      &quot;float_shares&quot;: 13412682,
+      &quot;country&quot;: &quot;China / Cayman-China&quot;,
+      &quot;cap_size&quot;: &quot;micro-cap&quot;,
+      &quot;is_penny_stock&quot;: false,
+      &quot;scan_reason&quot;: &quot;Passed filters&quot;,
+      &quot;scan_passed&quot;: true,
+      &quot;sec_filings&quot;: &quot;&quot;,
+      &quot;result&quot;: &quot;+24.6% · Entry $4.16 · T1 $4.33 · T2 $4.41 · T3 $4.58&quot;,
+      &quot;plan&quot;: {
+        &quot;valid&quot;: true,
+        &quot;ticker&quot;: &quot;YSXT&quot;,
+        &quot;entry&quot;: 4.16,
+        &quot;stop&quot;: 4.0768,
+        &quot;targets&quot;: {
+          &quot;t1&quot;: 4.3264,
+          &quot;t2&quot;: 4.4096,
+          &quot;t3&quot;: 4.576
+        },
+        &quot;risk_per_share&quot;: 0.0832,
+        &quot;risk_amount&quot;: 20.0,
+        &quot;daily_risk_budget&quot;: 60.0,
+        &quot;risk_unit_label&quot;: &quot;R = $20.0 (3% daily ÷ 3 trades)&quot;,
+        &quot;shares&quot;: 72,
+        &quot;position_value&quot;: 299.52,
+        &quot;risk_reward&quot;: 2.0,
+        &quot;confidence&quot;: &quot;MED&quot;,
+        &quot;strategy&quot;: &quot;Demand zone + candlestick confirmation scalp&quot;,
+        &quot;exit_rules&quot;: {
+          &quot;momentum_based&quot;: true,
+          &quot;time_based&quot;: false,
+          &quot;trail_breakeven_at&quot;: &quot;+1%&quot;,
+          &quot;hard_stop&quot;: &quot;$4.0768&quot;
+        }
+      },
+      &quot;ta&quot;: {
+        &quot;valid&quot;: false,
+        &quot;error&quot;: &quot;No bar data&quot;
+      },
+      &quot;news&quot;: {
+        &quot;ticker&quot;: &quot;YSXT&quot;,
+        &quot;total_items&quot;: 20,
+        &quot;scored_items&quot;: [
+          {
+            &quot;title&quot;: &quot;Why Is Penny Stock YSX Tech (YSXT) up 470% Today?&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;6h ago · 10 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-10T18:03:30.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Thursday&#39;s Intraday Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;7h ago · 10 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-10T17:06:15.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Dow Tumbles 500 Points; US Inflation Rate Holds At 3.7%&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;10h ago · 10 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-10T14:49:57.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;11 Consumer Discretionary Stocks Moving In Wednesday&#39;s Intraday Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;1d ago · 09 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-09T17:05:49.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Tuesday&#39;s Intraday Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;2d ago · 08 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-08T17:05:47.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Weekly Report: what happened at YSXT last week (1130-1204)?&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;3d ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T09:50:07.653+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          }
+        ],
+        &quot;headlines&quot;: [
+          {
+            &quot;title&quot;: &quot;Why Is Penny Stock YSX Tech (YSXT) up 470% Today?&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;6h ago · 10 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-10T18:03:30.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Thursday&#39;s Intraday Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;7h ago · 10 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-10T17:06:15.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Dow Tumbles 500 Points; US Inflation Rate Holds At 3.7%&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;10h ago · 10 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-10T14:49:57.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;11 Consumer Discretionary Stocks Moving In Wednesday&#39;s Intraday Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;1d ago · 09 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-09T17:05:49.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Tuesday&#39;s Intraday Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;2d ago · 08 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-08T17:05:47.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Weekly Report: what happened at YSXT last week (1130-1204)?&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;3d ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T09:50:07.653+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          }
+        ],
+        &quot;red_flags&quot;: [],
+        &quot;max_score&quot;: 0,
+        &quot;avg_score&quot;: 0.0,
+        &quot;catalyst_confirmed&quot;: false,
+        &quot;high_impact_count&quot;: 0,
+        &quot;top_headline&quot;: &quot;Why Is Penny Stock YSX Tech (YSXT) up 470% Today?&quot;,
+        &quot;news_filter_reason&quot;: &quot;low catalyst score (max 0/5)&quot;
+      },
+      &quot;tape&quot;: {
+        &quot;ticker&quot;: &quot;YSXT&quot;,
+        &quot;valid&quot;: true,
+        &quot;stale&quot;: false,
+        &quot;no_move&quot;: false,
+        &quot;tape_score&quot;: 8.0,
+        &quot;rvol&quot;: 65.09,
+        &quot;volume_indicator&quot;: &quot;high&quot;,
+        &quot;volume&quot;: 47082753,
+        &quot;adv&quot;: 723385,
+        &quot;recent_pct_of_adv&quot;: 6508.67,
+        &quot;volume_acceleration&quot;: -1.0,
+        &quot;price_velocity_pct&quot;: 21.793,
+        &quot;buy_pressure_pct&quot;: 48.14,
+        &quot;large_bar_count&quot;: 63,
+        &quot;vwap_distance_pct&quot;: 30.752,
+        &quot;recent_volume&quot;: 47082753,
+        &quot;prior_volume&quot;: 0,
+        &quot;median_range&quot;: 0.14,
+        &quot;last_price&quot;: 3.34,
+        &quot;vwap&quot;: 2.554448951977862,
+        &quot;last_trade_time&quot;: &quot;2026-12-11T00:56:34.285000+00:00&quot;,
+        &quot;stale_age_seconds&quot;: 22
+      },
+      &quot;date&quot;: &quot;2026-12-11&quot;,
+      &quot;time&quot;: &quot;11:56:57&quot;,
+      &quot;skip_news_check&quot;: true,
+      &quot;red_flag&quot;: false,
+      &quot;previous_price&quot;: 4.15
+    },
+    {
+      &quot;ticker&quot;: &quot;SDA&quot;,
+      &quot;name&quot;: &quot;SunCar Technology Group Inc.&quot;,
+      &quot;status&quot;: &quot;ALERT&quot;,
+      &quot;source&quot;: &quot;regular&quot;,
+      &quot;price&quot;: 0.503,
+      &quot;change_pct&quot;: 49.63,
+      &quot;volume&quot;: 28555050,
+      &quot;market_cap&quot;: 33632553.19,
+      &quot;float_shares&quot;: 33274661,
+      &quot;country&quot;: &quot;China / Cayman-China&quot;,
+      &quot;cap_size&quot;: &quot;nano-cap&quot;,
+      &quot;is_penny_stock&quot;: true,
+      &quot;scan_reason&quot;: &quot;Passed filters&quot;,
+      &quot;scan_passed&quot;: true,
+      &quot;sec_filings&quot;: &quot;&quot;,
+      &quot;result&quot;: &quot;+49.6% · Entry $0.50 · T1 $0.52 · T2 $0.53 · T3 $0.55&quot;,
+      &quot;plan&quot;: {
+        &quot;valid&quot;: true,
+        &quot;ticker&quot;: &quot;SDA&quot;,
+        &quot;entry&quot;: 0.503,
+        &quot;stop&quot;: 0.4929,
+        &quot;targets&quot;: {
+          &quot;t1&quot;: 0.5232,
+          &quot;t2&quot;: 0.5333,
+          &quot;t3&quot;: 0.5535
+        },
+        &quot;risk_per_share&quot;: 0.0101,
+        &quot;risk_amount&quot;: 20.0,
+        &quot;daily_risk_budget&quot;: 60.0,
+        &quot;risk_unit_label&quot;: &quot;R = $20.0 (3% daily ÷ 3 trades)&quot;,
+        &quot;shares&quot;: 596,
+        &quot;position_value&quot;: 299.79,
+        &quot;risk_reward&quot;: 2.0,
+        &quot;confidence&quot;: &quot;MED&quot;,
+        &quot;strategy&quot;: &quot;Demand zone + candlestick confirmation scalp&quot;,
+        &quot;exit_rules&quot;: {
+          &quot;momentum_based&quot;: true,
+          &quot;time_based&quot;: false,
+          &quot;trail_breakeven_at&quot;: &quot;+1%&quot;,
+          &quot;hard_stop&quot;: &quot;$0.4929&quot;
+        }
+      },
+      &quot;ta&quot;: {
+        &quot;valid&quot;: false,
+        &quot;error&quot;: &quot;No bar data&quot;
+      },
+      &quot;news&quot;: {
+        &quot;ticker&quot;: &quot;SDA&quot;,
+        &quot;total_items&quot;: 20,
+        &quot;scored_items&quot;: [
+          {
+            &quot;title&quot;: &quot;SunCar Technology Group reports 9M results&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;6h ago · 10 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-10T18:20:30.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Thursday&#39;s Intraday Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;7h ago · 10 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-10T17:06:15.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;SunCar Tech Gr Q3 Sales $149.929M Beat $139.519M Estimate&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;12h ago · 10 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-10T12:38:55.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Thursday&#39;s Pre-Market Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;12h ago · 10 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-10T12:05:48.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Wednesday&#39;s Pre-Market Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;1d ago · 09 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-09T12:05:47.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Weekly Report: what happened at SDA last week (1130-1204)?&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;3d ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T10:26:54.708+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;SunCar Shareholders Approve Conditional Share Consolidation and Capital Increase&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;6d ago · 04 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-04T21:28:48.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          }
+        ],
+        &quot;headlines&quot;: [
+          {
+            &quot;title&quot;: &quot;SunCar Technology Group reports 9M results&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;6h ago · 10 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-10T18:20:30.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Thursday&#39;s Intraday Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;7h ago · 10 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-10T17:06:15.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;SunCar Tech Gr Q3 Sales $149.929M Beat $139.519M Estimate&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;12h ago · 10 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-10T12:38:55.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Thursday&#39;s Pre-Market Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;12h ago · 10 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-10T12:05:48.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Wednesday&#39;s Pre-Market Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;1d ago · 09 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-09T12:05:47.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Weekly Report: what happened at SDA last week (1130-1204)?&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;3d ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T10:26:54.708+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;SunCar Shareholders Approve Conditional Share Consolidation and Capital Increase&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;6d ago · 04 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-04T21:28:48.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          }
+        ],
+        &quot;red_flags&quot;: [],
+        &quot;max_score&quot;: 0,
+        &quot;avg_score&quot;: 0.0,
+        &quot;catalyst_confirmed&quot;: false,
+        &quot;high_impact_count&quot;: 0,
+        &quot;top_headline&quot;: &quot;SunCar Technology Group reports 9M results&quot;,
+        &quot;news_filter_reason&quot;: &quot;low catalyst score (max 0/5)&quot;
+      },
+      &quot;tape&quot;: {
+        &quot;ticker&quot;: &quot;SDA&quot;,
+        &quot;valid&quot;: true,
+        &quot;stale&quot;: false,
+        &quot;no_move&quot;: false,
+        &quot;tape_score&quot;: 8.0,
+        &quot;rvol&quot;: 2.75,
+        &quot;volume_indicator&quot;: &quot;high&quot;,
+        &quot;volume&quot;: 28555050,
+        &quot;adv&quot;: 10373181,
+        &quot;recent_pct_of_adv&quot;: 275.28,
+        &quot;volume_acceleration&quot;: -0.878,
+        &quot;price_velocity_pct&quot;: 1.234,
+        &quot;buy_pressure_pct&quot;: 55.43,
+        &quot;large_bar_count&quot;: 150,
+        &quot;vwap_distance_pct&quot;: 10.924,
+        &quot;recent_volume&quot;: 28555050,
+        &quot;prior_volume&quot;: 0,
+        &quot;median_range&quot;: 0.0059,
+        &quot;last_price&quot;: 0.3363,
+        &quot;vwap&quot;: 0.30317982990928255,
+        &quot;last_trade_time&quot;: &quot;2026-12-11T00:56:32.945000+00:00&quot;,
+        &quot;stale_age_seconds&quot;: 24
+      },
+      &quot;date&quot;: &quot;2026-12-11&quot;,
+      &quot;time&quot;: &quot;11:56:57&quot;,
+      &quot;skip_news_check&quot;: true,
+      &quot;red_flag&quot;: false,
+      &quot;previous_price&quot;: 0.497
+    },
+    {
       &quot;ticker&quot;: &quot;NXL&quot;,
       &quot;name&quot;: &quot;Nexalin Tech&quot;,
       &quot;status&quot;: &quot;ALERT&quot;,
       &quot;source&quot;: &quot;regular&quot;,
-      &quot;price&quot;: 2.0,
-      &quot;change_pct&quot;: 14.940000000000001,
-      &quot;volume&quot;: 19775394,
+      &quot;price&quot;: 1.992,
+      &quot;change_pct&quot;: 14.469999999999999,
+      &quot;volume&quot;: 19779701,
       &quot;market_cap&quot;: 2151614.4,
       &quot;float_shares&quot;: 985309,
       &quot;country&quot;: &quot;United States&quot;,
@@ -1490,23 +1908,23 @@
       &quot;scan_reason&quot;: &quot;Passed filters&quot;,
       &quot;scan_passed&quot;: true,
       &quot;sec_filings&quot;: &quot;8-K (Dec 10), S-1 (Dec 08), 8-K (Dec 04)&quot;,
-      &quot;result&quot;: &quot;+14.9% · Entry $2.00 · T1 $2.08 · T2 $2.12 · T3 $2.20&quot;,
+      &quot;result&quot;: &quot;+14.5% · Entry $1.99 · T1 $2.07 · T2 $2.11 · T3 $2.19&quot;,
       &quot;plan&quot;: {
         &quot;valid&quot;: true,
         &quot;ticker&quot;: &quot;NXL&quot;,
-        &quot;entry&quot;: 2.0,
-        &quot;stop&quot;: 1.96,
+        &quot;entry&quot;: 1.992,
+        &quot;stop&quot;: 1.9522,
         &quot;targets&quot;: {
-          &quot;t1&quot;: 2.08,
-          &quot;t2&quot;: 2.12,
-          &quot;t3&quot;: 2.2
+          &quot;t1&quot;: 2.0716,
+          &quot;t2&quot;: 2.1114,
+          &quot;t3&quot;: 2.191
         },
-        &quot;risk_per_share&quot;: 0.04,
+        &quot;risk_per_share&quot;: 0.0398,
         &quot;risk_amount&quot;: 20.0,
         &quot;daily_risk_budget&quot;: 60.0,
         &quot;risk_unit_label&quot;: &quot;R = $20.0 (3% daily ÷ 3 trades)&quot;,
         &quot;shares&quot;: 150,
-        &quot;position_value&quot;: 300.0,
+        &quot;position_value&quot;: 298.8,
         &quot;risk_reward&quot;: 2.0,
         &quot;confidence&quot;: &quot;MED&quot;,
         &quot;strategy&quot;: &quot;Demand zone + candlestick confirmation scalp&quot;,
@@ -1514,7 +1932,7 @@
           &quot;momentum_based&quot;: true,
           &quot;time_based&quot;: false,
           &quot;trail_breakeven_at&quot;: &quot;+1%&quot;,
-          &quot;hard_stop&quot;: &quot;$1.96&quot;
+          &quot;hard_stop&quot;: &quot;$1.9522&quot;
         }
       },
       &quot;ta&quot;: {
@@ -1711,456 +2129,456 @@
         &quot;tape_score&quot;: 8.0,
         &quot;rvol&quot;: 15.04,
         &quot;volume_indicator&quot;: &quot;high&quot;,
-        &quot;volume&quot;: 19775394,
+        &quot;volume&quot;: 19779701,
         &quot;adv&quot;: 1315041,
-        &quot;recent_pct_of_adv&quot;: 1503.79,
-        &quot;volume_acceleration&quot;: -0.878,
-        &quot;price_velocity_pct&quot;: 1.499,
-        &quot;buy_pressure_pct&quot;: 52.4,
-        &quot;large_bar_count&quot;: 176,
+        &quot;recent_pct_of_adv&quot;: 1504.11,
+        &quot;volume_acceleration&quot;: -0.879,
+        &quot;price_velocity_pct&quot;: 0.571,
+        &quot;buy_pressure_pct&quot;: 52.48,
+        &quot;large_bar_count&quot;: 177,
         &quot;vwap_distance_pct&quot;: 22.511,
-        &quot;recent_volume&quot;: 19775394,
+        &quot;recent_volume&quot;: 19779701,
         &quot;prior_volume&quot;: 0,
         &quot;median_range&quot;: 0.02,
         &quot;last_price&quot;: 1.74,
         &quot;vwap&quot;: 1.420282819716692,
-        &quot;last_trade_time&quot;: &quot;2026-12-11T00:55:32.950000+00:00&quot;,
-        &quot;stale_age_seconds&quot;: 23
+        &quot;last_trade_time&quot;: &quot;2026-12-11T00:56:25.255000+00:00&quot;,
+        &quot;stale_age_seconds&quot;: 32
       },
       &quot;date&quot;: &quot;2026-12-11&quot;,
-      &quot;time&quot;: &quot;11:55:57&quot;,
+      &quot;time&quot;: &quot;11:56:57&quot;,
       &quot;skip_news_check&quot;: true,
       &quot;red_flag&quot;: true,
       &quot;previous_price&quot;: 2.0
-    },
-    {
-      &quot;ticker&quot;: &quot;YSXT&quot;,
-      &quot;name&quot;: &quot;YSX Tech. Co, Ltd&quot;,
-      &quot;status&quot;: &quot;ALERT&quot;,
-      &quot;source&quot;: &quot;regular&quot;,
-      &quot;price&quot;: 4.15,
-      &quot;change_pct&quot;: 24.25,
-      &quot;volume&quot;: 47075268,
-      &quot;market_cap&quot;: 106487550.0,
-      &quot;float_shares&quot;: 13412682,
-      &quot;country&quot;: &quot;China / Cayman-China&quot;,
-      &quot;cap_size&quot;: &quot;micro-cap&quot;,
-      &quot;is_penny_stock&quot;: false,
-      &quot;scan_reason&quot;: &quot;Passed filters&quot;,
-      &quot;scan_passed&quot;: true,
-      &quot;sec_filings&quot;: &quot;&quot;,
-      &quot;result&quot;: &quot;+24.2% · Entry $4.15 · T1 $4.32 · T2 $4.40 · T3 $4.57&quot;,
-      &quot;plan&quot;: {
-        &quot;valid&quot;: true,
-        &quot;ticker&quot;: &quot;YSXT&quot;,
-        &quot;entry&quot;: 4.15,
-        &quot;stop&quot;: 4.067,
-        &quot;targets&quot;: {
-          &quot;t1&quot;: 4.316,
-          &quot;t2&quot;: 4.399,
-          &quot;t3&quot;: 4.565
-        },
-        &quot;risk_per_share&quot;: 0.083,
-        &quot;risk_amount&quot;: 20.0,
-        &quot;daily_risk_budget&quot;: 60.0,
-        &quot;risk_unit_label&quot;: &quot;R = $20.0 (3% daily ÷ 3 trades)&quot;,
-        &quot;shares&quot;: 72,
-        &quot;position_value&quot;: 298.8,
-        &quot;risk_reward&quot;: 2.0,
-        &quot;confidence&quot;: &quot;MED&quot;,
-        &quot;strategy&quot;: &quot;Demand zone + candlestick confirmation scalp&quot;,
-        &quot;exit_rules&quot;: {
-          &quot;momentum_based&quot;: true,
-          &quot;time_based&quot;: false,
-          &quot;trail_breakeven_at&quot;: &quot;+1%&quot;,
-          &quot;hard_stop&quot;: &quot;$4.067&quot;
-        }
-      },
-      &quot;ta&quot;: {
-        &quot;valid&quot;: false,
-        &quot;error&quot;: &quot;No bar data&quot;
-      },
-      &quot;news&quot;: {
-        &quot;ticker&quot;: &quot;YSXT&quot;,
-        &quot;total_items&quot;: 20,
-        &quot;scored_items&quot;: [
-          {
-            &quot;title&quot;: &quot;Why Is Penny Stock YSX Tech (YSXT) up 470% Today?&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;6h ago · 10 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-10T18:03:30.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Thursday&#39;s Intraday Session&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;7h ago · 10 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-10T17:06:15.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;Dow Tumbles 500 Points; US Inflation Rate Holds At 3.7%&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;10h ago · 10 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-10T14:49:57.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;11 Consumer Discretionary Stocks Moving In Wednesday&#39;s Intraday Session&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;1d ago · 09 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-09T17:05:49.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Tuesday&#39;s Intraday Session&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;2d ago · 08 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-08T17:05:47.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;Weekly Report: what happened at YSXT last week (1130-1204)?&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;3d ago · 07 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-07T09:50:07.653+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          }
-        ],
-        &quot;headlines&quot;: [
-          {
-            &quot;title&quot;: &quot;Why Is Penny Stock YSX Tech (YSXT) up 470% Today?&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;6h ago · 10 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-10T18:03:30.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Thursday&#39;s Intraday Session&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;7h ago · 10 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-10T17:06:15.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;Dow Tumbles 500 Points; US Inflation Rate Holds At 3.7%&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;10h ago · 10 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-10T14:49:57.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;11 Consumer Discretionary Stocks Moving In Wednesday&#39;s Intraday Session&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;1d ago · 09 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-09T17:05:49.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Tuesday&#39;s Intraday Session&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;2d ago · 08 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-08T17:05:47.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;Weekly Report: what happened at YSXT last week (1130-1204)?&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;3d ago · 07 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-07T09:50:07.653+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          }
-        ],
-        &quot;red_flags&quot;: [],
-        &quot;max_score&quot;: 0,
-        &quot;avg_score&quot;: 0.0,
-        &quot;catalyst_confirmed&quot;: false,
-        &quot;high_impact_count&quot;: 0,
-        &quot;top_headline&quot;: &quot;Why Is Penny Stock YSX Tech (YSXT) up 470% Today?&quot;,
-        &quot;news_filter_reason&quot;: &quot;low catalyst score (max 0/5)&quot;
-      },
-      &quot;tape&quot;: {
-        &quot;ticker&quot;: &quot;YSXT&quot;,
-        &quot;valid&quot;: true,
-        &quot;stale&quot;: false,
-        &quot;no_move&quot;: false,
-        &quot;tape_score&quot;: 8.0,
-        &quot;rvol&quot;: 65.08,
-        &quot;volume_indicator&quot;: &quot;high&quot;,
-        &quot;volume&quot;: 47075268,
-        &quot;adv&quot;: 723385,
-        &quot;recent_pct_of_adv&quot;: 6507.64,
-        &quot;volume_acceleration&quot;: -1.0,
-        &quot;price_velocity_pct&quot;: 21.793,
-        &quot;buy_pressure_pct&quot;: 48.22,
-        &quot;large_bar_count&quot;: 63,
-        &quot;vwap_distance_pct&quot;: 30.752,
-        &quot;recent_volume&quot;: 47075268,
-        &quot;prior_volume&quot;: 0,
-        &quot;median_range&quot;: 0.14,
-        &quot;last_price&quot;: 3.34,
-        &quot;vwap&quot;: 2.554448951977862,
-        &quot;last_trade_time&quot;: &quot;2026-12-11T00:55:26.587000+00:00&quot;,
-        &quot;stale_age_seconds&quot;: 30
-      },
-      &quot;date&quot;: &quot;2026-12-11&quot;,
-      &quot;time&quot;: &quot;11:55:57&quot;,
-      &quot;skip_news_check&quot;: true,
-      &quot;red_flag&quot;: false,
-      &quot;previous_price&quot;: 4.15
-    },
-    {
-      &quot;ticker&quot;: &quot;SDA&quot;,
-      &quot;name&quot;: &quot;SunCar Technology Group Inc.&quot;,
-      &quot;status&quot;: &quot;ALERT&quot;,
-      &quot;source&quot;: &quot;regular&quot;,
-      &quot;price&quot;: 0.497,
-      &quot;change_pct&quot;: 47.73,
-      &quot;volume&quot;: 28529230,
-      &quot;market_cap&quot;: 33632553.19,
-      &quot;float_shares&quot;: 33274661,
-      &quot;country&quot;: &quot;China / Cayman-China&quot;,
-      &quot;cap_size&quot;: &quot;nano-cap&quot;,
-      &quot;is_penny_stock&quot;: true,
-      &quot;scan_reason&quot;: &quot;Passed filters&quot;,
-      &quot;scan_passed&quot;: true,
-      &quot;sec_filings&quot;: &quot;&quot;,
-      &quot;result&quot;: &quot;+47.7% · Entry $0.50 · T1 $0.52 · T2 $0.53 · T3 $0.55&quot;,
-      &quot;plan&quot;: {
-        &quot;valid&quot;: true,
-        &quot;ticker&quot;: &quot;SDA&quot;,
-        &quot;entry&quot;: 0.497,
-        &quot;stop&quot;: 0.4871,
-        &quot;targets&quot;: {
-          &quot;t1&quot;: 0.5168,
-          &quot;t2&quot;: 0.5267,
-          &quot;t3&quot;: 0.5465
-        },
-        &quot;risk_per_share&quot;: 0.0099,
-        &quot;risk_amount&quot;: 20.0,
-        &quot;daily_risk_budget&quot;: 60.0,
-        &quot;risk_unit_label&quot;: &quot;R = $20.0 (3% daily ÷ 3 trades)&quot;,
-        &quot;shares&quot;: 603,
-        &quot;position_value&quot;: 299.69,
-        &quot;risk_reward&quot;: 2.0,
-        &quot;confidence&quot;: &quot;MED&quot;,
-        &quot;strategy&quot;: &quot;Demand zone + candlestick confirmation scalp&quot;,
-        &quot;exit_rules&quot;: {
-          &quot;momentum_based&quot;: true,
-          &quot;time_based&quot;: false,
-          &quot;trail_breakeven_at&quot;: &quot;+1%&quot;,
-          &quot;hard_stop&quot;: &quot;$0.4871&quot;
-        }
-      },
-      &quot;ta&quot;: {
-        &quot;valid&quot;: false,
-        &quot;error&quot;: &quot;No bar data&quot;
-      },
-      &quot;news&quot;: {
-        &quot;ticker&quot;: &quot;SDA&quot;,
-        &quot;total_items&quot;: 20,
-        &quot;scored_items&quot;: [
-          {
-            &quot;title&quot;: &quot;SunCar Technology Group reports 9M results&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;6h ago · 10 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-10T18:20:30.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Thursday&#39;s Intraday Session&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;7h ago · 10 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-10T17:06:15.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;SunCar Tech Gr Q3 Sales $149.929M Beat $139.519M Estimate&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;12h ago · 10 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-10T12:38:55.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Thursday&#39;s Pre-Market Session&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;12h ago · 10 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-10T12:05:48.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Wednesday&#39;s Pre-Market Session&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;1d ago · 09 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-09T12:05:47.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;Weekly Report: what happened at SDA last week (1130-1204)?&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;3d ago · 07 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-07T10:26:54.708+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;SunCar Shareholders Approve Conditional Share Consolidation and Capital Increase&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;6d ago · 04 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-04T21:28:48.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          }
-        ],
-        &quot;headlines&quot;: [
-          {
-            &quot;title&quot;: &quot;SunCar Technology Group reports 9M results&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;6h ago · 10 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-10T18:20:30.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Thursday&#39;s Intraday Session&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;7h ago · 10 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-10T17:06:15.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;SunCar Tech Gr Q3 Sales $149.929M Beat $139.519M Estimate&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;12h ago · 10 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-10T12:38:55.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Thursday&#39;s Pre-Market Session&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;12h ago · 10 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-10T12:05:48.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Wednesday&#39;s Pre-Market Session&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;1d ago · 09 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-09T12:05:47.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;Weekly Report: what happened at SDA last week (1130-1204)?&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;3d ago · 07 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-07T10:26:54.708+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;SunCar Shareholders Approve Conditional Share Consolidation and Capital Increase&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;6d ago · 04 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-04T21:28:48.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          }
-        ],
-        &quot;red_flags&quot;: [],
-        &quot;max_score&quot;: 0,
-        &quot;avg_score&quot;: 0.0,
-        &quot;catalyst_confirmed&quot;: false,
-        &quot;high_impact_count&quot;: 0,
-        &quot;top_headline&quot;: &quot;SunCar Technology Group reports 9M results&quot;,
-        &quot;news_filter_reason&quot;: &quot;low catalyst score (max 0/5)&quot;
-      },
-      &quot;tape&quot;: {
-        &quot;ticker&quot;: &quot;SDA&quot;,
-        &quot;valid&quot;: true,
-        &quot;stale&quot;: false,
-        &quot;no_move&quot;: false,
-        &quot;tape_score&quot;: 8.0,
-        &quot;rvol&quot;: 2.75,
-        &quot;volume_indicator&quot;: &quot;high&quot;,
-        &quot;volume&quot;: 28529230,
-        &quot;adv&quot;: 10373181,
-        &quot;recent_pct_of_adv&quot;: 275.03,
-        &quot;volume_acceleration&quot;: -0.878,
-        &quot;price_velocity_pct&quot;: 2.64,
-        &quot;buy_pressure_pct&quot;: 55.38,
-        &quot;large_bar_count&quot;: 149,
-        &quot;vwap_distance_pct&quot;: 10.924,
-        &quot;recent_volume&quot;: 28529230,
-        &quot;prior_volume&quot;: 0,
-        &quot;median_range&quot;: 0.0059,
-        &quot;last_price&quot;: 0.3363,
-        &quot;vwap&quot;: 0.30317982990928255,
-        &quot;last_trade_time&quot;: &quot;2026-12-11T00:55:32.764000+00:00&quot;,
-        &quot;stale_age_seconds&quot;: 24
-      },
-      &quot;date&quot;: &quot;2026-12-11&quot;,
-      &quot;time&quot;: &quot;11:55:57&quot;,
-      &quot;skip_news_check&quot;: true,
-      &quot;red_flag&quot;: false,
-      &quot;previous_price&quot;: 0.52
     }
   ],
   &quot;pre_market_results&quot;: [
     {
+      &quot;ticker&quot;: &quot;YSXT&quot;,
+      &quot;name&quot;: &quot;YSX Tech. Co, Ltd&quot;,
+      &quot;status&quot;: &quot;ALERT&quot;,
+      &quot;source&quot;: &quot;regular&quot;,
+      &quot;price&quot;: 4.16,
+      &quot;change_pct&quot;: 24.55,
+      &quot;volume&quot;: 47082753,
+      &quot;market_cap&quot;: 106487550.0,
+      &quot;float_shares&quot;: 13412682,
+      &quot;country&quot;: &quot;China / Cayman-China&quot;,
+      &quot;cap_size&quot;: &quot;micro-cap&quot;,
+      &quot;is_penny_stock&quot;: false,
+      &quot;scan_reason&quot;: &quot;Passed filters&quot;,
+      &quot;scan_passed&quot;: true,
+      &quot;sec_filings&quot;: &quot;&quot;,
+      &quot;result&quot;: &quot;+24.6% · Entry $4.16 · T1 $4.33 · T2 $4.41 · T3 $4.58&quot;,
+      &quot;plan&quot;: {
+        &quot;valid&quot;: true,
+        &quot;ticker&quot;: &quot;YSXT&quot;,
+        &quot;entry&quot;: 4.16,
+        &quot;stop&quot;: 4.0768,
+        &quot;targets&quot;: {
+          &quot;t1&quot;: 4.3264,
+          &quot;t2&quot;: 4.4096,
+          &quot;t3&quot;: 4.576
+        },
+        &quot;risk_per_share&quot;: 0.0832,
+        &quot;risk_amount&quot;: 20.0,
+        &quot;daily_risk_budget&quot;: 60.0,
+        &quot;risk_unit_label&quot;: &quot;R = $20.0 (3% daily ÷ 3 trades)&quot;,
+        &quot;shares&quot;: 72,
+        &quot;position_value&quot;: 299.52,
+        &quot;risk_reward&quot;: 2.0,
+        &quot;confidence&quot;: &quot;MED&quot;,
+        &quot;strategy&quot;: &quot;Demand zone + candlestick confirmation scalp&quot;,
+        &quot;exit_rules&quot;: {
+          &quot;momentum_based&quot;: true,
+          &quot;time_based&quot;: false,
+          &quot;trail_breakeven_at&quot;: &quot;+1%&quot;,
+          &quot;hard_stop&quot;: &quot;$4.0768&quot;
+        }
+      },
+      &quot;ta&quot;: {
+        &quot;valid&quot;: false,
+        &quot;error&quot;: &quot;No bar data&quot;
+      },
+      &quot;news&quot;: {
+        &quot;ticker&quot;: &quot;YSXT&quot;,
+        &quot;total_items&quot;: 20,
+        &quot;scored_items&quot;: [
+          {
+            &quot;title&quot;: &quot;Why Is Penny Stock YSX Tech (YSXT) up 470% Today?&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;6h ago · 10 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-10T18:03:30.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Thursday&#39;s Intraday Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;7h ago · 10 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-10T17:06:15.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Dow Tumbles 500 Points; US Inflation Rate Holds At 3.7%&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;10h ago · 10 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-10T14:49:57.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;11 Consumer Discretionary Stocks Moving In Wednesday&#39;s Intraday Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;1d ago · 09 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-09T17:05:49.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Tuesday&#39;s Intraday Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;2d ago · 08 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-08T17:05:47.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Weekly Report: what happened at YSXT last week (1130-1204)?&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;3d ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T09:50:07.653+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          }
+        ],
+        &quot;headlines&quot;: [
+          {
+            &quot;title&quot;: &quot;Why Is Penny Stock YSX Tech (YSXT) up 470% Today?&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;6h ago · 10 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-10T18:03:30.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Thursday&#39;s Intraday Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;7h ago · 10 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-10T17:06:15.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Dow Tumbles 500 Points; US Inflation Rate Holds At 3.7%&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;10h ago · 10 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-10T14:49:57.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;11 Consumer Discretionary Stocks Moving In Wednesday&#39;s Intraday Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;1d ago · 09 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-09T17:05:49.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Tuesday&#39;s Intraday Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;2d ago · 08 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-08T17:05:47.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Weekly Report: what happened at YSXT last week (1130-1204)?&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;3d ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T09:50:07.653+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          }
+        ],
+        &quot;red_flags&quot;: [],
+        &quot;max_score&quot;: 0,
+        &quot;avg_score&quot;: 0.0,
+        &quot;catalyst_confirmed&quot;: false,
+        &quot;high_impact_count&quot;: 0,
+        &quot;top_headline&quot;: &quot;Why Is Penny Stock YSX Tech (YSXT) up 470% Today?&quot;,
+        &quot;news_filter_reason&quot;: &quot;low catalyst score (max 0/5)&quot;
+      },
+      &quot;tape&quot;: {
+        &quot;ticker&quot;: &quot;YSXT&quot;,
+        &quot;valid&quot;: true,
+        &quot;stale&quot;: false,
+        &quot;no_move&quot;: false,
+        &quot;tape_score&quot;: 8.0,
+        &quot;rvol&quot;: 65.09,
+        &quot;volume_indicator&quot;: &quot;high&quot;,
+        &quot;volume&quot;: 47082753,
+        &quot;adv&quot;: 723385,
+        &quot;recent_pct_of_adv&quot;: 6508.67,
+        &quot;volume_acceleration&quot;: -1.0,
+        &quot;price_velocity_pct&quot;: 21.793,
+        &quot;buy_pressure_pct&quot;: 48.14,
+        &quot;large_bar_count&quot;: 63,
+        &quot;vwap_distance_pct&quot;: 30.752,
+        &quot;recent_volume&quot;: 47082753,
+        &quot;prior_volume&quot;: 0,
+        &quot;median_range&quot;: 0.14,
+        &quot;last_price&quot;: 3.34,
+        &quot;vwap&quot;: 2.554448951977862,
+        &quot;last_trade_time&quot;: &quot;2026-12-11T00:56:34.285000+00:00&quot;,
+        &quot;stale_age_seconds&quot;: 22
+      },
+      &quot;date&quot;: &quot;2026-12-11&quot;,
+      &quot;time&quot;: &quot;11:56:57&quot;,
+      &quot;skip_news_check&quot;: true,
+      &quot;red_flag&quot;: false,
+      &quot;previous_price&quot;: 4.15
+    },
+    {
+      &quot;ticker&quot;: &quot;SDA&quot;,
+      &quot;name&quot;: &quot;SunCar Technology Group Inc.&quot;,
+      &quot;status&quot;: &quot;ALERT&quot;,
+      &quot;source&quot;: &quot;regular&quot;,
+      &quot;price&quot;: 0.503,
+      &quot;change_pct&quot;: 49.63,
+      &quot;volume&quot;: 28555050,
+      &quot;market_cap&quot;: 33632553.19,
+      &quot;float_shares&quot;: 33274661,
+      &quot;country&quot;: &quot;China / Cayman-China&quot;,
+      &quot;cap_size&quot;: &quot;nano-cap&quot;,
+      &quot;is_penny_stock&quot;: true,
+      &quot;scan_reason&quot;: &quot;Passed filters&quot;,
+      &quot;scan_passed&quot;: true,
+      &quot;sec_filings&quot;: &quot;&quot;,
+      &quot;result&quot;: &quot;+49.6% · Entry $0.50 · T1 $0.52 · T2 $0.53 · T3 $0.55&quot;,
+      &quot;plan&quot;: {
+        &quot;valid&quot;: true,
+        &quot;ticker&quot;: &quot;SDA&quot;,
+        &quot;entry&quot;: 0.503,
+        &quot;stop&quot;: 0.4929,
+        &quot;targets&quot;: {
+          &quot;t1&quot;: 0.5232,
+          &quot;t2&quot;: 0.5333,
+          &quot;t3&quot;: 0.5535
+        },
+        &quot;risk_per_share&quot;: 0.0101,
+        &quot;risk_amount&quot;: 20.0,
+        &quot;daily_risk_budget&quot;: 60.0,
+        &quot;risk_unit_label&quot;: &quot;R = $20.0 (3% daily ÷ 3 trades)&quot;,
+        &quot;shares&quot;: 596,
+        &quot;position_value&quot;: 299.79,
+        &quot;risk_reward&quot;: 2.0,
+        &quot;confidence&quot;: &quot;MED&quot;,
+        &quot;strategy&quot;: &quot;Demand zone + candlestick confirmation scalp&quot;,
+        &quot;exit_rules&quot;: {
+          &quot;momentum_based&quot;: true,
+          &quot;time_based&quot;: false,
+          &quot;trail_breakeven_at&quot;: &quot;+1%&quot;,
+          &quot;hard_stop&quot;: &quot;$0.4929&quot;
+        }
+      },
+      &quot;ta&quot;: {
+        &quot;valid&quot;: false,
+        &quot;error&quot;: &quot;No bar data&quot;
+      },
+      &quot;news&quot;: {
+        &quot;ticker&quot;: &quot;SDA&quot;,
+        &quot;total_items&quot;: 20,
+        &quot;scored_items&quot;: [
+          {
+            &quot;title&quot;: &quot;SunCar Technology Group reports 9M results&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;6h ago · 10 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-10T18:20:30.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Thursday&#39;s Intraday Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;7h ago · 10 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-10T17:06:15.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;SunCar Tech Gr Q3 Sales $149.929M Beat $139.519M Estimate&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;12h ago · 10 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-10T12:38:55.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Thursday&#39;s Pre-Market Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;12h ago · 10 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-10T12:05:48.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Wednesday&#39;s Pre-Market Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;1d ago · 09 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-09T12:05:47.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Weekly Report: what happened at SDA last week (1130-1204)?&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;3d ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T10:26:54.708+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;SunCar Shareholders Approve Conditional Share Consolidation and Capital Increase&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;6d ago · 04 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-04T21:28:48.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          }
+        ],
+        &quot;headlines&quot;: [
+          {
+            &quot;title&quot;: &quot;SunCar Technology Group reports 9M results&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;6h ago · 10 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-10T18:20:30.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Thursday&#39;s Intraday Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;7h ago · 10 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-10T17:06:15.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;SunCar Tech Gr Q3 Sales $149.929M Beat $139.519M Estimate&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;12h ago · 10 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-10T12:38:55.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Thursday&#39;s Pre-Market Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;12h ago · 10 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-10T12:05:48.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Wednesday&#39;s Pre-Market Session&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;1d ago · 09 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-09T12:05:47.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;Weekly Report: what happened at SDA last week (1130-1204)?&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;3d ago · 07 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-07T10:26:54.708+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          },
+          {
+            &quot;title&quot;: &quot;SunCar Shareholders Approve Conditional Share Consolidation and Capital Increase&quot;,
+            &quot;source&quot;: &quot;Webull&quot;,
+            &quot;time&quot;: &quot;6d ago · 04 Dec&quot;,
+            &quot;raw_time&quot;: &quot;2026-12-04T21:28:48.000+0000&quot;,
+            &quot;url&quot;: &quot;&quot;,
+            &quot;score&quot;: 0,
+            &quot;keywords&quot;: []
+          }
+        ],
+        &quot;red_flags&quot;: [],
+        &quot;max_score&quot;: 0,
+        &quot;avg_score&quot;: 0.0,
+        &quot;catalyst_confirmed&quot;: false,
+        &quot;high_impact_count&quot;: 0,
+        &quot;top_headline&quot;: &quot;SunCar Technology Group reports 9M results&quot;,
+        &quot;news_filter_reason&quot;: &quot;low catalyst score (max 0/5)&quot;
+      },
+      &quot;tape&quot;: {
+        &quot;ticker&quot;: &quot;SDA&quot;,
+        &quot;valid&quot;: true,
+        &quot;stale&quot;: false,
+        &quot;no_move&quot;: false,
+        &quot;tape_score&quot;: 8.0,
+        &quot;rvol&quot;: 2.75,
+        &quot;volume_indicator&quot;: &quot;high&quot;,
+        &quot;volume&quot;: 28555050,
+        &quot;adv&quot;: 10373181,
+        &quot;recent_pct_of_adv&quot;: 275.28,
+        &quot;volume_acceleration&quot;: -0.878,
+        &quot;price_velocity_pct&quot;: 1.234,
+        &quot;buy_pressure_pct&quot;: 55.43,
+        &quot;large_bar_count&quot;: 150,
+        &quot;vwap_distance_pct&quot;: 10.924,
+        &quot;recent_volume&quot;: 28555050,
+        &quot;prior_volume&quot;: 0,
+        &quot;median_range&quot;: 0.0059,
+        &quot;last_price&quot;: 0.3363,
+        &quot;vwap&quot;: 0.30317982990928255,
+        &quot;last_trade_time&quot;: &quot;2026-12-11T00:56:32.945000+00:00&quot;,
+        &quot;stale_age_seconds&quot;: 24
+      },
+      &quot;date&quot;: &quot;2026-12-11&quot;,
+      &quot;time&quot;: &quot;11:56:57&quot;,
+      &quot;skip_news_check&quot;: true,
+      &quot;red_flag&quot;: false,
+      &quot;previous_price&quot;: 0.497
+    },
+    {
       &quot;ticker&quot;: &quot;NXL&quot;,
       &quot;name&quot;: &quot;Nexalin Tech&quot;,
       &quot;status&quot;: &quot;ALERT&quot;,
       &quot;source&quot;: &quot;regular&quot;,
-      &quot;price&quot;: 2.0,
-      &quot;change_pct&quot;: 14.940000000000001,
-      &quot;volume&quot;: 19775394,
+      &quot;price&quot;: 1.992,
+      &quot;change_pct&quot;: 14.469999999999999,
+      &quot;volume&quot;: 19779701,
       &quot;market_cap&quot;: 2151614.4,
       &quot;float_shares&quot;: 985309,
       &quot;country&quot;: &quot;United States&quot;,
@@ -2169,23 +2587,23 @@
       &quot;scan_reason&quot;: &quot;Passed filters&quot;,
       &quot;scan_passed&quot;: true,
       &quot;sec_filings&quot;: &quot;8-K (Dec 10), S-1 (Dec 08), 8-K (Dec 04)&quot;,
-      &quot;result&quot;: &quot;+14.9% · Entry $2.00 · T1 $2.08 · T2 $2.12 · T3 $2.20&quot;,
+      &quot;result&quot;: &quot;+14.5% · Entry $1.99 · T1 $2.07 · T2 $2.11 · T3 $2.19&quot;,
       &quot;plan&quot;: {
         &quot;valid&quot;: true,
         &quot;ticker&quot;: &quot;NXL&quot;,
-        &quot;entry&quot;: 2.0,
-        &quot;stop&quot;: 1.96,
+        &quot;entry&quot;: 1.992,
+        &quot;stop&quot;: 1.9522,
         &quot;targets&quot;: {
-          &quot;t1&quot;: 2.08,
-          &quot;t2&quot;: 2.12,
-          &quot;t3&quot;: 2.2
+          &quot;t1&quot;: 2.0716,
+          &quot;t2&quot;: 2.1114,
+          &quot;t3&quot;: 2.191
         },
-        &quot;risk_per_share&quot;: 0.04,
+        &quot;risk_per_share&quot;: 0.0398,
         &quot;risk_amount&quot;: 20.0,
         &quot;daily_risk_budget&quot;: 60.0,
         &quot;risk_unit_label&quot;: &quot;R = $20.0 (3% daily ÷ 3 trades)&quot;,
         &quot;shares&quot;: 150,
-        &quot;position_value&quot;: 300.0,
+        &quot;position_value&quot;: 298.8,
         &quot;risk_reward&quot;: 2.0,
         &quot;confidence&quot;: &quot;MED&quot;,
         &quot;strategy&quot;: &quot;Demand zone + candlestick confirmation scalp&quot;,
@@ -2193,7 +2611,7 @@
           &quot;momentum_based&quot;: true,
           &quot;time_based&quot;: false,
           &quot;trail_breakeven_at&quot;: &quot;+1%&quot;,
-          &quot;hard_stop&quot;: &quot;$1.96&quot;
+          &quot;hard_stop&quot;: &quot;$1.9522&quot;
         }
       },
       &quot;ta&quot;: {
@@ -2390,445 +2808,27 @@
         &quot;tape_score&quot;: 8.0,
         &quot;rvol&quot;: 15.04,
         &quot;volume_indicator&quot;: &quot;high&quot;,
-        &quot;volume&quot;: 19775394,
+        &quot;volume&quot;: 19779701,
         &quot;adv&quot;: 1315041,
-        &quot;recent_pct_of_adv&quot;: 1503.79,
-        &quot;volume_acceleration&quot;: -0.878,
-        &quot;price_velocity_pct&quot;: 1.499,
-        &quot;buy_pressure_pct&quot;: 52.4,
-        &quot;large_bar_count&quot;: 176,
+        &quot;recent_pct_of_adv&quot;: 1504.11,
+        &quot;volume_acceleration&quot;: -0.879,
+        &quot;price_velocity_pct&quot;: 0.571,
+        &quot;buy_pressure_pct&quot;: 52.48,
+        &quot;large_bar_count&quot;: 177,
         &quot;vwap_distance_pct&quot;: 22.511,
-        &quot;recent_volume&quot;: 19775394,
+        &quot;recent_volume&quot;: 19779701,
         &quot;prior_volume&quot;: 0,
         &quot;median_range&quot;: 0.02,
         &quot;last_price&quot;: 1.74,
         &quot;vwap&quot;: 1.420282819716692,
-        &quot;last_trade_time&quot;: &quot;2026-12-11T00:55:32.950000+00:00&quot;,
-        &quot;stale_age_seconds&quot;: 23
+        &quot;last_trade_time&quot;: &quot;2026-12-11T00:56:25.255000+00:00&quot;,
+        &quot;stale_age_seconds&quot;: 32
       },
       &quot;date&quot;: &quot;2026-12-11&quot;,
-      &quot;time&quot;: &quot;11:55:57&quot;,
+      &quot;time&quot;: &quot;11:56:57&quot;,
       &quot;skip_news_check&quot;: true,
       &quot;red_flag&quot;: true,
       &quot;previous_price&quot;: 2.0
-    },
-    {
-      &quot;ticker&quot;: &quot;YSXT&quot;,
-      &quot;name&quot;: &quot;YSX Tech. Co, Ltd&quot;,
-      &quot;status&quot;: &quot;ALERT&quot;,
-      &quot;source&quot;: &quot;regular&quot;,
-      &quot;price&quot;: 4.15,
-      &quot;change_pct&quot;: 24.25,
-      &quot;volume&quot;: 47075268,
-      &quot;market_cap&quot;: 106487550.0,
-      &quot;float_shares&quot;: 13412682,
-      &quot;country&quot;: &quot;China / Cayman-China&quot;,
-      &quot;cap_size&quot;: &quot;micro-cap&quot;,
-      &quot;is_penny_stock&quot;: false,
-      &quot;scan_reason&quot;: &quot;Passed filters&quot;,
-      &quot;scan_passed&quot;: true,
-      &quot;sec_filings&quot;: &quot;&quot;,
-      &quot;result&quot;: &quot;+24.2% · Entry $4.15 · T1 $4.32 · T2 $4.40 · T3 $4.57&quot;,
-      &quot;plan&quot;: {
-        &quot;valid&quot;: true,
-        &quot;ticker&quot;: &quot;YSXT&quot;,
-        &quot;entry&quot;: 4.15,
-        &quot;stop&quot;: 4.067,
-        &quot;targets&quot;: {
-          &quot;t1&quot;: 4.316,
-          &quot;t2&quot;: 4.399,
-          &quot;t3&quot;: 4.565
-        },
-        &quot;risk_per_share&quot;: 0.083,
-        &quot;risk_amount&quot;: 20.0,
-        &quot;daily_risk_budget&quot;: 60.0,
-        &quot;risk_unit_label&quot;: &quot;R = $20.0 (3% daily ÷ 3 trades)&quot;,
-        &quot;shares&quot;: 72,
-        &quot;position_value&quot;: 298.8,
-        &quot;risk_reward&quot;: 2.0,
-        &quot;confidence&quot;: &quot;MED&quot;,
-        &quot;strategy&quot;: &quot;Demand zone + candlestick confirmation scalp&quot;,
-        &quot;exit_rules&quot;: {
-          &quot;momentum_based&quot;: true,
-          &quot;time_based&quot;: false,
-          &quot;trail_breakeven_at&quot;: &quot;+1%&quot;,
-          &quot;hard_stop&quot;: &quot;$4.067&quot;
-        }
-      },
-      &quot;ta&quot;: {
-        &quot;valid&quot;: false,
-        &quot;error&quot;: &quot;No bar data&quot;
-      },
-      &quot;news&quot;: {
-        &quot;ticker&quot;: &quot;YSXT&quot;,
-        &quot;total_items&quot;: 20,
-        &quot;scored_items&quot;: [
-          {
-            &quot;title&quot;: &quot;Why Is Penny Stock YSX Tech (YSXT) up 470% Today?&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;6h ago · 10 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-10T18:03:30.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Thursday&#39;s Intraday Session&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;7h ago · 10 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-10T17:06:15.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;Dow Tumbles 500 Points; US Inflation Rate Holds At 3.7%&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;10h ago · 10 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-10T14:49:57.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;11 Consumer Discretionary Stocks Moving In Wednesday&#39;s Intraday Session&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;1d ago · 09 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-09T17:05:49.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Tuesday&#39;s Intraday Session&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;2d ago · 08 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-08T17:05:47.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;Weekly Report: what happened at YSXT last week (1130-1204)?&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;3d ago · 07 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-07T09:50:07.653+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          }
-        ],
-        &quot;headlines&quot;: [
-          {
-            &quot;title&quot;: &quot;Why Is Penny Stock YSX Tech (YSXT) up 470% Today?&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;6h ago · 10 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-10T18:03:30.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Thursday&#39;s Intraday Session&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;7h ago · 10 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-10T17:06:15.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;Dow Tumbles 500 Points; US Inflation Rate Holds At 3.7%&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;10h ago · 10 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-10T14:49:57.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;11 Consumer Discretionary Stocks Moving In Wednesday&#39;s Intraday Session&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;1d ago · 09 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-09T17:05:49.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Tuesday&#39;s Intraday Session&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;2d ago · 08 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-08T17:05:47.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;Weekly Report: what happened at YSXT last week (1130-1204)?&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;3d ago · 07 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-07T09:50:07.653+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          }
-        ],
-        &quot;red_flags&quot;: [],
-        &quot;max_score&quot;: 0,
-        &quot;avg_score&quot;: 0.0,
-        &quot;catalyst_confirmed&quot;: false,
-        &quot;high_impact_count&quot;: 0,
-        &quot;top_headline&quot;: &quot;Why Is Penny Stock YSX Tech (YSXT) up 470% Today?&quot;,
-        &quot;news_filter_reason&quot;: &quot;low catalyst score (max 0/5)&quot;
-      },
-      &quot;tape&quot;: {
-        &quot;ticker&quot;: &quot;YSXT&quot;,
-        &quot;valid&quot;: true,
-        &quot;stale&quot;: false,
-        &quot;no_move&quot;: false,
-        &quot;tape_score&quot;: 8.0,
-        &quot;rvol&quot;: 65.08,
-        &quot;volume_indicator&quot;: &quot;high&quot;,
-        &quot;volume&quot;: 47075268,
-        &quot;adv&quot;: 723385,
-        &quot;recent_pct_of_adv&quot;: 6507.64,
-        &quot;volume_acceleration&quot;: -1.0,
-        &quot;price_velocity_pct&quot;: 21.793,
-        &quot;buy_pressure_pct&quot;: 48.22,
-        &quot;large_bar_count&quot;: 63,
-        &quot;vwap_distance_pct&quot;: 30.752,
-        &quot;recent_volume&quot;: 47075268,
-        &quot;prior_volume&quot;: 0,
-        &quot;median_range&quot;: 0.14,
-        &quot;last_price&quot;: 3.34,
-        &quot;vwap&quot;: 2.554448951977862,
-        &quot;last_trade_time&quot;: &quot;2026-12-11T00:55:26.587000+00:00&quot;,
-        &quot;stale_age_seconds&quot;: 30
-      },
-      &quot;date&quot;: &quot;2026-12-11&quot;,
-      &quot;time&quot;: &quot;11:55:57&quot;,
-      &quot;skip_news_check&quot;: true,
-      &quot;red_flag&quot;: false,
-      &quot;previous_price&quot;: 4.15
-    },
-    {
-      &quot;ticker&quot;: &quot;SDA&quot;,
-      &quot;name&quot;: &quot;SunCar Technology Group Inc.&quot;,
-      &quot;status&quot;: &quot;ALERT&quot;,
-      &quot;source&quot;: &quot;regular&quot;,
-      &quot;price&quot;: 0.497,
-      &quot;change_pct&quot;: 47.73,
-      &quot;volume&quot;: 28529230,
-      &quot;market_cap&quot;: 33632553.19,
-      &quot;float_shares&quot;: 33274661,
-      &quot;country&quot;: &quot;China / Cayman-China&quot;,
-      &quot;cap_size&quot;: &quot;nano-cap&quot;,
-      &quot;is_penny_stock&quot;: true,
-      &quot;scan_reason&quot;: &quot;Passed filters&quot;,
-      &quot;scan_passed&quot;: true,
-      &quot;sec_filings&quot;: &quot;&quot;,
-      &quot;result&quot;: &quot;+47.7% · Entry $0.50 · T1 $0.52 · T2 $0.53 · T3 $0.55&quot;,
-      &quot;plan&quot;: {
-        &quot;valid&quot;: true,
-        &quot;ticker&quot;: &quot;SDA&quot;,
-        &quot;entry&quot;: 0.497,
-        &quot;stop&quot;: 0.4871,
-        &quot;targets&quot;: {
-          &quot;t1&quot;: 0.5168,
-          &quot;t2&quot;: 0.5267,
-          &quot;t3&quot;: 0.5465
-        },
-        &quot;risk_per_share&quot;: 0.0099,
-        &quot;risk_amount&quot;: 20.0,
-        &quot;daily_risk_budget&quot;: 60.0,
-        &quot;risk_unit_label&quot;: &quot;R = $20.0 (3% daily ÷ 3 trades)&quot;,
-        &quot;shares&quot;: 603,
-        &quot;position_value&quot;: 299.69,
-        &quot;risk_reward&quot;: 2.0,
-        &quot;confidence&quot;: &quot;MED&quot;,
-        &quot;strategy&quot;: &quot;Demand zone + candlestick confirmation scalp&quot;,
-        &quot;exit_rules&quot;: {
-          &quot;momentum_based&quot;: true,
-          &quot;time_based&quot;: false,
-          &quot;trail_breakeven_at&quot;: &quot;+1%&quot;,
-          &quot;hard_stop&quot;: &quot;$0.4871&quot;
-        }
-      },
-      &quot;ta&quot;: {
-        &quot;valid&quot;: false,
-        &quot;error&quot;: &quot;No bar data&quot;
-      },
-      &quot;news&quot;: {
-        &quot;ticker&quot;: &quot;SDA&quot;,
-        &quot;total_items&quot;: 20,
-        &quot;scored_items&quot;: [
-          {
-            &quot;title&quot;: &quot;SunCar Technology Group reports 9M results&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;6h ago · 10 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-10T18:20:30.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Thursday&#39;s Intraday Session&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;7h ago · 10 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-10T17:06:15.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;SunCar Tech Gr Q3 Sales $149.929M Beat $139.519M Estimate&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;12h ago · 10 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-10T12:38:55.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Thursday&#39;s Pre-Market Session&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;12h ago · 10 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-10T12:05:48.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Wednesday&#39;s Pre-Market Session&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;1d ago · 09 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-09T12:05:47.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;Weekly Report: what happened at SDA last week (1130-1204)?&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;3d ago · 07 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-07T10:26:54.708+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;SunCar Shareholders Approve Conditional Share Consolidation and Capital Increase&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;6d ago · 04 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-04T21:28:48.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          }
-        ],
-        &quot;headlines&quot;: [
-          {
-            &quot;title&quot;: &quot;SunCar Technology Group reports 9M results&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;6h ago · 10 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-10T18:20:30.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Thursday&#39;s Intraday Session&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;7h ago · 10 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-10T17:06:15.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;SunCar Tech Gr Q3 Sales $149.929M Beat $139.519M Estimate&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;12h ago · 10 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-10T12:38:55.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Thursday&#39;s Pre-Market Session&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;12h ago · 10 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-10T12:05:48.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Wednesday&#39;s Pre-Market Session&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;1d ago · 09 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-09T12:05:47.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;Weekly Report: what happened at SDA last week (1130-1204)?&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;3d ago · 07 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-07T10:26:54.708+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          },
-          {
-            &quot;title&quot;: &quot;SunCar Shareholders Approve Conditional Share Consolidation and Capital Increase&quot;,
-            &quot;source&quot;: &quot;Webull&quot;,
-            &quot;time&quot;: &quot;6d ago · 04 Dec&quot;,
-            &quot;raw_time&quot;: &quot;2026-12-04T21:28:48.000+0000&quot;,
-            &quot;url&quot;: &quot;&quot;,
-            &quot;score&quot;: 0,
-            &quot;keywords&quot;: []
-          }
-        ],
-        &quot;red_flags&quot;: [],
-        &quot;max_score&quot;: 0,
-        &quot;avg_score&quot;: 0.0,
-        &quot;catalyst_confirmed&quot;: false,
-        &quot;high_impact_count&quot;: 0,
-        &quot;top_headline&quot;: &quot;SunCar Technology Group reports 9M results&quot;,
-        &quot;news_filter_reason&quot;: &quot;low catalyst score (max 0/5)&quot;
-      },
-      &quot;tape&quot;: {
-        &quot;ticker&quot;: &quot;SDA&quot;,
-        &quot;valid&quot;: true,
-        &quot;stale&quot;: false,
-        &quot;no_move&quot;: false,
-        &quot;tape_score&quot;: 8.0,
-        &quot;rvol&quot;: 2.75,
-        &quot;volume_indicator&quot;: &quot;high&quot;,
-        &quot;volume&quot;: 28529230,
-        &quot;adv&quot;: 10373181,
-        &quot;recent_pct_of_adv&quot;: 275.03,
-        &quot;volume_acceleration&quot;: -0.878,
-        &quot;price_velocity_pct&quot;: 2.64,
-        &quot;buy_pressure_pct&quot;: 55.38,
-        &quot;large_bar_count&quot;: 149,
-        &quot;vwap_distance_pct&quot;: 10.924,
-        &quot;recent_volume&quot;: 28529230,
-        &quot;prior_volume&quot;: 0,
-        &quot;median_range&quot;: 0.0059,
-        &quot;last_price&quot;: 0.3363,
-        &quot;vwap&quot;: 0.30317982990928255,
-        &quot;last_trade_time&quot;: &quot;2026-12-11T00:55:32.764000+00:00&quot;,
-        &quot;stale_age_seconds&quot;: 24
-      },
-      &quot;date&quot;: &quot;2026-12-11&quot;,
-      &quot;time&quot;: &quot;11:55:57&quot;,
-      &quot;skip_news_check&quot;: true,
-      &quot;red_flag&quot;: false,
-      &quot;previous_price&quot;: 0.52
     }
   ],
   &quot;pre_market_watchlist&quot;: [],
@@ -17388,32 +17388,13 @@
       &quot;reason_note&quot;: &quot;bounce_research&quot;
     },
     {
-      &quot;ticker&quot;: &quot;YXT&quot;,
-      &quot;name&quot;: &quot;YXT.COM GROUP HOLDING LIMITED&quot;,
-      &quot;status&quot;: &quot;BOUNCE&quot;,
-      &quot;source&quot;: &quot;bounce&quot;,
-      &quot;price&quot;: 1.17,
-      &quot;change_pct&quot;: -10.0,
-      &quot;volume&quot;: 10323288,
-      &quot;market_cap&quot;: 8593345.8,
-      &quot;float_shares&quot;: 3061009,
-      &quot;country&quot;: &quot;China / Cayman-China&quot;,
-      &quot;cap_size&quot;: &quot;nano-cap&quot;,
-      &quot;is_penny_stock&quot;: false,
-      &quot;scan_reason&quot;: &quot;Bounce candidate&quot;,
-      &quot;scan_passed&quot;: true,
-      &quot;sec_filings&quot;: &quot;&quot;,
-      &quot;result&quot;: &quot;Bounce candidate&quot;,
-      &quot;reason_note&quot;: &quot;bounce_research&quot;
-    },
-    {
       &quot;ticker&quot;: &quot;AURE&quot;,
       &quot;name&quot;: &quot;Aurelion Inc&quot;,
       &quot;status&quot;: &quot;BOUNCE&quot;,
       &quot;source&quot;: &quot;bounce&quot;,
-      &quot;price&quot;: 0.693,
-      &quot;change_pct&quot;: -9.28,
-      &quot;volume&quot;: 7457689,
+      &quot;price&quot;: 0.68,
+      &quot;change_pct&quot;: -10.979999999999999,
+      &quot;volume&quot;: 7457846,
       &quot;market_cap&quot;: 26480258.91,
       &quot;float_shares&quot;: 31293369,
       &quot;country&quot;: &quot;China / Hong Kong&quot;,
@@ -17424,42 +17405,61 @@
       &quot;sec_filings&quot;: &quot;&quot;,
       &quot;result&quot;: &quot;Bounce candidate&quot;,
       &quot;reason_note&quot;: &quot;bounce_research&quot;
+    },
+    {
+      &quot;ticker&quot;: &quot;YXT&quot;,
+      &quot;name&quot;: &quot;YXT.COM GROUP HOLDING LIMITED&quot;,
+      &quot;status&quot;: &quot;BOUNCE&quot;,
+      &quot;source&quot;: &quot;bounce&quot;,
+      &quot;price&quot;: 1.17,
+      &quot;change_pct&quot;: -10.0,
+      &quot;volume&quot;: 10324580,
+      &quot;market_cap&quot;: 8593345.8,
+      &quot;float_shares&quot;: 3061009,
+      &quot;country&quot;: &quot;China / Cayman-China&quot;,
+      &quot;cap_size&quot;: &quot;nano-cap&quot;,
+      &quot;is_penny_stock&quot;: false,
+      &quot;scan_reason&quot;: &quot;Bounce candidate&quot;,
+      &quot;scan_passed&quot;: true,
+      &quot;sec_filings&quot;: &quot;&quot;,
+      &quot;result&quot;: &quot;Bounce candidate&quot;,
+      &quot;reason_note&quot;: &quot;bounce_research&quot;
     }
   ],
   &quot;losers_scanned&quot;: 50,
   &quot;active_plan&quot;: {
-    &quot;ticker&quot;: &quot;NXL&quot;,
-    &quot;name&quot;: &quot;Nexalin Tech&quot;,
+    &quot;ticker&quot;: &quot;YSXT&quot;,
+    &quot;name&quot;: &quot;YSX Tech. Co, Ltd&quot;,
     &quot;status&quot;: &quot;ALERT&quot;,
     &quot;source&quot;: &quot;regular&quot;,
-    &quot;price&quot;: 2.0,
-    &quot;change_pct&quot;: 14.940000000000001,
-    &quot;volume&quot;: 19775394,
-    &quot;market_cap&quot;: 2151614.4,
-    &quot;float_shares&quot;: 985309,
-    &quot;country&quot;: &quot;United States&quot;,
-    &quot;cap_size&quot;: &quot;nano-cap&quot;,
+    &quot;price&quot;: 4.16,
+    &quot;change_pct&quot;: 24.55,
+    &quot;volume&quot;: 47082753,
+    &quot;market_cap&quot;: 106487550.0,
+    &quot;float_shares&quot;: 13412682,
+    &quot;country&quot;: &quot;China / Cayman-China&quot;,
+    &quot;cap_size&quot;: &quot;micro-cap&quot;,
     &quot;is_penny_stock&quot;: false,
     &quot;scan_reason&quot;: &quot;Passed filters&quot;,
     &quot;scan_passed&quot;: true,
-    &quot;sec_filings&quot;: &quot;8-K (Dec 10), S-1 (Dec 08), 8-K (Dec 04)&quot;,
-    &quot;result&quot;: &quot;+14.9% · Entry $2.00 · T1 $2.08 · T2 $2.12 · T3 $2.20&quot;,
+    &quot;sec_filings&quot;: &quot;&quot;,
+    &quot;result&quot;: &quot;+24.6% · Entry $4.16 · T1 $4.33 · T2 $4.41 · T3 $4.58&quot;,
     &quot;plan&quot;: {
       &quot;valid&quot;: true,
-      &quot;ticker&quot;: &quot;NXL&quot;,
-      &quot;entry&quot;: 2.0,
-      &quot;stop&quot;: 1.96,
+      &quot;ticker&quot;: &quot;YSXT&quot;,
+      &quot;entry&quot;: 4.16,
+      &quot;stop&quot;: 4.0768,
       &quot;targets&quot;: {
-        &quot;t1&quot;: 2.08,
-        &quot;t2&quot;: 2.12,
-        &quot;t3&quot;: 2.2
+        &quot;t1&quot;: 4.3264,
+        &quot;t2&quot;: 4.4096,
+        &quot;t3&quot;: 4.576
       },
-      &quot;risk_per_share&quot;: 0.04,
+      &quot;risk_per_share&quot;: 0.0832,
       &quot;risk_amount&quot;: 20.0,
       &quot;daily_risk_budget&quot;: 60.0,
       &quot;risk_unit_label&quot;: &quot;R = $20.0 (3% daily ÷ 3 trades)&quot;,
-      &quot;shares&quot;: 150,
-      &quot;position_value&quot;: 300.0,
+      &quot;shares&quot;: 72,
+      &quot;position_value&quot;: 299.52,
       &quot;risk_reward&quot;: 2.0,
       &quot;confidence&quot;: &quot;MED&quot;,
       &quot;strategy&quot;: &quot;Demand zone + candlestick confirmation scalp&quot;,
@@ -17467,7 +17467,7 @@
         &quot;momentum_based&quot;: true,
         &quot;time_based&quot;: false,
         &quot;trail_breakeven_at&quot;: &quot;+1%&quot;,
-        &quot;hard_stop&quot;: &quot;$1.96&quot;
+        &quot;hard_stop&quot;: &quot;$4.0768&quot;
       }
     },
     &quot;ta&quot;: {
@@ -17475,86 +17475,59 @@
       &quot;error&quot;: &quot;No bar data&quot;
     },
     &quot;news&quot;: {
-      &quot;ticker&quot;: &quot;NXL&quot;,
+      &quot;ticker&quot;: &quot;YSXT&quot;,
       &quot;total_items&quot;: 20,
       &quot;scored_items&quot;: [
         {
-          &quot;title&quot;: &quot;Wednesday&#39;s Biotech And Small-Cap Movers: APUS +42%, NXL +39%, VNDA +35%, BIOA +29%&quot;,
+          &quot;title&quot;: &quot;Why Is Penny Stock YSX Tech (YSXT) up 470% Today?&quot;,
           &quot;source&quot;: &quot;Webull&quot;,
-          &quot;time&quot;: &quot;5h ago · 10 Dec&quot;,
-          &quot;raw_time&quot;: &quot;2026-12-10T19:17:19.000+0000&quot;,
+          &quot;time&quot;: &quot;6h ago · 10 Dec&quot;,
+          &quot;raw_time&quot;: &quot;2026-12-10T18:03:30.000+0000&quot;,
           &quot;url&quot;: &quot;&quot;,
           &quot;score&quot;: 0,
           &quot;keywords&quot;: []
         },
         {
-          &quot;title&quot;: &quot;Nexalin Technology, Inc. Amends Scope of Work with Curavit for Pivotal HALO™ Clarity Insomnia Trial, Revising Study Budget to $1.85 million&quot;,
+          &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Thursday&#39;s Intraday Session&quot;,
           &quot;source&quot;: &quot;Webull&quot;,
-          &quot;time&quot;: &quot;8h ago · 10 Dec&quot;,
-          &quot;raw_time&quot;: &quot;2026-12-10T16:08:37.000+0000&quot;,
+          &quot;time&quot;: &quot;7h ago · 10 Dec&quot;,
+          &quot;raw_time&quot;: &quot;2026-12-10T17:06:15.000+0000&quot;,
           &quot;url&quot;: &quot;&quot;,
           &quot;score&quot;: 0,
           &quot;keywords&quot;: []
         },
         {
-          &quot;title&quot;: &quot;Nexalin submits FDA-informed protocol for pivotal HALO Clarity insomnia trial&quot;,
+          &quot;title&quot;: &quot;Dow Tumbles 500 Points; US Inflation Rate Holds At 3.7%&quot;,
           &quot;source&quot;: &quot;Webull&quot;,
           &quot;time&quot;: &quot;10h ago · 10 Dec&quot;,
-          &quot;raw_time&quot;: &quot;2026-12-10T14:26:07.000+0000&quot;,
+          &quot;raw_time&quot;: &quot;2026-12-10T14:49:57.000+0000&quot;,
           &quot;url&quot;: &quot;&quot;,
           &quot;score&quot;: 0,
           &quot;keywords&quot;: []
         },
         {
-          &quot;title&quot;: &quot;12 Health Care Stocks Moving In Thursday&#39;s Pre-Market Session&quot;,
-          &quot;source&quot;: &quot;Webull&quot;,
-          &quot;time&quot;: &quot;12h ago · 10 Dec&quot;,
-          &quot;raw_time&quot;: &quot;2026-12-10T12:05:47.000+0000&quot;,
-          &quot;url&quot;: &quot;&quot;,
-          &quot;score&quot;: 0,
-          &quot;keywords&quot;: []
-        },
-        {
-          &quot;title&quot;: &quot;12 Health Care Stocks Moving In Wednesday&#39;s Pre-Market Session&quot;,
+          &quot;title&quot;: &quot;11 Consumer Discretionary Stocks Moving In Wednesday&#39;s Intraday Session&quot;,
           &quot;source&quot;: &quot;Webull&quot;,
           &quot;time&quot;: &quot;1d ago · 09 Dec&quot;,
-          &quot;raw_time&quot;: &quot;2026-12-09T12:05:47.000+0000&quot;,
+          &quot;raw_time&quot;: &quot;2026-12-09T17:05:49.000+0000&quot;,
           &quot;url&quot;: &quot;&quot;,
           &quot;score&quot;: 0,
           &quot;keywords&quot;: []
         },
         {
-          &quot;title&quot;: &quot;Why AeroVironment Shares Are Trading Higher By Over 15%; Here Are 20 Stocks Moving Premarket&quot;,
-          &quot;source&quot;: &quot;Webull&quot;,
-          &quot;time&quot;: &quot;1d ago · 09 Dec&quot;,
-          &quot;raw_time&quot;: &quot;2026-12-09T09:55:40.000+0000&quot;,
-          &quot;url&quot;: &quot;&quot;,
-          &quot;score&quot;: 0,
-          &quot;keywords&quot;: []
-        },
-        {
-          &quot;title&quot;: &quot;Nexalin Technology files to sell 3.6M shares of common stock&quot;,
+          &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Tuesday&#39;s Intraday Session&quot;,
           &quot;source&quot;: &quot;Webull&quot;,
           &quot;time&quot;: &quot;2d ago · 08 Dec&quot;,
-          &quot;raw_time&quot;: &quot;2026-12-08T21:16:06.000+0000&quot;,
+          &quot;raw_time&quot;: &quot;2026-12-08T17:05:47.000+0000&quot;,
           &quot;url&quot;: &quot;&quot;,
           &quot;score&quot;: 0,
           &quot;keywords&quot;: []
         },
         {
-          &quot;title&quot;: &quot;Weekly Report: what happened at NXL last week (1130-1204)?&quot;,
+          &quot;title&quot;: &quot;Weekly Report: what happened at YSXT last week (1130-1204)?&quot;,
           &quot;source&quot;: &quot;Webull&quot;,
           &quot;time&quot;: &quot;3d ago · 07 Dec&quot;,
-          &quot;raw_time&quot;: &quot;2026-12-07T10:18:40.077+0000&quot;,
-          &quot;url&quot;: &quot;&quot;,
-          &quot;score&quot;: 0,
-          &quot;keywords&quot;: []
-        },
-        {
-          &quot;title&quot;: &quot;Nexalin Technology Adjourns Special Meeting, Reschedules Vote&quot;,
-          &quot;source&quot;: &quot;Webull&quot;,
-          &quot;time&quot;: &quot;6d ago · 04 Dec&quot;,
-          &quot;raw_time&quot;: &quot;2026-12-04T22:00:55.000+0000&quot;,
+          &quot;raw_time&quot;: &quot;2026-12-07T09:50:07.653+0000&quot;,
           &quot;url&quot;: &quot;&quot;,
           &quot;score&quot;: 0,
           &quot;keywords&quot;: []
@@ -17562,129 +17535,97 @@
       ],
       &quot;headlines&quot;: [
         {
-          &quot;title&quot;: &quot;Wednesday&#39;s Biotech And Small-Cap Movers: APUS +42%, NXL +39%, VNDA +35%, BIOA +29%&quot;,
+          &quot;title&quot;: &quot;Why Is Penny Stock YSX Tech (YSXT) up 470% Today?&quot;,
           &quot;source&quot;: &quot;Webull&quot;,
-          &quot;time&quot;: &quot;5h ago · 10 Dec&quot;,
-          &quot;raw_time&quot;: &quot;2026-12-10T19:17:19.000+0000&quot;,
+          &quot;time&quot;: &quot;6h ago · 10 Dec&quot;,
+          &quot;raw_time&quot;: &quot;2026-12-10T18:03:30.000+0000&quot;,
           &quot;url&quot;: &quot;&quot;,
           &quot;score&quot;: 0,
           &quot;keywords&quot;: []
         },
         {
-          &quot;title&quot;: &quot;Nexalin Technology, Inc. Amends Scope of Work with Curavit for Pivotal HALO™ Clarity Insomnia Trial, Revising Study Budget to $1.85 million&quot;,
+          &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Thursday&#39;s Intraday Session&quot;,
           &quot;source&quot;: &quot;Webull&quot;,
-          &quot;time&quot;: &quot;8h ago · 10 Dec&quot;,
-          &quot;raw_time&quot;: &quot;2026-12-10T16:08:37.000+0000&quot;,
+          &quot;time&quot;: &quot;7h ago · 10 Dec&quot;,
+          &quot;raw_time&quot;: &quot;2026-12-10T17:06:15.000+0000&quot;,
           &quot;url&quot;: &quot;&quot;,
           &quot;score&quot;: 0,
           &quot;keywords&quot;: []
         },
         {
-          &quot;title&quot;: &quot;Nexalin submits FDA-informed protocol for pivotal HALO Clarity insomnia trial&quot;,
+          &quot;title&quot;: &quot;Dow Tumbles 500 Points; US Inflation Rate Holds At 3.7%&quot;,
           &quot;source&quot;: &quot;Webull&quot;,
           &quot;time&quot;: &quot;10h ago · 10 Dec&quot;,
-          &quot;raw_time&quot;: &quot;2026-12-10T14:26:07.000+0000&quot;,
+          &quot;raw_time&quot;: &quot;2026-12-10T14:49:57.000+0000&quot;,
           &quot;url&quot;: &quot;&quot;,
           &quot;score&quot;: 0,
           &quot;keywords&quot;: []
         },
         {
-          &quot;title&quot;: &quot;12 Health Care Stocks Moving In Thursday&#39;s Pre-Market Session&quot;,
-          &quot;source&quot;: &quot;Webull&quot;,
-          &quot;time&quot;: &quot;12h ago · 10 Dec&quot;,
-          &quot;raw_time&quot;: &quot;2026-12-10T12:05:47.000+0000&quot;,
-          &quot;url&quot;: &quot;&quot;,
-          &quot;score&quot;: 0,
-          &quot;keywords&quot;: []
-        },
-        {
-          &quot;title&quot;: &quot;12 Health Care Stocks Moving In Wednesday&#39;s Pre-Market Session&quot;,
+          &quot;title&quot;: &quot;11 Consumer Discretionary Stocks Moving In Wednesday&#39;s Intraday Session&quot;,
           &quot;source&quot;: &quot;Webull&quot;,
           &quot;time&quot;: &quot;1d ago · 09 Dec&quot;,
-          &quot;raw_time&quot;: &quot;2026-12-09T12:05:47.000+0000&quot;,
+          &quot;raw_time&quot;: &quot;2026-12-09T17:05:49.000+0000&quot;,
           &quot;url&quot;: &quot;&quot;,
           &quot;score&quot;: 0,
           &quot;keywords&quot;: []
         },
         {
-          &quot;title&quot;: &quot;Why AeroVironment Shares Are Trading Higher By Over 15%; Here Are 20 Stocks Moving Premarket&quot;,
-          &quot;source&quot;: &quot;Webull&quot;,
-          &quot;time&quot;: &quot;1d ago · 09 Dec&quot;,
-          &quot;raw_time&quot;: &quot;2026-12-09T09:55:40.000+0000&quot;,
-          &quot;url&quot;: &quot;&quot;,
-          &quot;score&quot;: 0,
-          &quot;keywords&quot;: []
-        },
-        {
-          &quot;title&quot;: &quot;Nexalin Technology files to sell 3.6M shares of common stock&quot;,
+          &quot;title&quot;: &quot;12 Consumer Discretionary Stocks Moving In Tuesday&#39;s Intraday Session&quot;,
           &quot;source&quot;: &quot;Webull&quot;,
           &quot;time&quot;: &quot;2d ago · 08 Dec&quot;,
-          &quot;raw_time&quot;: &quot;2026-12-08T21:16:06.000+0000&quot;,
+          &quot;raw_time&quot;: &quot;2026-12-08T17:05:47.000+0000&quot;,
           &quot;url&quot;: &quot;&quot;,
           &quot;score&quot;: 0,
           &quot;keywords&quot;: []
         },
         {
-          &quot;title&quot;: &quot;Weekly Report: what happened at NXL last week (1130-1204)?&quot;,
+          &quot;title&quot;: &quot;Weekly Report: what happened at YSXT last week (1130-1204)?&quot;,
           &quot;source&quot;: &quot;Webull&quot;,
           &quot;time&quot;: &quot;3d ago · 07 Dec&quot;,
-          &quot;raw_time&quot;: &quot;2026-12-07T10:18:40.077+0000&quot;,
-          &quot;url&quot;: &quot;&quot;,
-          &quot;score&quot;: 0,
-          &quot;keywords&quot;: []
-        },
-        {
-          &quot;title&quot;: &quot;Nexalin Technology Adjourns Special Meeting, Reschedules Vote&quot;,
-          &quot;source&quot;: &quot;Webull&quot;,
-          &quot;time&quot;: &quot;6d ago · 04 Dec&quot;,
-          &quot;raw_time&quot;: &quot;2026-12-04T22:00:55.000+0000&quot;,
+          &quot;raw_time&quot;: &quot;2026-12-07T09:50:07.653+0000&quot;,
           &quot;url&quot;: &quot;&quot;,
           &quot;score&quot;: 0,
           &quot;keywords&quot;: []
         }
       ],
-      &quot;red_flags&quot;: [
-        {
-          &quot;title&quot;: &quot;*Nexalin Technology Offering Up to 3.6M Shrs and 3.6M Warrants&quot;,
-          &quot;flag&quot;: &quot;offering&quot;
-        }
-      ],
+      &quot;red_flags&quot;: [],
       &quot;max_score&quot;: 0,
       &quot;avg_score&quot;: 0.0,
       &quot;catalyst_confirmed&quot;: false,
       &quot;high_impact_count&quot;: 0,
-      &quot;top_headline&quot;: &quot;Wednesday&#39;s Biotech And Small-Cap Movers: APUS +42%, NXL +39%, VNDA +35%, BIOA +29%&quot;,
-      &quot;news_filter_reason&quot;: &quot;news red flags; low catalyst score (max 0/5); red flags: offering&quot;
+      &quot;top_headline&quot;: &quot;Why Is Penny Stock YSX Tech (YSXT) up 470% Today?&quot;,
+      &quot;news_filter_reason&quot;: &quot;low catalyst score (max 0/5)&quot;
     },
     &quot;tape&quot;: {
-      &quot;ticker&quot;: &quot;NXL&quot;,
+      &quot;ticker&quot;: &quot;YSXT&quot;,
       &quot;valid&quot;: true,
       &quot;stale&quot;: false,
       &quot;no_move&quot;: false,
       &quot;tape_score&quot;: 8.0,
-      &quot;rvol&quot;: 15.04,
+      &quot;rvol&quot;: 65.09,
       &quot;volume_indicator&quot;: &quot;high&quot;,
-      &quot;volume&quot;: 19775394,
-      &quot;adv&quot;: 1315041,
-      &quot;recent_pct_of_adv&quot;: 1503.79,
-      &quot;volume_acceleration&quot;: -0.878,
-      &quot;price_velocity_pct&quot;: 1.499,
-      &quot;buy_pressure_pct&quot;: 52.4,
-      &quot;large_bar_count&quot;: 176,
-      &quot;vwap_distance_pct&quot;: 22.511,
-      &quot;recent_volume&quot;: 19775394,
+      &quot;volume&quot;: 47082753,
+      &quot;adv&quot;: 723385,
+      &quot;recent_pct_of_adv&quot;: 6508.67,
+      &quot;volume_acceleration&quot;: -1.0,
+      &quot;price_velocity_pct&quot;: 21.793,
+      &quot;buy_pressure_pct&quot;: 48.14,
+      &quot;large_bar_count&quot;: 63,
+      &quot;vwap_distance_pct&quot;: 30.752,
+      &quot;recent_volume&quot;: 47082753,
       &quot;prior_volume&quot;: 0,
-      &quot;median_range&quot;: 0.02,
-      &quot;last_price&quot;: 1.74,
-      &quot;vwap&quot;: 1.420282819716692,
-      &quot;last_trade_time&quot;: &quot;2026-12-11T00:55:32.950000+00:00&quot;,
-      &quot;stale_age_seconds&quot;: 23
+      &quot;median_range&quot;: 0.14,
+      &quot;last_price&quot;: 3.34,
+      &quot;vwap&quot;: 2.554448951977862,
+      &quot;last_trade_time&quot;: &quot;2026-12-11T00:56:34.285000+00:00&quot;,
+      &quot;stale_age_seconds&quot;: 22
     },
     &quot;date&quot;: &quot;2026-12-11&quot;,
-    &quot;time&quot;: &quot;11:55:57&quot;,
+    &quot;time&quot;: &quot;11:56:57&quot;,
     &quot;skip_news_check&quot;: true,
-    &quot;red_flag&quot;: true,
-    &quot;previous_price&quot;: 2.0
+    &quot;red_flag&quot;: false,
+    &quot;previous_price&quot;: 4.15
   },
   &quot;total_candidates&quot;: 3,
   &quot;alerts_generated&quot;: 3,
@@ -17692,10 +17633,10 @@
     {
       &quot;ticker&quot;: &quot;SDA&quot;,
       &quot;name&quot;: &quot;SunCar Technology Group Inc.&quot;,
-      &quot;price&quot;: 0.497,
-      &quot;change_pct&quot;: 47.73,
-      &quot;volume&quot;: 28529230,
-      &quot;rvol&quot;: 14.950647905097245,
+      &quot;price&quot;: 0.503,
+      &quot;change_pct&quot;: 49.63,
+      &quot;volume&quot;: 28555050,
+      &quot;rvol&quot;: 14.964178790049612,
       &quot;market_cap&quot;: 33632553.19,
       &quot;float_shares&quot;: 33274661,
       &quot;cap_size&quot;: &quot;nano-cap&quot;,
@@ -17707,25 +17648,25 @@
     {
       &quot;ticker&quot;: &quot;PASW&quot;,
       &quot;name&quot;: &quot;Ping An Biomedical&quot;,
-      &quot;price&quot;: 1.089,
-      &quot;change_pct&quot;: 45.21,
-      &quot;volume&quot;: 23798,
-      &quot;rvol&quot;: 0.4463826833980455,
+      &quot;price&quot;: 1.02,
+      &quot;change_pct&quot;: 35.980000000000004,
+      &quot;volume&quot;: 26223,
+      &quot;rvol&quot;: 0.4918687749704575,
       &quot;market_cap&quot;: 2346256.54,
       &quot;float_shares&quot;: 2481380,
       &quot;cap_size&quot;: &quot;nano-cap&quot;,
       &quot;is_penny_stock&quot;: false,
       &quot;country&quot;: &quot;China / Hong Kong&quot;,
       &quot;passed&quot;: false,
-      &quot;reason&quot;: &quot;Filtered: tiny rvol 0.4x, tiny avg $vol, tiny vol/float 0.01x, vol 23,798, vol/float 0.01x < 0.1x, avg $vol $0.1M < $2.0M&quot;
+      &quot;reason&quot;: &quot;Filtered: tiny rvol 0.5x, tiny avg $vol, tiny vol/float 0.01x, vol 26,223, vol/float 0.01x < 0.1x, avg $vol $0.1M < $2.0M&quot;
     },
     {
       &quot;ticker&quot;: &quot;YSXT&quot;,
       &quot;name&quot;: &quot;YSX Tech. Co, Ltd&quot;,
-      &quot;price&quot;: 4.15,
-      &quot;change_pct&quot;: 24.25,
-      &quot;volume&quot;: 47075268,
-      &quot;rvol&quot;: 8.330979848611516,
+      &quot;price&quot;: 4.16,
+      &quot;change_pct&quot;: 24.55,
+      &quot;volume&quot;: 47082753,
+      &quot;rvol&quot;: 8.332304480139198,
       &quot;market_cap&quot;: 106487550.0,
       &quot;float_shares&quot;: 13412682,
       &quot;cap_size&quot;: &quot;micro-cap&quot;,
@@ -17748,21 +17689,6 @@
       &quot;country&quot;: &quot;United States&quot;,
       &quot;passed&quot;: false,
       &quot;reason&quot;: &quot;Filtered: vol 36,447, vol/float 0.00x < 0.1x, avg $vol $0.0M < $0.2M&quot;
-    },
-    {
-      &quot;ticker&quot;: &quot;WTF&quot;,
-      &quot;name&quot;: &quot;Waton Financial Limited&quot;,
-      &quot;price&quot;: 1.3,
-      &quot;change_pct&quot;: 18.94,
-      &quot;volume&quot;: 43409,
-      &quot;rvol&quot;: 0.5651183378030047,
-      &quot;market_cap&quot;: 52723556.9,
-      &quot;float_shares&quot;: 6348268,
-      &quot;cap_size&quot;: &quot;micro-cap&quot;,
-      &quot;is_penny_stock&quot;: false,
-      &quot;country&quot;: &quot;China / Hong Kong&quot;,
-      &quot;passed&quot;: false,
-      &quot;reason&quot;: &quot;Filtered: vol 43,409, vol/float 0.01x < 0.1x, avg $vol $0.1M < $0.2M&quot;
     },
     {
       &quot;ticker&quot;: &quot;GOAI&quot;,
@@ -17840,21 +17766,6 @@
       &quot;reason&quot;: &quot;Filtered: tiny price $0.847, tiny rvol 0.3x, tiny avg $vol, tiny vol/float 0.00x, vol 10,380, vol/float 0.00x < 0.1x, avg $vol $0.0M < $2.0M&quot;
     },
     {
-      &quot;ticker&quot;: &quot;NXL&quot;,
-      &quot;name&quot;: &quot;Nexalin Tech&quot;,
-      &quot;price&quot;: 2.0,
-      &quot;change_pct&quot;: 14.940000000000001,
-      &quot;volume&quot;: 19775394,
-      &quot;rvol&quot;: 8.779917277289792,
-      &quot;market_cap&quot;: 2151614.4,
-      &quot;float_shares&quot;: 985309,
-      &quot;cap_size&quot;: &quot;nano-cap&quot;,
-      &quot;is_penny_stock&quot;: false,
-      &quot;country&quot;: &quot;United States&quot;,
-      &quot;passed&quot;: true,
-      &quot;reason&quot;: &quot;Passed filters&quot;
-    },
-    {
       &quot;ticker&quot;: &quot;BGDE&quot;,
       &quot;name&quot;: &quot;Big Digital Energy Inc&quot;,
       &quot;price&quot;: 2.18,
@@ -17868,6 +17779,21 @@
       &quot;country&quot;: &quot;United States&quot;,
       &quot;passed&quot;: false,
       &quot;reason&quot;: &quot;Filtered: vol/float 0.02x < 0.1x&quot;
+    },
+    {
+      &quot;ticker&quot;: &quot;NXL&quot;,
+      &quot;name&quot;: &quot;Nexalin Tech&quot;,
+      &quot;price&quot;: 1.992,
+      &quot;change_pct&quot;: 14.469999999999999,
+      &quot;volume&quot;: 19779701,
+      &quot;rvol&quot;: 8.781829507393187,
+      &quot;market_cap&quot;: 2151614.4,
+      &quot;float_shares&quot;: 985309,
+      &quot;cap_size&quot;: &quot;nano-cap&quot;,
+      &quot;is_penny_stock&quot;: false,
+      &quot;country&quot;: &quot;United States&quot;,
+      &quot;passed&quot;: true,
+      &quot;reason&quot;: &quot;Passed filters&quot;
     },
     {
       &quot;ticker&quot;: &quot;SFIX&quot;,
@@ -17988,6 +17914,21 @@
       &quot;country&quot;: &quot;United States&quot;,
       &quot;passed&quot;: false,
       &quot;reason&quot;: &quot;Filtered: vol/float 0.08x < 0.1x&quot;
+    },
+    {
+      &quot;ticker&quot;: &quot;YHGJ&quot;,
+      &quot;name&quot;: &quot;Yunhong Green&quot;,
+      &quot;price&quot;: 3.59,
+      &quot;change_pct&quot;: 10.97,
+      &quot;volume&quot;: 523665,
+      &quot;rvol&quot;: 5.249037729040536,
+      &quot;market_cap&quot;: 8440904.34,
+      &quot;float_shares&quot;: 306395,
+      &quot;cap_size&quot;: &quot;nano-cap&quot;,
+      &quot;is_penny_stock&quot;: false,
+      &quot;country&quot;: &quot;United States&quot;,
+      &quot;passed&quot;: false,
+      &quot;reason&quot;: &quot;Filtered: tiny avg $vol, avg $vol $0.4M < $2.0M&quot;
     }
   ],
   &quot;all_losers&quot;: [
@@ -18007,12 +17948,27 @@
       &quot;reason&quot;: &quot;Filtered: price $0.440, mktcap $3.6M, move -32.3%&quot;
     },
     {
+      &quot;ticker&quot;: &quot;REFR&quot;,
+      &quot;name&quot;: &quot;Research Frontiers Inc&quot;,
+      &quot;price&quot;: 0.075,
+      &quot;change_pct&quot;: -31.97,
+      &quot;volume&quot;: 17515293,
+      &quot;rvol&quot;: 6.591454095984869,
+      &quot;market_cap&quot;: 3849403.57,
+      &quot;float_shares&quot;: 29519518,
+      &quot;cap_size&quot;: &quot;nano-cap&quot;,
+      &quot;is_penny_stock&quot;: true,
+      &quot;country&quot;: &quot;United States&quot;,
+      &quot;passed&quot;: false,
+      &quot;reason&quot;: &quot;Filtered: price $0.075, mktcap $3.8M, move -32.0%&quot;
+    },
+    {
       &quot;ticker&quot;: &quot;YFOR&quot;,
       &quot;name&quot;: &quot;Yyforce Inc&quot;,
       &quot;price&quot;: 0.714,
       &quot;change_pct&quot;: -29.99,
-      &quot;volume&quot;: 544404,
-      &quot;rvol&quot;: 1.3720308377038561,
+      &quot;volume&quot;: 544438,
+      &quot;rvol&quot;: 1.3721165259950552,
       &quot;market_cap&quot;: 1641058.62,
       &quot;float_shares&quot;: 1426784,
       &quot;cap_size&quot;: &quot;nano-cap&quot;,
@@ -18020,21 +17976,6 @@
       &quot;country&quot;: &quot;Singapore&quot;,
       &quot;passed&quot;: false,
       &quot;reason&quot;: &quot;Filtered: mktcap $1.6M&quot;
-    },
-    {
-      &quot;ticker&quot;: &quot;REFR&quot;,
-      &quot;name&quot;: &quot;Research Frontiers Inc&quot;,
-      &quot;price&quot;: 0.084,
-      &quot;change_pct&quot;: -25.240000000000002,
-      &quot;volume&quot;: 17511483,
-      &quot;rvol&quot;: 6.590020295242529,
-      &quot;market_cap&quot;: 3849403.57,
-      &quot;float_shares&quot;: 29519518,
-      &quot;cap_size&quot;: &quot;nano-cap&quot;,
-      &quot;is_penny_stock&quot;: true,
-      &quot;country&quot;: &quot;United States&quot;,
-      &quot;passed&quot;: false,
-      &quot;reason&quot;: &quot;Filtered: price $0.084, mktcap $3.8M&quot;
     },
     {
       &quot;ticker&quot;: &quot;OPTU&quot;,
@@ -18085,9 +18026,9 @@
       &quot;ticker&quot;: &quot;OLOX&quot;,
       &quot;name&quot;: &quot;Olenox Industries Inc&quot;,
       &quot;price&quot;: 0.19,
-      &quot;change_pct&quot;: -17.53,
-      &quot;volume&quot;: 661631271,
-      &quot;rvol&quot;: 7.197346739114212,
+      &quot;change_pct&quot;: -19.23,
+      &quot;volume&quot;: 661655268,
+      &quot;rvol&quot;: 7.197607782896858,
       &quot;market_cap&quot;: 1770416.18,
       &quot;float_shares&quot;: 7348779,
       &quot;cap_size&quot;: &quot;nano-cap&quot;,
@@ -18095,21 +18036,6 @@
       &quot;country&quot;: &quot;United States&quot;,
       &quot;passed&quot;: false,
       &quot;reason&quot;: &quot;Filtered: price $0.190, mktcap $1.8M&quot;
-    },
-    {
-      &quot;ticker&quot;: &quot;HPAI&quot;,
-      &quot;name&quot;: &quot;Helport AI Ltd&quot;,
-      &quot;price&quot;: 0.177,
-      &quot;change_pct&quot;: -16.03,
-      &quot;volume&quot;: 11071224,
-      &quot;rvol&quot;: 9.004662874878305,
-      &quot;market_cap&quot;: 8386171.78,
-      &quot;float_shares&quot;: 20153171,
-      &quot;cap_size&quot;: &quot;nano-cap&quot;,
-      &quot;is_penny_stock&quot;: true,
-      &quot;country&quot;: &quot;Singapore&quot;,
-      &quot;passed&quot;: false,
-      &quot;reason&quot;: &quot;Filtered: price $0.177&quot;
     },
     {
       &quot;ticker&quot;: &quot;APUS&quot;,
@@ -18127,6 +18053,21 @@
       &quot;reason&quot;: &quot;Bounce candidate&quot;
     },
     {
+      &quot;ticker&quot;: &quot;TOPP&quot;,
+      &quot;name&quot;: &quot;Toppoint Holdings Inc.&quot;,
+      &quot;price&quot;: 0.781,
+      &quot;change_pct&quot;: -14.67,
+      &quot;volume&quot;: 133645660,
+      &quot;rvol&quot;: 5.261598520421157,
+      &quot;market_cap&quot;: 4544800.0,
+      &quot;float_shares&quot;: 2300000,
+      &quot;cap_size&quot;: &quot;nano-cap&quot;,
+      &quot;is_penny_stock&quot;: true,
+      &quot;country&quot;: &quot;United States&quot;,
+      &quot;passed&quot;: false,
+      &quot;reason&quot;: &quot;Filtered: mktcap $4.5M&quot;
+    },
+    {
       &quot;ticker&quot;: &quot;PHOS&quot;,
       &quot;name&quot;: &quot;First Phosphate&quot;,
       &quot;price&quot;: 8.76,
@@ -18140,21 +18081,6 @@
       &quot;country&quot;: &quot;Canada&quot;,
       &quot;passed&quot;: false,
       &quot;reason&quot;: &quot;Filtered: vol 17,699, vol/float 0.00x&quot;
-    },
-    {
-      &quot;ticker&quot;: &quot;TOPP&quot;,
-      &quot;name&quot;: &quot;Toppoint Holdings Inc.&quot;,
-      &quot;price&quot;: 0.78,
-      &quot;change_pct&quot;: -15.22,
-      &quot;volume&quot;: 133644674,
-      &quot;rvol&quot;: 5.261559701830706,
-      &quot;market_cap&quot;: 4544800.0,
-      &quot;float_shares&quot;: 2300000,
-      &quot;cap_size&quot;: &quot;nano-cap&quot;,
-      &quot;is_penny_stock&quot;: true,
-      &quot;country&quot;: &quot;United States&quot;,
-      &quot;passed&quot;: false,
-      &quot;reason&quot;: &quot;Filtered: mktcap $4.5M&quot;
     },
     {
       &quot;ticker&quot;: &quot;GSIW&quot;,
@@ -18187,6 +18113,21 @@
       &quot;reason&quot;: &quot;Filtered: mktcap $2.1M, rvol 0.1x, vol 84,247, vol/float 0.16x&quot;
     },
     {
+      &quot;ticker&quot;: &quot;INV&quot;,
+      &quot;name&quot;: &quot;Innventure, Inc.&quot;,
+      &quot;price&quot;: 0.081,
+      &quot;change_pct&quot;: -12.389999999999999,
+      &quot;volume&quot;: 82102797,
+      &quot;rvol&quot;: 0.31804140967265393,
+      &quot;market_cap&quot;: 9632417.11,
+      &quot;float_shares&quot;: 69650618,
+      &quot;cap_size&quot;: &quot;nano-cap&quot;,
+      &quot;is_penny_stock&quot;: true,
+      &quot;country&quot;: &quot;United States&quot;,
+      &quot;passed&quot;: false,
+      &quot;reason&quot;: &quot;Filtered: price $0.081, rvol 0.3x, float 69.7M&quot;
+    },
+    {
       &quot;ticker&quot;: &quot;EDBL&quot;,
       &quot;name&quot;: &quot;Edible Garden AG Inc&quot;,
       &quot;price&quot;: 1.82,
@@ -18215,6 +18156,21 @@
       &quot;country&quot;: &quot;United States&quot;,
       &quot;passed&quot;: false,
       &quot;reason&quot;: &quot;Filtered: rvol 0.4x, vol 4,519, vol/float 0.00x&quot;
+    },
+    {
+      &quot;ticker&quot;: &quot;AURE&quot;,
+      &quot;name&quot;: &quot;Aurelion Inc&quot;,
+      &quot;price&quot;: 0.68,
+      &quot;change_pct&quot;: -10.979999999999999,
+      &quot;volume&quot;: 7457846,
+      &quot;rvol&quot;: 2.9391475901881363,
+      &quot;market_cap&quot;: 26480258.91,
+      &quot;float_shares&quot;: 31293369,
+      &quot;cap_size&quot;: &quot;nano-cap&quot;,
+      &quot;is_penny_stock&quot;: true,
+      &quot;country&quot;: &quot;China / Hong Kong&quot;,
+      &quot;passed&quot;: true,
+      &quot;reason&quot;: &quot;Bounce candidate&quot;
     },
     {
       &quot;ticker&quot;: &quot;ARKR&quot;,
@@ -18251,8 +18207,8 @@
       &quot;name&quot;: &quot;YXT.COM GROUP HOLDING LIMITED&quot;,
       &quot;price&quot;: 1.17,
       &quot;change_pct&quot;: -10.0,
-      &quot;volume&quot;: 10323288,
-      &quot;rvol&quot;: 8.01363125438591,
+      &quot;volume&quot;: 10324580,
+      &quot;rvol&quot;: 8.014634191781502,
       &quot;market_cap&quot;: 8593345.8,
       &quot;float_shares&quot;: 3061009,
       &quot;cap_size&quot;: &quot;nano-cap&quot;,
@@ -18260,21 +18216,6 @@
       &quot;country&quot;: &quot;China / Cayman-China&quot;,
       &quot;passed&quot;: true,
       &quot;reason&quot;: &quot;Bounce candidate&quot;
-    },
-    {
-      &quot;ticker&quot;: &quot;INV&quot;,
-      &quot;name&quot;: &quot;Innventure, Inc.&quot;,
-      &quot;price&quot;: 0.083,
-      &quot;change_pct&quot;: -10.0,
-      &quot;volume&quot;: 82093662,
-      &quot;rvol&quot;: 0.3180060234448576,
-      &quot;market_cap&quot;: 9632417.11,
-      &quot;float_shares&quot;: 69650618,
-      &quot;cap_size&quot;: &quot;nano-cap&quot;,
-      &quot;is_penny_stock&quot;: true,
-      &quot;country&quot;: &quot;United States&quot;,
-      &quot;passed&quot;: false,
-      &quot;reason&quot;: &quot;Filtered: price $0.083, rvol 0.3x, float 69.7M&quot;
     },
     {
       &quot;ticker&quot;: &quot;TANH&quot;,
@@ -18292,57 +18233,27 @@
       &quot;reason&quot;: &quot;Filtered: price $25.500, rvol 0.1x, vol 8,641, vol/float 0.01x&quot;
     },
     {
-      &quot;ticker&quot;: &quot;AZI&quot;,
-      &quot;name&quot;: &quot;Autozi Internet Technology (Global) Ltd.&quot;,
-      &quot;price&quot;: 0.188,
-      &quot;change_pct&quot;: -8.649999999999999,
-      &quot;volume&quot;: 23689315,
-      &quot;rvol&quot;: 2.6134918772552225,
-      &quot;market_cap&quot;: 13800813.31,
-      &quot;float_shares&quot;: 52768861,
+      &quot;ticker&quot;: &quot;HPAI&quot;,
+      &quot;name&quot;: &quot;Helport AI Ltd&quot;,
+      &quot;price&quot;: 0.19,
+      &quot;change_pct&quot;: -9.610000000000001,
+      &quot;volume&quot;: 11077724,
+      &quot;rvol&quot;: 9.009949581089533,
+      &quot;market_cap&quot;: 8386171.78,
+      &quot;float_shares&quot;: 20153171,
       &quot;cap_size&quot;: &quot;nano-cap&quot;,
       &quot;is_penny_stock&quot;: true,
-      &quot;country&quot;: &quot;China / Cayman-China&quot;,
+      &quot;country&quot;: &quot;Singapore&quot;,
       &quot;passed&quot;: false,
-      &quot;reason&quot;: &quot;Filtered: price $0.188, float 52.8M&quot;
-    },
-    {
-      &quot;ticker&quot;: &quot;LOBO&quot;,
-      &quot;name&quot;: &quot;LOBO&quot;,
-      &quot;price&quot;: 0.997,
-      &quot;change_pct&quot;: -9.36,
-      &quot;volume&quot;: 2519567,
-      &quot;rvol&quot;: 8.535754697165778,
-      &quot;market_cap&quot;: 1654613.4,
-      &quot;float_shares&quot;: 992691,
-      &quot;cap_size&quot;: &quot;nano-cap&quot;,
-      &quot;is_penny_stock&quot;: true,
-      &quot;country&quot;: &quot;China / Cayman-China&quot;,
-      &quot;passed&quot;: false,
-      &quot;reason&quot;: &quot;Filtered: mktcap $1.7M&quot;
-    },
-    {
-      &quot;ticker&quot;: &quot;AURE&quot;,
-      &quot;name&quot;: &quot;Aurelion Inc&quot;,
-      &quot;price&quot;: 0.693,
-      &quot;change_pct&quot;: -9.28,
-      &quot;volume&quot;: 7457689,
-      &quot;rvol&quot;: 2.9390857162674813,
-      &quot;market_cap&quot;: 26480258.91,
-      &quot;float_shares&quot;: 31293369,
-      &quot;cap_size&quot;: &quot;nano-cap&quot;,
-      &quot;is_penny_stock&quot;: true,
-      &quot;country&quot;: &quot;China / Hong Kong&quot;,
-      &quot;passed&quot;: true,
-      &quot;reason&quot;: &quot;Bounce candidate&quot;
+      &quot;reason&quot;: &quot;Filtered: price $0.190&quot;
     },
     {
       &quot;ticker&quot;: &quot;LICN&quot;,
       &quot;name&quot;: &quot;Lichen International&quot;,
       &quot;price&quot;: 1.8,
       &quot;change_pct&quot;: -9.09,
-      &quot;volume&quot;: 15474047,
-      &quot;rvol&quot;: 1.797713260842592,
+      &quot;volume&quot;: 15474065,
+      &quot;rvol&quot;: 1.7977153520110303,
       &quot;market_cap&quot;: 1430803.44,
       &quot;float_shares&quot;: 516513,
       &quot;cap_size&quot;: &quot;nano-cap&quot;,
@@ -18427,6 +18338,21 @@
       &quot;reason&quot;: &quot;Filtered: rvol 0.2x, vol 700, vol/float 0.00x&quot;
     },
     {
+      &quot;ticker&quot;: &quot;AZI&quot;,
+      &quot;name&quot;: &quot;Autozi Internet Technology (Global) Ltd.&quot;,
+      &quot;price&quot;: 0.19,
+      &quot;change_pct&quot;: -8.649999999999999,
+      &quot;volume&quot;: 23690402,
+      &quot;rvol&quot;: 2.6136117990710526,
+      &quot;market_cap&quot;: 13800813.31,
+      &quot;float_shares&quot;: 52768861,
+      &quot;cap_size&quot;: &quot;nano-cap&quot;,
+      &quot;is_penny_stock&quot;: true,
+      &quot;country&quot;: &quot;China / Cayman-China&quot;,
+      &quot;passed&quot;: false,
+      &quot;reason&quot;: &quot;Filtered: price $0.190, float 52.8M&quot;
+    },
+    {
       &quot;ticker&quot;: &quot;XHLD&quot;,
       &quot;name&quot;: &quot;TEN Holdings, Inc.&quot;,
       &quot;price&quot;: 0.96,
@@ -18472,12 +18398,27 @@
       &quot;reason&quot;: &quot;Filtered: price $0.278, mktcap $1.9M, rvol 0.1x&quot;
     },
     {
+      &quot;ticker&quot;: &quot;BVC&quot;,
+      &quot;name&quot;: &quot;BitVentures Limited&quot;,
+      &quot;price&quot;: 5.01,
+      &quot;change_pct&quot;: -8.41,
+      &quot;volume&quot;: 51363,
+      &quot;rvol&quot;: 2.72208384122105,
+      &quot;market_cap&quot;: 46410658.07,
+      &quot;float_shares&quot;: 715567,
+      &quot;cap_size&quot;: &quot;nano-cap&quot;,
+      &quot;is_penny_stock&quot;: false,
+      &quot;country&quot;: &quot;China / Hong Kong&quot;,
+      &quot;passed&quot;: false,
+      &quot;reason&quot;: &quot;Filtered: vol 51,363, vol/float 0.07x&quot;
+    },
+    {
       &quot;ticker&quot;: &quot;FUSE&quot;,
       &quot;name&quot;: &quot;FUSEMACHINES&quot;,
       &quot;price&quot;: 0.136,
       &quot;change_pct&quot;: -8.38,
-      &quot;volume&quot;: 5955056,
-      &quot;rvol&quot;: 19.446858814846745,
+      &quot;volume&quot;: 5955060,
+      &quot;rvol&quot;: 19.44687187726551,
       &quot;market_cap&quot;: 4813362.76,
       &quot;float_shares&quot;: 22172182,
       &quot;cap_size&quot;: &quot;nano-cap&quot;,
@@ -18502,17 +18443,32 @@
       &quot;reason&quot;: &quot;Filtered: price $0.427, vol/float 0.02x&quot;
     },
     {
+      &quot;ticker&quot;: &quot;RETO&quot;,
+      &quot;name&quot;: &quot;Reto Eco Solutions Inc&quot;,
+      &quot;price&quot;: 0.166,
+      &quot;change_pct&quot;: -8.24,
+      &quot;volume&quot;: 62841972,
+      &quot;rvol&quot;: 1.8277633189418454,
+      &quot;market_cap&quot;: 444217.86,
+      &quot;float_shares&quot;: 915526,
+      &quot;cap_size&quot;: &quot;nano-cap&quot;,
+      &quot;is_penny_stock&quot;: true,
+      &quot;country&quot;: &quot;China / Cayman-China&quot;,
+      &quot;passed&quot;: false,
+      &quot;reason&quot;: &quot;Filtered: price $0.166, mktcap $0.4M&quot;
+    },
+    {
       &quot;ticker&quot;: &quot;IMMP&quot;,
       &quot;name&quot;: &quot;Immutep&quot;,
       &quot;price&quot;: 2.663,
-      &quot;change_pct&quot;: -8.18,
+      &quot;change_pct&quot;: -8.172413793103452,
       &quot;volume&quot;: 42630,
       &quot;rvol&quot;: 1.120603543451974,
-      &quot;market_cap&quot;: 21374597.9,
-      &quot;float_shares&quot;: 7369696,
+      &quot;market_cap&quot;: 21374597.0,
+      &quot;float_shares&quot;: 7370551,
       &quot;cap_size&quot;: &quot;nano-cap&quot;,
       &quot;is_penny_stock&quot;: false,
-      &quot;country&quot;: &quot;Australia&quot;,
+      &quot;country&quot;: &quot;&quot;,
       &quot;passed&quot;: false,
       &quot;reason&quot;: &quot;Filtered: vol 42,630, vol/float 0.01x&quot;
     },
@@ -18650,24 +18606,50 @@
       &quot;country&quot;: &quot;&quot;,
       &quot;passed&quot;: false,
       &quot;reason&quot;: &quot;Filtered: mktcap $3.3M, move -7.3%, rvol 0.7x, vol 6,703, vol/float 0.01x&quot;
-    },
-    {
-      &quot;ticker&quot;: &quot;ONFO&quot;,
-      &quot;name&quot;: &quot;Onfolio Holdings&quot;,
-      &quot;price&quot;: 0.445,
-      &quot;change_pct&quot;: -7.542073550799916,
-      &quot;volume&quot;: 129628,
-      &quot;rvol&quot;: 0.6025229848193286,
-      &quot;market_cap&quot;: 1202888.0,
-      &quot;float_shares&quot;: 2499248,
-      &quot;cap_size&quot;: &quot;nano-cap&quot;,
-      &quot;is_penny_stock&quot;: true,
-      &quot;country&quot;: &quot;&quot;,
-      &quot;passed&quot;: false,
-      &quot;reason&quot;: &quot;Filtered: price $0.445, mktcap $1.2M, move -7.5%, rvol 0.6x, vol/float 0.05x&quot;
     }
   ],
   &quot;live_quotes&quot;: {
+    &quot;SDA&quot;: {
+      &quot;price&quot;: 0.3363,
+      &quot;open&quot;: 0.2847,
+      &quot;high&quot;: 0.372,
+      &quot;low&quot;: 0.263,
+      &quot;close&quot;: 0.3363,
+      &quot;preClose&quot;: 0.261,
+      &quot;volume&quot;: 28574410,
+      &quot;changeRatio&quot;: 0.2885,
+      &quot;marketValue&quot;: 33632553.19,
+      &quot;name&quot;: &quot;SunCar Technology Group Inc.&quot;,
+      &quot;_timestamp&quot;: &quot;2026-12-11T00:56:58.943702Z&quot;
+    },
+    &quot;YSXT&quot;: {
+      &quot;price&quot;: 3.34,
+      &quot;open&quot;: 0.59,
+      &quot;high&quot;: 4.6,
+      &quot;low&quot;: 0.5599,
+      &quot;close&quot;: 3.34,
+      &quot;preClose&quot;: 0.5299,
+      &quot;volume&quot;: 47083519,
+      &quot;changeRatio&quot;: 5.3031,
+      &quot;marketValue&quot;: 106487550.0,
+      &quot;name&quot;: &quot;YSX Tech. Co, Ltd&quot;,
+      &quot;_timestamp&quot;: &quot;2026-12-11T00:56:58.943733Z&quot;
+    },
+    &quot;NXL&quot;: {
+      &quot;price&quot;: 1.74,
+      &quot;open&quot;: 1.3,
+      &quot;high&quot;: 2.02,
+      &quot;low&quot;: 1.11,
+      &quot;close&quot;: 1.74,
+      &quot;preClose&quot;: 1.22,
+      &quot;volume&quot;: 19782162,
+      &quot;changeRatio&quot;: 0.4262,
+      &quot;marketValue&quot;: 2151614.4,
+      &quot;name&quot;: &quot;Nexalin Tech&quot;,
+      &quot;_timestamp&quot;: &quot;2026-12-11T00:56:58.943751Z&quot;
+    }
+  },
+  &quot;previous_live_quotes&quot;: {
     &quot;NXL&quot;: {
       &quot;price&quot;: 1.74,
       &quot;open&quot;: 1.3,
@@ -18708,65 +18690,11 @@
       &quot;_timestamp&quot;: &quot;2026-12-11T00:55:58.859438Z&quot;
     }
   },
-  &quot;previous_live_quotes&quot;: {
-    &quot;NXL&quot;: {
-      &quot;price&quot;: 1.74,
-      &quot;open&quot;: 1.3,
-      &quot;high&quot;: 2.02,
-      &quot;low&quot;: 1.11,
-      &quot;close&quot;: 1.74,
-      &quot;preClose&quot;: 1.22,
-      &quot;volume&quot;: 19768663,
-      &quot;changeRatio&quot;: 0.4262,
-      &quot;marketValue&quot;: 2151614.4,
-      &quot;name&quot;: &quot;Nexalin Tech&quot;,
-      &quot;_timestamp&quot;: &quot;2026-12-11T00:54:58.717902Z&quot;
-    },
-    &quot;YSXT&quot;: {
-      &quot;price&quot;: 3.34,
-      &quot;open&quot;: 0.59,
-      &quot;high&quot;: 4.6,
-      &quot;low&quot;: 0.5599,
-      &quot;close&quot;: 3.34,
-      &quot;preClose&quot;: 0.5299,
-      &quot;volume&quot;: 47068098,
-      &quot;changeRatio&quot;: 5.3031,
-      &quot;marketValue&quot;: 106487550.0,
-      &quot;name&quot;: &quot;YSX Tech. Co, Ltd&quot;,
-      &quot;_timestamp&quot;: &quot;2026-12-11T00:54:58.717934Z&quot;
-    },
-    &quot;SDA&quot;: {
-      &quot;price&quot;: 0.3363,
-      &quot;open&quot;: 0.2847,
-      &quot;high&quot;: 0.372,
-      &quot;low&quot;: 0.263,
-      &quot;close&quot;: 0.3363,
-      &quot;preClose&quot;: 0.261,
-      &quot;volume&quot;: 28446066,
-      &quot;changeRatio&quot;: 0.2885,
-      &quot;marketValue&quot;: 33632553.19,
-      &quot;name&quot;: &quot;SunCar Technology Group Inc.&quot;,
-      &quot;_timestamp&quot;: &quot;2026-12-11T00:54:58.717953Z&quot;
-    },
-    &quot;JZ&quot;: {
-      &quot;price&quot;: 2.165,
-      &quot;open&quot;: 1.34,
-      &quot;high&quot;: 2.4,
-      &quot;low&quot;: 1.3,
-      &quot;close&quot;: 2.165,
-      &quot;preClose&quot;: 1.32,
-      &quot;volume&quot;: 7566749,
-      &quot;changeRatio&quot;: 0.6402,
-      &quot;marketValue&quot;: 31193995.48,
-      &quot;name&quot;: &quot;Jianzhi Education Technology Group Co Ltd&quot;,
-      &quot;_timestamp&quot;: &quot;2026-12-11T00:54:58.717965Z&quot;
-    }
-  },
   &quot;scan_stats&quot;: {
     &quot;gainers_scanned&quot;: 20,
     &quot;losers_scanned&quot;: 50,
     &quot;market_status&quot;: &quot;AFTER-HOURS&quot;,
-    &quot;market_time&quot;: &quot;11:55 AM AEDT&quot;,
+    &quot;market_time&quot;: &quot;11:56 AM AEDT&quot;,
     &quot;market&quot;: &quot;us&quot;,
     &quot;au_filters&quot;: {},
     &quot;us_filters&quot;: {}
